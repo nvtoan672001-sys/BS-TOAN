@@ -1642,7 +1642,7 @@ function histTestPlan(p, v){ const hs = HIST_TESTS.filter(h => histHas(p, v, h))
 // Quy tắc: trầm cảm + lo âu + mất ngủ → HAM-D, DASS-21 ×3, HCL-32, PSQI; trầm cảm + mất ngủ, không lo âu → MADRS, DASS-21 ×3, HCL-32, PSQI;
 //   trầm cảm + lo âu, không mất ngủ → HAM-D, DASS-21 ×3, HCL-32, SAS; hưng cảm (bệnh sử) hoặc hưng cảm + lo âu / trầm cảm / giấc ngủ (bảng kiểm) → DASS-21 ×3, HCL-32, PSQI;
 //   tự sát → C-SSRS
-function psyAutoPlan(v){
+function psyAutoPlan(v, p){
   if(!v) return {keys: [], why: []};
   const h = v.hpi || '', say = k => saysNotNeg(h, k), sx = new Set(((v.mental || {}).sx) || []);
   const grp = gs => MENTAL_SX.filter(g => gs.includes(g.g)).some(g => g.items.some(([k]) => sx.has(k)));
@@ -1670,6 +1670,9 @@ function psyAutoPlan(v){
   if(grp(['sud'])) addK(['ciwa'].concat(DASS, ['audit', 'fager']), 'nghiện rượu / thuốc lá (khám tâm thần)');
   if(hMan || (mMan && (mAnx || mDep || mSlp))) addK(DASS.concat(['hcl32', 'psqi', 'ymrs']), 'triệu chứng hưng cảm');   // YMRS: bác sĩ thêm 2026-11-15
   if(['tu sat', 'tu tu'].some(say) || sx.has('dep_suicide')) addK(['cssrs'], 'ý tưởng / hành vi tự sát');
+  // Bác sĩ đặt 2026-11-17: đã tự chọn đủ HCL-32, HAM-D, PSQI, DASS-21 (trầm cảm, lo âu, stress) VÀ tuổi > 65 → thêm GDS-15
+  const age = p ? ageOf(p, v.date || todayISO()) : null;
+  if(age != null && age > 65 && ['hcl32', 'hamd', 'psqi'].concat(DASS).every(k => keys.includes(k))) addK(['gds'], `người cao tuổi (${age} tuổi)`);
   return {keys, why};
 }
 
@@ -1770,9 +1773,12 @@ function psyDx(p, v){
   const depOk = depLv && wk != null && wk >= 2;
   const depCode = {mild: '0', mod: '1', severe: c.psy ? '3' : '2'}[depLv];
   const depMet = [`${c.core}/3 triệu chứng chính`, `${c.common}/7 triệu chứng phổ biến`].concat(wk != null && wk >= 2 ? [durTxt + ' (≥ 2 tuần)'] : []).concat(c.psy && depLv === 'severe' ? ['Có triệu chứng loạn thần'] : []).concat(m.severe && depLv === 'severe' ? ['Bác sĩ xác nhận một số triệu chứng đặc biệt nặng'] : []);
-  const depMiss = (wk == null || wk < 2 ? [durTxt + ' — cần ≥ 2 tuần'] : []).concat(c.psy && depLv && depLv !== 'severe' ? ['Có loạn thần nhưng chưa đủ trầm cảm nặng (3/3 chính + ≥ 4 phổ biến): đánh giá lại'] : []);
+  const depMiss = (wk == null || wk < 2 ? [durTxt + ' — cần ≥ 2 tuần'] : []).concat(c.psy && depLv && depLv !== 'severe' ? ['Có loạn thần nhưng chưa đủ trầm cảm nặng theo BYT 2020 (3/3 chính + ≥ 4 phổ biến): đánh giá lại' + (c.core >= 3 ? ' — theo tiêu chuẩn nghiên cứu ICD-10 (bản VN tr. 104), F32.3 chỉ cần đủ 3 triệu chứng điển hình, miễn tiêu chuẩn tổng số triệu chứng' : '')] : []);
   const somNote = c.som >= 4 ? `Có hội chứng cơ thể (${c.som}/8 triệu chứng cơ thể)` : '';
-  const sevNote = sevCount && !sevOk ? 'Đủ số lượng triệu chứng của trầm cảm NẶNG (3/3 chính + ≥ 4 phổ biến) nhưng đang xếp mức VỪA vì chưa xác nhận "một số triệu chứng đặc biệt nặng" (BYT 2020 Bài 20). Nếu đúng, đánh dấu ô này ở mục Khám tâm thần (bước 1).' : '';
+  const sevNote = (sevCount && !sevOk ? 'Đủ số lượng triệu chứng của trầm cảm NẶNG (3/3 chính + ≥ 4 phổ biến) nhưng đang xếp mức VỪA vì chưa xác nhận "một số triệu chứng đặc biệt nặng" (BYT 2020 Bài 20). Nếu đúng, đánh dấu ô này ở mục Khám tâm thần (bước 1).' : '')
+    // Rà lại 2026-11-17 (BYT 2020 Bài 20; ICD-10 bản VN tr. 104 — lưu ý F32.2): kích động / chậm chạp rõ nét khiến bệnh nhân không mô tả được nhiều triệu chứng → vẫn có thể xếp nặng (bác sĩ đánh giá, app không tự xếp)
+    + (!sevOk && m.severe && sx.has('som_psychomotor') && c.core >= 2 ? ' Có kích động / chậm chạp tâm thần vận động rõ và bác sĩ đã xác nhận triệu chứng đặc biệt nặng: theo lưu ý F32.2, nếu bệnh nhân không muốn / không thể mô tả chi tiết triệu chứng thì vẫn có thể xếp giai đoạn trầm cảm NẶNG dù chưa đủ số lượng — bác sĩ cân nhắc chọn F32.2 / F33.2.' : '')
+    + (m.severe && !sevCount && !(sx.has('som_psychomotor') && c.core >= 2) ? ' Đã tích "triệu chứng đặc biệt nặng" nhưng chưa đủ số lượng của trầm cảm nặng (3/3 chính + ≥ 4 phổ biến) nên chưa xếp mức nặng.' : '');
   // Đối chiếu tiêu chuẩn nghiên cứu ICD-10 (bản VN tr. 102–104): nhẹ ≥ 2 chính + tổng ≥ 4; vừa ≥ 2 chính + tổng ≥ 6; nặng 3 chính + tổng ≥ 8
   // (danh sách bổ sung C: tự tin, bị tội, tự sát, tập trung, tâm thần vận động, giấc ngủ, ăn uống). BYT 2020 (mô tả lâm sàng) dùng ngưỡng thấp hơn — app xếp mức theo BYT 2020.
   const dcrTot = ['dep_mood', 'dep_anhed', 'dep_energy', 'dep_esteem', 'dep_guilt', 'dep_suicide', 'dep_conc', 'som_psychomotor', 'dep_sleep', 'dep_appetite'].filter(k => sx.has(k)).length;
@@ -2115,17 +2121,56 @@ function psyDx(p, v){
     });
   }
   // Nghiện rượu / thuốc lá: hội chứng nghiện F1x.2 (≥ 3/6 trong 12 tháng); sử dụng gây hại F1x.1
+  // Rối loạn do rượu / thuốc lá (bổ sung 2026-11-17; ICD-10 bản VN tr. 68–83): F1x.0 nhiễm độc cấp, F1x.1 sử dụng gây hại (A–D), F1x.2 nghiện, F10.5 loạn thần, F10.6 hội chứng quên
   const sudCore = ['sud_crave', 'sud_control', 'sud_withdraw', 'sud_toler', 'sud_neglect', 'sud_harm'], sudN = sudCore.filter(has).length;
-  if(sudN){
-    const risk = p.risk || {};
-    const subs = [has('sud_alc') || (!has('sud_tob') && ['some', 'heavy'].includes(risk.alcohol)) ? 'F10' : null, has('sud_tob') || (!has('sud_alc') && risk.smoke === 'current') ? 'F17' : null].filter(Boolean);
-    if(!subs.length) todo.push('Có biểu hiện nghiện: chọn chất (rượu bia / thuốc lá) ở mục "Nghiện rượu / thuốc lá".');
-    subs.forEach(s => {
+  const risk = p.risk || {};
+  const sudSubs = [has('sud_alc') || (!has('sud_tob') && ['some', 'heavy'].includes(risk.alcohol)) ? 'F10' : null, has('sud_tob') || (!has('sud_alc') && risk.smoke === 'current') ? 'F17' : null].filter(Boolean);
+  if(sudN || has('hu_b') || has('hu_c')){
+    if(!sudSubs.length) todo.push('Có biểu hiện nghiện / sử dụng gây hại: chọn chất (rượu bia / thuốc lá) ở mục "Rối loạn do rượu / thuốc lá".');
+    sudSubs.forEach(s => {
       const nm = s === 'F10' ? 'rượu' : 'thuốc lá';
       const met = [`${sudN}/6 tiêu chuẩn hội chứng nghiện (cần ≥ 3)`].concat(sudCore.filter(has).map(k => lab('sud', k)));
-      if(sudN >= 3) add(s + '.2', 'ICD-10 F1x.2; LEC8', met, has('sud_12m') ? [] : ['Cần các biểu hiện cùng có ≥ 1 tháng hoặc lặp lại trong 12 tháng'], s === 'F10' ? 'Đánh giá AUDIT; có hội chứng cai → F10.3 (theo dõi CIWA-Ar), cai có sảng → F10.4 (cấp cứu). Bổ sung thiamin.' : 'Đánh giá mức độ lệ thuộc nicotin; tư vấn cai, liệu pháp thay thế nicotin.');
-      else if(has('sud_harm')) add(s + '.1', 'ICD-10 F1x.1', ['Sử dụng ' + nm + ' gây tổn hại cơ thể / tâm thần'], [`Mới ${sudN}/6 tiêu chuẩn nghiện — chưa đủ hội chứng nghiện (≥ 3)`], 'Sử dụng gây hại: tổn hại rõ, kéo dài ≥ 1 tháng hoặc lặp lại trong 12 tháng.');
+      if(sudN >= 3) add(s + '.2', 'ICD-10 (bản VN) tr. 76–77; LEC8', met, has('sud_12m') ? [] : ['Cần các biểu hiện cùng có ≥ 1 tháng hoặc lặp lại trong 12 tháng'], s === 'F10' ? 'Đánh giá AUDIT; có hội chứng cai → F10.3 (theo dõi CIWA-Ar), cai có sảng → F10.4 (cấp cứu). Bổ sung thiamin.' : 'Đánh giá mức độ lệ thuộc nicotin (Fagerström); tư vấn cai, liệu pháp thay thế nicotin, vareniclin.');
+      else if(has('sud_harm') || has('hu_b') || has('hu_c')){
+        const miss = [];
+        if(!has('sud_harm')) miss.push('Chưa có: A. Bằng chứng rõ việc dùng ' + nm + ' gây tổn hại tâm thần / cơ thể');
+        if(!has('hu_b')) miss.push('Chưa có: ' + lab('sud', 'hu_b'));
+        if(!has('hu_c') && !has('sud_12m')) miss.push('Chưa có: ' + lab('sud', 'hu_c'));
+        add(s + '.1', 'ICD-10 (bản VN) tr. 75–76', ['Sử dụng ' + nm + ' gây tổn hại'].concat(['hu_b', 'hu_c'].filter(has).map(k => lab('sud', k)), [`D. Chưa đủ hội chứng nghiện (${sudN}/6, cần ≥ 3)`]), miss,
+          'Sử dụng gây hại: tổn hại rõ (kể cả rối loạn xét đoán, hành vi chức năng, hậu quả quan hệ cá nhân); không đủ tiêu chuẩn rối loạn khác do cùng chất trong cùng thời gian (trừ nhiễm độc cấp).');
+      }
     });
+  }
+  // Nhiễm độc cấp F10.0 / F17.0 (tr. 68–69, 74): G1 + G3 + B ≥ 1 + C ≥ 1; chữ số thứ 5 = biến chứng (.00 không biến chứng … .06 co giật; .07 nhiễm độc bệnh lý chỉ rượu)
+  const IXC = [['ix_01', '1', 'chấn thương'], ['ix_02', '2', 'biến chứng nội khoa'], ['ix_03', '3', 'mê sảng'], ['ix_04', '4', 'rối loạn tri giác'], ['ix_05', '5', 'hôn mê'], ['ix_06', '6', 'co giật']];
+  [['F10', 'ia', 7, 7, 'rượu'], ['F17', 'it', 5, 4, 'nicotin']].forEach(([s, pf, nb, nc, nm]) => {
+    const B = Array.from({length: nb}, (_, i) => `${pf}_b${i + 1}`), C = Array.from({length: nc}, (_, i) => `${pf}_c${i + 1}`);
+    const path = s === 'F10' && has('ia_path');
+    if(!B.concat(C).some(has) && !path) return;
+    const cx = IXC.find(([k]) => has(k)), digit = path ? '7' : cx ? cx[1] : '0';
+    const code = s === 'F17' && digit !== '0' ? 'F17.0' : s + '.0' + digit;
+    const miss = need('sud', ['ix_g1', 'ix_g3']);
+    if(!path){ if(!B.some(has)) miss.push(`Chưa có: B. ≥ 1 ${s === 'F10' ? 'rối loạn hành vi' : 'rối loạn hành vi / tri giác'}`); if(!C.some(has)) miss.push('Chưa có: C. ≥ 1 dấu hiệu thực thể'); }
+    add(code, 'ICD-10 (bản VN) tr. ' + (s === 'F10' ? '68–69' : '74'), ['ix_g1', 'ix_g3'].concat(B, C, path ? ['ia_path'] : [], cx ? [cx[0]] : []).filter(has).map(k => lab('sud', k)), miss,
+      `Nhiễm độc ${nm} cấp. Chữ số thứ 5: .00 không biến chứng, .01 chấn thương, .02 biến chứng nội khoa, .03 mê sảng, .04 rối loạn tri giác, .05 hôn mê, .06 co giật` + (s === 'F10' ? ', .07 nhiễm độc bệnh lý. Nặng có thể hạ huyết áp, hạ thân nhiệt, giảm phản xạ nôn; có thể ghi thêm nồng độ rượu máu bằng mã Y90.' : '.') +
+      (cx && cx[0] === 'ix_05' ? ' Hôn mê — cấp cứu.' : ''));
+    if(s === 'F10' && (has('ia_c5') || has('ix_05') || has('ix_06') || has('ix_02'))) alerts.push({lv: 3, t: 'Nhiễm độc rượu cấp có biến chứng', m: 'Giảm ý thức / hôn mê / co giật / hít sặc: đánh giá cấp cứu (đường thở, đường máu, chấn thương sọ não), cân nhắc chuyển viện.'});
+  });
+  // Loạn thần do rượu F10.5 (tr. 81): A–C + thể (chữ số thứ 5)
+  const PST = ['ps_t0', 'ps_t1', 'ps_t2', 'ps_t3', 'ps_t4', 'ps_t5', 'ps_t6'];
+  if(['ps_onset', 'ps_48h', 'ps_6m'].concat(PST).some(has)){
+    const t = PST.findIndex(has), miss = need('sud', ['ps_onset', 'ps_48h', 'ps_6m']);
+    if(t < 0) miss.push('Chọn thể loạn thần (chữ số thứ 5)');
+    if(!(has('sud_alc') || ['some', 'heavy'].includes(risk.alcohol))) miss.push('Chưa xác định chất là rượu — tích "Chất: rượu bia"');
+    add(t < 0 ? 'F10.5' : 'F10.5' + t, 'ICD-10 (bản VN) tr. 81', ['ps_onset', 'ps_48h', 'ps_6m'].concat(t >= 0 ? [PST[t]] : []).filter(has).map(k => lab('sud', k)), miss,
+      'Đột ngột: khởi phát trong 48 giờ; cấp tính: > 48 giờ nhưng < 2 tuần. Phân biệt loạn thần trong nhiễm độc cấp / cai có sảng (F10.03 / F10.4), tâm thần phân liệt; khởi phát sau dùng rượu 2–6 tuần → F10.75 loạn thần khởi phát muộn.');
+  }
+  // Hội chứng quên do rượu – Korsakoff F10.6 (tr. 81–82): A1 + A2, B1–B3, C
+  const AM = ['am_recent', 'am_remote', 'am_noimm', 'am_clear', 'am_nodem', 'am_nobrain'];
+  if(AM.some(has)){
+    const miss = need('sud', AM);
+    if(!(has('sud_alc') || ['some', 'heavy'].includes(risk.alcohol))) miss.push('Chưa xác định chất là rượu — tích "Chất: rượu bia"');
+    add('F10.6', 'ICD-10 (bản VN) tr. 81–82', AM.filter(has).map(k => lab('sud', k)), miss, 'Hội chứng quên Korsakoff: bổ sung thiamin liều cao; phân biệt sa sút trí tuệ (F10.73), sảng, hội chứng quên thực tổn F04 (bệnh não khác).');
   }
   // Nghiện hành vi
   // Rối loạn thói quen và xung động F63 (rà lại 2026-11-16: ICD-10 bản VN tr. 152–154; ICD-11 6C50, 6C51, 6C70, 6C71, 6B25.0)

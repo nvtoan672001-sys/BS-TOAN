@@ -266,7 +266,7 @@ function autoCogOrders(p, v){
 // Tự chọn trắc nghiệm tâm lý theo psyAutoPlan: mỗi trắc nghiệm chỉ tự thêm một lần mỗi lượt khám (v.psyAutoKeys) — bác sĩ bỏ bớt thì không thêm lại; không áp cho hồ sơ cũ
 function autoPsyOrders(p, v){
   if(!v || v.kind === 'old') return 0;
-  const plan = psyAutoPlan(v), done = v.psyAutoKeys || [];
+  const plan = psyAutoPlan(v, p), done = v.psyAutoKeys || [];
   const keys = plan.keys.filter(k => !done.includes(k) && !v.orders.some(o => o.key === k) && LABS.some(x => x[1] === k));
   if(!keys.length) return 0;
   keys.forEach(k => { const l = LABS.find(x => x[1] === k); v.orders.push({id: uid('o'), key: k, name: l[2], unit: l[3], ref: l[4], type: l[5], value: '', flag: '', note: ''}); });
@@ -315,6 +315,8 @@ const AUTO_AD = [
   {dx: /^F4[01]/i, test: (p, v) => { const pcs = p.conds || [], say = k => saysNotNeg(p.condNote || '', k), vt = v.vitals || {}, b = bmiOf(num(vt.weight) ?? num(p.weight), num(vt.height) ?? num(p.height));
     return pcs.includes('diabetes') || pcs.includes('dyslipid') || ['beo phi', 'dai thao duong', 'tieu duong', 'roi loan lipid', 'roi loan mo mau', 'mo mau cao'].some(say) || (b != null && b > 23); },
     why: 'Rối loạn lo âu kèm béo phì / đái tháo đường / rối loạn lipid / BMI > 23', drugs: [['sert50', 'sertralin']]},
+  // Rối loạn lo âu khác F41.x (chẩn đoán chính / phụ) + bệnh sử ăn kém (không phủ định) → mirtazapin (bác sĩ đặt 2026-11-17)
+  {dx: /^F41/i, test: hpiSays(['an kem', 'an uong kem']), why: 'Rối loạn lo âu kèm ăn kém', drugs: [['mirta30n', 'mirtazapin']]},
   // Rối loạn hỗn hợp lo âu và trầm cảm F41.2 → sertralin (bác sĩ đặt 2026-11-16)
   {dx: /^F41\.2/i, test: () => true, why: 'Rối loạn hỗn hợp lo âu và trầm cảm', drugs: [['sert50', 'sertralin']]},
   // Mọi giai đoạn trầm cảm / trầm cảm tái diễn (F32.x, F33.x) → sertralin + olanzapin (bác sĩ đặt 2026-11-15, theo đúng yêu cầu: không giới hạn ở thể có loạn thần)
@@ -351,6 +353,8 @@ function autoSertraline(p, v){
     r.drugs.forEach(([id, hc]) => {
       if(noSert && (hc === 'sertralin' || hc === 'bupropion')) return;
       if(AUTO_AD_NOT.some(x => x.hc === hc && codes.some(c => x.dx.test(c)) && x.test(p, v))) return;
+      // Bác sĩ đặt 2026-11-17: đã tự chọn venlafaxin VÀ mirtazapin → không tự chọn olanzapin (chưa đánh dấu đã xét, để xét lại nếu bác sĩ bỏ một trong hai)
+      if(hc === 'olanzapin' && ['venlafaxin', 'mirtazapin'].every(h => v.rx.some(l => lines.includes(l.id) && isHc(l, h)))) return;
       if(done.includes(hc)) return; done.push(hc);
       if(v.rx.some(l => isHc(l, hc))) return;
       const d = pick(id, hc); if(!d) return;
@@ -411,6 +415,7 @@ function tabProfile(p){
     ${F('Họ và tên', I('p.name', p.name), 'span2')}${F('Giới', SEL('p.sex', p.sex, [['Nam','Nam'],['Nữ','Nữ']]))}${F('Mã bệnh nhân', I('p.code', p.code))}
     ${F('Ngày sinh', I('p.dob', p.dob, {type: 'date'}))}${F('hoặc Tuổi', AGE('p.birthYear', p.birthYear))}${F('Số điện thoại', I('p.phone', p.phone, {type: 'tel'}))}${F('Nghề nghiệp', I('p.job', p.job))}
     ${F('Địa chỉ', I('p.address', p.address), 'span2')}${F('Số thẻ BHYT', I('p.insurance', p.insurance))}${F('Người liên hệ', I('p.contact', p.contact))}
+    ${F('Học vấn', I('p.edu', p.edu))}${F('Dân tộc', I('p.ethnic', p.ethnic))}${F('Tôn giáo', I('p.religion', p.religion))}
   </div></div>
   <div class="card"><h3>Hoàn cảnh & mong muốn</h3>${T('p.social', p.social, {rows: 2, ph: 'Kinh tế (ưu tiên thuốc rẻ?), người chăm sóc, công việc, lo lắng/mong muốn của bệnh nhân…'})}</div>
   <div class="card"><div class="ch"><h3>Nhân trắc & vận động</h3><div data-live="bmiP"></div></div><div class="g4">
@@ -447,11 +452,16 @@ function recallsHTML(p){
   <div class="row" style="margin-top:10px"><span class="small muted">Thêm nhanh:</span>${RECALL_PRESETS.map(([t, m]) => `<button class="btn sm" data-act="recallAdd" data-title="${esc(t)}" data-months="${m}">${esc(t)} (${m >= 12 ? m / 12 + ' năm' : m + ' tháng'})</button>`).join('')}<button class="btn sm" data-act="recallAdd">+ Khác</button></div>`;
 }
 function tabScreen(p){
+  const ROW = s => `<tr><td><b>${esc(s.r.t)}</b></td><td class="small" style="max-width:360px">${esc(s.r.how)}</td><td style="width:160px">${I(`p.screen.${s.r.id}.last`, (s.rec || {}).last, {type: 'date'})}${s.src === 'auto' ? `<div class="tiny muted">Tự động: ${fmtDate(s.last)} (từ lượt khám)</div>` : ''}</td><td style="width:90px">${I(`p.screen.${s.r.id}.every`, (s.rec || {}).every, {num: true, ph: s.def ? String(s.def) : '1 lần'})}</td><td data-live="screenSt" data-id="${s.r.id}"></td><td><button class="btn xs" data-act="screenToday" data-id="${s.r.id}">Hôm nay</button></td></tr>`;
   if(ageOf(p) == null) return `<div class="empty">Cần ngày sinh hoặc tuổi để gợi ý sàng lọc.</div>`;
   const l = screenList(p);
   return `<div class="stack"><div class="card"><div class="ch"><h3>Sàng lọc theo tuổi, giới, nguy cơ</h3><span class="small muted">Gợi ý tham khảo (USPSTF, ADA, KDIGO, thực hành châu Á) — tự cập nhật khi nhập kết quả trong lượt khám</span></div>
   <div class="tscroll"><table class="t"><thead><tr><th>Nội dung</th><th>Khuyến cáo</th><th>Lần gần nhất</th><th>Chu kỳ (tháng)</th><th>Trạng thái</th><th></th></tr></thead><tbody>
-  ${l.map(s => `<tr><td><b>${esc(s.r.t)}</b></td><td class="small" style="max-width:360px">${esc(s.r.how)}</td><td style="width:160px">${I(`p.screen.${s.r.id}.last`, (s.rec || {}).last, {type: 'date'})}${s.src === 'auto' ? `<div class="tiny muted">Tự động: ${fmtDate(s.last)} (từ lượt khám)</div>` : ''}</td><td style="width:90px">${I(`p.screen.${s.r.id}.every`, (s.rec || {}).every, {num: true, ph: s.def ? String(s.def) : '1 lần'})}</td><td data-live="screenSt" data-id="${s.r.id}"></td><td><button class="btn xs" data-act="screenToday" data-id="${s.r.id}">Hôm nay</button></td></tr>`).join('')}
+  ${l.filter(s => s.r.grp !== 'vx').map(ROW).join('')}
+  </tbody></table></div></div>
+  <div class="card"><div class="ch"><h3>Tiêm chủng (vắc xin)</h3><span class="small muted">Gợi ý tham khảo (TCMR – Bộ Y tế, WHO, CDC/ACIP 2025, tờ HDSD vắc xin) — đối chiếu sổ tiêm chủng</span></div>
+  <div class="tscroll"><table class="t"><thead><tr><th>Vắc xin</th><th>Khuyến cáo</th><th>Lần tiêm gần nhất</th><th>Chu kỳ (tháng)</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+  ${l.filter(s => s.r.grp === 'vx').map(ROW).join('') || '<tr><td colspan="6" class="muted">Không có vắc xin gợi ý theo tuổi / nguy cơ.</td></tr>'}
   </tbody></table></div></div>
   <div class="card"><h3>Nhắc hẹn dài hạn</h3>${recallsHTML(p)}</div></div>`;
 }
@@ -522,7 +532,8 @@ function howCtl(l, d){
   return I(path, l.how, {list: dl, ph: 'Trống — tự ghi hoặc chọn câu có sẵn'}) + `<datalist id="${dl}">${opts.map(h => `<option value="${esc(h)}"></option>`).join('')}</datalist>`;
 }
 function step1(p, v){
-  return `<div class="card"><h3>1. Lý do đến khám</h3>${T('v.reason', v.reason, {rows: 2, ph: 'vd. Đau bụng vùng thượng vị 2 tuần'})}</div>
+  return `<div class="card"><h3>1. Lý do đến khám</h3>${T('v.reason', v.reason, {rows: 2, ph: 'vd. Đau bụng vùng thượng vị 2 tuần'})}
+    <div class="g2" style="margin-top:8px">${F('Người cung cấp thông tin (bệnh nhân, người nhà)', I('v.informant', v.informant))}${F('Độ tin cậy của thông tin', SEL('v.reliability', v.reliability, [['', '—'], ['cao', 'Cao'], ['tb', 'Trung bình'], ['kem', 'Kém']]))}</div></div>
   <div class="card"><h3>Bệnh sử – triệu chứng</h3>${T('v.hpi', v.hpi, {rows: 4, ph: 'Diễn biến, tính chất triệu chứng, thuốc đã tự dùng…'})}</div>
   <div class="card"><div class="ch"><h3>Sinh hiệu</h3><div data-live="bmiV"></div></div><div class="g4">
     ${F('HA tâm thu', U('v.vitals.sbp', v.vitals.sbp, 'mmHg'))}${F('HA tâm trương', U('v.vitals.dbp', v.vitals.dbp, 'mmHg'))}${F('Mạch', U('v.vitals.pulse', v.vitals.pulse, 'l/ph'))}${F('Nhiệt độ', U('v.vitals.temp', v.vitals.temp, '°C'))}
@@ -552,7 +563,7 @@ function mentalCard(p, v){
     const c = CLUSTERS.find(x => x.gs[0] === g.g);   // cụm hiện ở vị trí nhóm đầu tiên của nó (dep_core, man_a, psy)
     if(c){
       const gs = c.gs.map(k => MENTAL_SX.find(x => x.g === k)).filter(Boolean), n = gs.reduce((s, x) => s + cnt(x), 0) + (c.id === 'c_dep' && m.severe ? 1 : 0);
-      const body = gs.map(x => grp(x.t, x.src, checklistHTML(x, m.sx)) + (x.g === 'dep_som' ? `<div class="mgrp">${CB('v.mental.severe', m.severe, '<b>Một số triệu chứng đặc biệt nặng</b> <span class="tiny muted">— điều kiện của trầm cảm nặng (BYT 2020, Bài 20); bác sĩ đánh giá</span>')}</div>` : '')).join('');
+      const body = gs.map(x => grp(x.t, x.src, checklistHTML(x, m.sx)) + (x.g === 'dep_som' ? `<div class="mgrp">${CB('v.mental.severe', m.severe, '<b>Một số triệu chứng đặc biệt nặng</b> <span class="tiny muted">— BYT 2020 Bài 20: trầm cảm nặng = đủ 3 triệu chứng điển hình + ≥ 4 triệu chứng khác, và một số phải đặc biệt nặng; bác sĩ đánh giá</span>')}</div>` : '')).join('');
       return det(c.id, c.t, c.src, n, body);
     }
     if(inCl.has(g.g)) return '';

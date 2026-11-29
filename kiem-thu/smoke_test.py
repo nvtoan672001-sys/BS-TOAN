@@ -1788,6 +1788,54 @@ def main():
               p.conds = []; p.condNote = ''; const r = [B()]; p.conds = ['epilepsy']; r.push(B()); p.conds = []; p.condNote = 'Động kinh từ nhỏ'; r.push(B()); p.condNote = 'Không động kinh'; r.push(B());
               p.conds = c0; p.condNote = n0; return [r, /3 ngày đầu/.test(d.howOpts[0]), d.dnote, !!S.drugs.find(x => x.id === 'varen05')]; }''')
             assert r == [[False, True, True, False], True, '(ClCr < 30) tối đa 0,5 mg × 2 lần/ngày.', True], r
+            # > 65 tuổi + đủ HCL-32, HAM-D, PSQI, DASS-21 → thêm GDS-15; tự chọn venlafaxin + mirtazapin → không olanzapin (bác sĩ đặt 2026-11-17)
+            r = pg.evaluate('''() => { const v = curV(), h0 = v.hpi, m0 = JSON.stringify(v.mental || {});
+              const P = (age, hpi) => { v.hpi = hpi; v.mental = {sx: [], hist: [], excl: []}; return psyAutoPlan(v, {birthYear: +v.date.slice(0, 4) - age}).keys.includes('gds'); };
+              const r = [P(70, 'Mệt mỏi, buồn chán kèm mất ngủ, lo âu, mất thích thú'), P(60, 'Mệt mỏi, buồn chán kèm mất ngủ, lo âu, mất thích thú'), P(70, 'Buồn chán, lo âu, ngủ được')];
+              v.hpi = h0; v.mental = JSON.parse(m0); return r; }''')
+            assert r == [True, False, False], r
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), h0 = v.hpi, dx0 = JSON.stringify(v.dx), rx0 = v.rx, a0 = v.autoAD, l0 = v.autoADLines, m0 = p.meds, c0 = p.conds, n0 = p.condNote, j0 = p.job, by0 = p.birthYear, dob0 = p.dob, rk0 = JSON.stringify(p.risk || {}), vt0 = JSON.stringify(v.vitals || {});
+              p.meds = []; p.condNote = ''; p.job = ''; p.dob = ''; p.birthYear = +v.date.slice(0, 4) - 40; p.risk = {smoke: 'never', alcohol: 'no'}; v.vitals = {weight: 55, height: 165};
+              const H = hc => v.rx.filter(l => norm((drugById(l.drugId) || {}).hc || '').includes(hc)).length;
+              const R = (conds, hpi) => { v.rx = []; v.autoAD = []; v.autoADLines = []; p.conds = conds; v.hpi = hpi; v.dx = {...v.dx, icd: 'F32.1 – Trầm cảm vừa', icd2: '', main: '', secondary: ''}; afterChange('v.dx.icd'); return ['venlafaxin', 'mirtazapin', 'olanzapin'].map(H); };
+              const r = [R([], 'Mệt mỏi, giảm năng lượng, mất ngủ'), R([], 'Buồn chán, ăn kém')];
+              v.hpi = h0; v.dx = JSON.parse(dx0); v.rx = rx0; v.autoAD = a0; v.autoADLines = l0; p.meds = m0; p.conds = c0; p.condNote = n0; p.job = j0; p.birthYear = by0; p.dob = dob0; p.risk = JSON.parse(rk0); v.vitals = JSON.parse(vt0); return r; }''')
+            assert r == [[1, 1, 0], [0, 1, 1]], r
+            # F41 + ăn kém → mirtazapin (bác sĩ đặt 2026-11-17)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), h0 = v.hpi, dx0 = JSON.stringify(v.dx), rx0 = v.rx, a0 = v.autoAD, l0 = v.autoADLines, m0 = p.meds, c0 = p.conds, n0 = p.condNote, j0 = p.job, rk0 = JSON.stringify(p.risk || {}), vt0 = JSON.stringify(v.vitals || {}), o0 = v.orders;
+              p.meds = []; p.conds = []; p.condNote = ''; p.job = ''; p.risk = {smoke: 'never', alcohol: 'no'}; v.vitals = {weight: 55, height: 165}; v.orders = [];
+              const R = (icd, hpi) => { v.rx = []; v.autoAD = []; v.autoADLines = []; v.hpi = hpi; v.dx = {...v.dx, icd, icd2: '', main: '', secondary: ''}; afterChange('v.dx.icd'); return v.rx.filter(l => norm((drugById(l.drugId) || {}).hc || '').includes('mirtazapin')).length; };
+              const r = [R('F41.1 – Rối loạn lo âu lan toả', 'Lo âu, ăn kém'), R('F41.0 – Rối loạn hoảng sợ', 'Hoảng sợ, ăn kém 2 tuần'), R('F41.1 – Rối loạn lo âu lan toả', 'Lo âu, không ăn kém'), R('F40.1 – Ám ảnh sợ xã hội', 'Ăn kém')];
+              v.hpi = h0; v.dx = JSON.parse(dx0); v.rx = rx0; v.autoAD = a0; v.autoADLines = l0; p.meds = m0; p.conds = c0; p.condNote = n0; p.job = j0; p.risk = JSON.parse(rk0); v.vitals = JSON.parse(vt0); v.orders = o0; return r; }''')
+            assert r == [1, 1, 0, 0], r
+            # Trầm cảm nặng: ghi chú lưu ý F32.2 khi có kích động / chậm chạp rõ (2026-11-17)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), m0 = JSON.stringify(v.mental || {});
+              v.mental = {sx: ['dep_mood', 'dep_anhed', 'dep_energy', 'dep_conc', 'dep_esteem', 'dep_sleep', 'som_psychomotor'], hist: [], excl: [], weeks: 4, impair: '', severe: true};
+              const s = psyDx(p, v).sugs.find(x => /^F3[23]\.[0-3]/.test(x.code)); v.mental = JSON.parse(m0); return s ? [s.code, /lưu ý F32.2/.test(s.note)] : null; }''')
+            assert r is not None and r[1] is True and not r[0].endswith('.2'), r
+            # Rối loạn do rượu / thuốc lá: F10.0x, F17.0, F1x.1, F10.5x, F10.6 (ICD-10 bản VN tr. 68–83; 2026-11-17)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), m0 = JSON.stringify(v.mental || {}), rk0 = JSON.stringify(p.risk || {});
+              p.risk = {smoke: 'never', alcohol: 'no'};
+              const A = sx => { v.mental = {sx, hist: [], excl: [], weeks: 2, impair: ''}; return psyDx(p, v).sugs.filter(s => /^F1[07]\.[0156]/.test(s.code)).map(s => [s.code, s.ok]); };
+              const r = [A(['sud_alc', 'ix_g1', 'ix_g3', 'ia_b1', 'ia_c1']), A(['sud_alc', 'ix_g1', 'ix_g3', 'ia_b1']), A(['sud_alc', 'ix_g1', 'ix_g3', 'ia_b1', 'ia_c5', 'ix_05']),
+                A(['sud_alc', 'ix_g1', 'ix_g3', 'ia_path']), A(['sud_tob', 'ix_g1', 'ix_g3', 'it_b1', 'it_c3']), A(['sud_alc', 'sud_harm', 'hu_b', 'hu_c']), A(['sud_alc', 'sud_harm']),
+                A(['sud_alc', 'ps_onset', 'ps_48h', 'ps_6m', 'ps_t2']), A(['sud_alc', 'am_recent', 'am_remote', 'am_noimm', 'am_clear', 'am_nodem', 'am_nobrain'])];
+              v.mental = JSON.parse(m0); p.risk = JSON.parse(rk0); return r; }''')
+            assert r == [[['F10.00', True]], [['F10.00', False]], [['F10.05', True]], [['F10.07', True]], [['F17.00', True]], [['F10.1', True]], [['F10.1', False]], [['F10.52', True]], [['F10.6', True]]], r
+            # Khám bệnh bổ sung theo bệnh án tâm thần mẫu (2026-11-22): khoá cũ còn, khoá mới có, examText đọc được
+            r = pg.evaluate('''() => { const ks = EXAM_FORM.filter(x => x[0] === 'f').map(x => x[1]), v = curV(), e0 = JSON.stringify(v.examSys || {});
+              v.examSys = {...(v.examSys || {}), p_life_si: 'Có, thoáng qua', soc_fam: 'Hoà thuận'}; const t = examText(v); v.examSys = JSON.parse(e0);
+              return [['gen', 'p_gen', 'p_att', 'p_int_syn', 'p_mem_rote'].every(k => ks.includes(k)), ['p_ori_around', 'p_100_7', 'p_life_si', 'p_sub', 'soc_fam', 'n_power_arm', 'endo_thy'].every(k => ks.includes(k)), ks.length === new Set(ks).size, /Ý tưởng tự sát: Có/.test(t)]; }''')
+            assert r == [True, True, True, True], r
+            # Hành chính theo bệnh án tâm thần mẫu (2026-11-24): học vấn, dân tộc, tôn giáo (hồ sơ); người cung cấp thông tin, độ tin cậy (lượt khám)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(); return [tabProfile(p).includes('data-b="p.edu"') && tabProfile(p).includes('data-b="p.religion"'), step1(p, v).includes('data-b="v.informant"') && step1(p, v).includes('data-b="v.reliability"')]; }''')
+            assert r == [True, True], r
+            # ICD cúm J09–J11 (2026-11-29)
+            assert pg.evaluate("() => ['J09', 'J10.0', 'J10.1', 'J10.8', 'J11.0', 'J11.1', 'J11.8'].every(c => ICD.some(x => x[0] === c))")
+            # Tiêm chủng trong sàng lọc & nhắc hẹn (2026-11-29)
+            r = pg.evaluate('''() => { const ids = (age, conds) => { const p = {sex: 'Nam', birthYear: new Date().getFullYear() - age, conds: conds || [], visits: [], risk: {}}; return screenList(p).filter(s => s.r.grp === 'vx').map(s => s.r.id).sort().join(','); };
+              const h = tabScreen({id: 'px', sex: 'Nam', birthYear: 1980, conds: [], visits: [], risk: {}, screen: {}, recalls: []}); return [ids(0), ids(30), ids(80), ids(55, ['diabetes']), h.includes('Tiêm chủng (vắc xin)')]; }''')
+            assert r == ['vx_epi,vx_flu,vx_rota', 'vx_dengue,vx_flu,vx_hbv', 'vx_covid,vx_dengue,vx_flu,vx_hbv,vx_rsv', 'vx_covid,vx_dengue,vx_flu,vx_hbv,vx_rsv', True], r
             # Khám lâm sàng theo cơ quan (bác sĩ đặt 2026-11-12)
             r = pg.evaluate("""() => { const v = curV(), s0 = S.view.step, e0 = JSON.stringify(v.examSys || {}); v.examSys = {};
               go({name: 'visit', pid: S.view.pid, vid: v.id, step: 1}); const sel = document.querySelector('select.howpick[data-for="v.examSys.cv"]');
@@ -1797,7 +1845,7 @@ def main():
               const ov = document.querySelector('#main').scrollWidth - document.querySelector('#main').clientWidth;
               v.examSys = JSON.parse(e0); go({name: 'visit', pid: S.view.pid, vid: v.id, step: s0 || 1});
               return [n, a, inp === a, t.startsWith('Tuần hoàn: Tim đều'), b, ov]; }""")
-            assert r == [31, 'Tim đều T1 T2 rõ không có tiếng thổi bất thường', True, True, '', 0], r
+            assert r == [109, 'Tim đều T1 T2 rõ không có tiếng thổi bất thường', True, True, '', 0], r   # 31 → 109 ô (bệnh án tâm thần mẫu, 2026-11-22)
             # Link MDCalc khi chọn MADRS (bác sĩ đặt 2026-11-12)
             r = pg.evaluate("""() => { const v = curV(), o0 = v.orders, s0 = S.view.step; const l = LABS.find(x => x[1] === 'madrs');
               v.orders = [{id: 'om', key: 'madrs', name: l[2], unit: l[3], ref: l[4], type: l[5], value: '', flag: '', note: ''}];
