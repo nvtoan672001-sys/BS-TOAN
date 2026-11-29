@@ -320,6 +320,9 @@ function saysNotNeg(text, kw){
   while(i >= 0){ if(!/\b(khong|ko|chua|het|phu nhan)\b(\s+\w+){0,4}\s*$/.test(t.slice(Math.max(0, i - 40), i))) return true; i = t.indexOf(' ' + kw + ' ', i + 1); }
   return false;
 }
+// Sốt → tự chọn cận lâm sàng (bác sĩ đặt 2026-11-29): lý do khám hoặc bệnh sử có "sốt" (bỏ câu phủ định, bỏ "sốt ruột")
+const FEVER_LABS = ['ctm', 'na', 'k', 'cl', 'ure', 'ast', 'alt', 'creat', 'crp', 'rt_covid', 'rt_flu', 'xq_nguc'];   // + X-quang ngực thẳng (bác sĩ bổ sung 2026-11-29)
+function feverText(v){ const f = s => saysNotNeg(norm(s || '').replace(/sot ruot/g, ' '), 'sot'); return !!v && (f(v.reason) || f(v.hpi)); }
 function admitReasons(v, p){
   const hpi = (v && v.hpi) || '';
   const out = [['tu hai', 'ý tưởng tự hại'], ['tu gay thuong tich', 'tự gây thương tích'], ['tu sat', 'tự sát'], ['tu tu', 'tự sát'], ['kich dong', 'kích động']].filter(([k]) => saysNotNeg(hpi, k)).map(([, l]) => l);
@@ -1103,6 +1106,14 @@ function drugBlockReasons(p, v, d, ctx, line){
   }
   // Vareniclin (bác sĩ đặt 2026-11-17): tiền sử động kinh (ô tích hoặc ghi chữ)
   if(norm(d.hc || '').includes('vareniclin') && ((p.conds || []).includes('epilepsy') || ['dong kinh', 'co giat'].some(k => mentionsSymptom(p.condNote || '', k)))) out.push('vareniclin: tiền sử động kinh');
+  // Oseltamivir (bác sĩ đặt 2026-11-29): CrCl < 10 mL/phút (chưa có CrCl thì dùng eGFR); tiền sử thận nhân tạo / chạy thận / lọc máu (ô tiền sử ghi chữ)
+  if(norm(d.hc || '').includes('oseltamivir')){
+    const r = [], rn = renalOf(p);
+    if(rn && rn.crcl != null && rn.crcl < 10) r.push(`CrCl ≈ ${fmtN(rn.crcl)} mL/phút (< 10)`);
+    else if(rn && rn.crcl == null && rn.egfr != null && rn.egfr < 10) r.push(`MLCT ≈ ${fmtN(rn.egfr)} mL/phút/1,73 m² (< 10; chưa có CrCl)`);
+    if(['than nhan tao', 'chay than', 'loc mau', 'loc mau chu ky', 'tham phan'].some(k => mentionsSymptom(p.condNote || '', k))) r.push('tiền sử thận nhân tạo');
+    if(r.length) out.push('oseltamivir: ' + r.join('; '));
+  }
   // Naltrexon (bác sĩ đặt 2026-11-17): tiền sử xơ gan, rối loạn tiền đình (ô tích hoặc ghi chữ); AST hoặc ALT mới nhất > 2 lần giới hạn trên
   if(norm(d.hc || '').includes('naltrexon')){
     const r = [], pcs = p.conds || [], say = k => mentionsSymptom(p.condNote || '', k);
@@ -1480,6 +1491,25 @@ function cvRisk(p, v){
   const band = score == null ? '' : score < 5 ? '< 5%' : score < 10 ? '5–10%' : score < 20 ? '10–20%' : score < 30 ? '20–30%' : '≥ 30%';
   return {level, bp, rf, hmod, ckm12, ckm3, est, dm, score, band, scoreNote, prevent};
 }
+// Liều oseltamivir theo tuổi, cân nặng — bảng BYT 2025 (bác sĩ cung cấp 2026-11-29): người lớn 75 mg × 2; trẻ 1–12 tuổi ≤ 15 kg 30 mg, 15–23 kg 45 mg,
+// 23–40 kg 60 mg, > 40 kg 75 mg (× 2 lần/ngày); 9–11 tháng 3,5 mg/kg/lần × 2; 0–8 tháng 3 mg/kg/lần × 2; sinh non < 38 tuần 1 mg/kg/lần × 2; 38–40 và > 40 tuần 1,5 mg/kg/lần × 2
+function oseltamivirDose(p, v){
+  const date = (v && v.date) || todayISO(), age = ageOf(p, date);
+  if(age == null) return 'Bảng liều BYT 2025: chưa có tuổi — nhập tuổi / ngày sinh để tính liều.';
+  const vt = (v && v.vitals) || {}, kg = num(vt.weight) || num(p.weight), kgTxt = kg ? `${fmtN(kg, 1)} kg` : 'chưa có cân nặng';
+  const mon = p.dob ? Math.floor(daysBetween(p.dob, date) / 30.44) : null;
+  const perKg = r => kg ? ` → ${fmtN(Math.round(r * kg * 10) / 10, 1)} mg/lần × 2 lần/ngày` : ' (cần cân nặng để tính mg)';
+  if(age >= 13) return `BYT 2025 — người lớn: 75 mg × 2 lần/ngày.`;
+  if(age >= 1){
+    if(!kg) return `BYT 2025 — trẻ 1–12 tuổi: liều theo cân nặng (≤ 15 kg 30 mg; 15–23 kg 45 mg; 23–40 kg 60 mg; > 40 kg 75 mg; × 2 lần/ngày) — chưa có cân nặng.`;
+    const mg = kg <= 15 ? 30 : kg <= 23 ? 45 : kg <= 40 ? 60 : 75;
+    return `BYT 2025 — trẻ 1–12 tuổi, ${kgTxt}: ${mg} mg × 2 lần/ngày.` + (mg !== 75 ? ' Viên 75 mg không chia được liều này — dùng dạng hỗn dịch / viên hàm lượng phù hợp.' : '');
+  }
+  const pre = ' Sơ sinh non tháng: < 38 tuần 1 mg/kg/lần × 2; 38–40 tuần và > 40 tuần 1,5 mg/kg/lần × 2.';
+  if(mon == null) return `BYT 2025 — trẻ < 1 tuổi (${kgTxt}; chưa có ngày sinh để tính tháng tuổi): 9–11 tháng 3,5 mg/kg/lần × 2; 0–8 tháng 3 mg/kg/lần × 2.` + pre;
+  if(mon >= 9) return `BYT 2025 — trẻ 9–11 tháng (${mon} tháng, ${kgTxt}): 3,5 mg/kg/lần × 2` + perKg(3.5) + '.';
+  return `BYT 2025 — trẻ 0–8 tháng (${mon} tháng, ${kgTxt}): 3 mg/kg/lần × 2` + perKg(3) + '.' + pre;
+}
 function checkAll(p, v, entries){
   const ctx = ctxOf(p, v);
   entries = entries || (v.rx || []).map(l => ({line: l, drug: drugById(l.drugId)}));
@@ -1498,6 +1528,7 @@ function checkAll(p, v, entries){
       if(block.length) items.push({lv: 3, kind: 'Quy tắc phòng khám', title: e.name, m: 'Không kê thuốc này vì ' + block.join('; ') + '. Chọn thuốc khác.', lines: [e.id]});
       const half = halfDoseReasons(p, v, e.drug, ctx);
       if(e.drug.dnote) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — chỉnh liều`, m: e.drug.dnote, lines: [e.id]});
+      if(norm(e.drug.hc || '').includes('oseltamivir')){ const od = oseltamivirDose(p, v); if(od) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — liều theo tuổi, cân nặng`, m: od, lines: [e.id]}); }
       if(isBzd(e.drug) && v.kind !== 'old' && num(e.line && e.line.days) > BZD_MAX_DAYS) items.push({lv: 3, kind: 'Quy tắc phòng khám', title: `${e.name} — số ngày`, m: `Benzodiazepin không kê quá ${BZD_MAX_DAYS} ngày (đang ${fmtN(num(e.line.days))} ngày).`, lines: [e.id]});
       if(norm(e.drug.hc || '').includes('risperidon')){   // bác sĩ đặt 2026-11-07: xơ gan, bệnh thận mạn → cảnh báo giảm liều
         const pc = p.conds || [], sy = k => mentionsSymptom(p.condNote || '', k), why = [];

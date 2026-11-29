@@ -35,7 +35,7 @@ const CONDS = [
   {k:'vestibular', t:'Rối loạn tiền đình'},
   {k:'erectile_dysf', t:'Rối loạn cương dương'},
 ];
-const COND_EXTRA = {behav_dis:'Rối loạn hành vi (F91, F92, F63.8)', cog_dis:'Rối loạn nhận thức (F00–F05, F06.7)', stutter:'Nói lắp (F98.5)', asd:'Tự kỷ / rối loạn phát triển lan toả (F84)', child_psy:'Rối loạn tâm thần trẻ em (F70–F98)', elderly:'Người cao tuổi (≥ 65)', alcohol:'Có uống rượu bia', alcohol_heavy:'Uống rượu nhiều', obese:'Thừa cân / béo phì', sedentary:'Ít vận động', child:'Dưới 18 tuổi', anorexia:'Chán ăn tâm thần (F50.0 / F50.1)', bulimia:'Ăn vô độ tâm thần (F50.2 / F50.3)', erectile_dysf:'Rối loạn cương dương (F52.2 / N48.4)', premature_ejac:'Xuất tinh sớm (F52.4)', sexual_dysf_f:'Nữ có rối loạn chức năng tình dục', insomnia:'Mất ngủ (G47.0 / F51.0)', sleep_dis:'Rối loạn giấc ngủ (F51.x / G47.x)', orthostatic:'Hạ huyết áp tư thế (I95.1)', 'tag:anticoag':'Đang dùng thuốc chống đông'};
+const COND_EXTRA = {flu:'Cúm (J09–J11)', behav_dis:'Rối loạn hành vi (F91, F92, F63.8)', cog_dis:'Rối loạn nhận thức (F00–F05, F06.7)', stutter:'Nói lắp (F98.5)', asd:'Tự kỷ / rối loạn phát triển lan toả (F84)', child_psy:'Rối loạn tâm thần trẻ em (F70–F98)', elderly:'Người cao tuổi (≥ 65)', alcohol:'Có uống rượu bia', alcohol_heavy:'Uống rượu nhiều', obese:'Thừa cân / béo phì', sedentary:'Ít vận động', child:'Dưới 18 tuổi', anorexia:'Chán ăn tâm thần (F50.0 / F50.1)', bulimia:'Ăn vô độ tâm thần (F50.2 / F50.3)', erectile_dysf:'Rối loạn cương dương (F52.2 / N48.4)', premature_ejac:'Xuất tinh sớm (F52.4)', sexual_dysf_f:'Nữ có rối loạn chức năng tình dục', insomnia:'Mất ngủ (G47.0 / F51.0)', sleep_dis:'Rối loạn giấc ngủ (F51.x / G47.x)', orthostatic:'Hạ huyết áp tư thế (I95.1)', 'tag:anticoag':'Đang dùng thuốc chống đông'};
 
 const ALLERGY = [
   {k:'penicillin', t:'Penicillin / Amoxicilin', hit:{penicillin:3, cephalosporin:1}},
@@ -194,7 +194,7 @@ const RULES = [
 const GROUPS = {
   acid:'Dạ dày – giảm tiết acid, bảo vệ niêm mạc',
   gimot:'Tiêu hoá – chống co thắt, chống nôn',
-  abx:'Kháng sinh – kháng nấm',
+  abx:'Kháng sinh – kháng nấm – kháng virus',
   pain:'Giảm đau – kháng viêm',
   gout:'Gút',
   cv:'Tim mạch – huyết áp',
@@ -287,6 +287,11 @@ const DRUGS_SEED = [
  pro:'Phổ rộng hơn amoxicilin (vi khuẩn tiết beta-lactamase).', con:'Đắt hơn; tiêu chảy nhiều hơn; độc gan hiếm gặp.',
  renal:[{lt:30,lv:2,m:'CrCl 10–30: 500/125 mg mỗi 12 giờ; không dùng viên 875/125 mg.'}],
  hep:{lv:2,m:'Thận trọng: có thể gây viêm gan ứ mật (nhất là người cao tuổi, dùng > 14 ngày). Theo dõi men gan.'}, preg:{lv:1,m:'Có thể dùng.'}},
+{id:'osel75', n:'Oseltamivir 75 mg', hc:'oseltamivir', o:'Ngoại', u:'viên', p:0, cls:'Kháng virus cúm (ức chế neuraminidase)', g:'abx', tags:[], dose:[1,0,0,1], defDays:5, how:'',
+ howOpts:['Uống sau ăn 1 viên, ngày uống 2 lần sáng-tối'],
+ dnote:'Suy giảm miễn dịch + bệnh nặng dùng bất kể thời gian triệu chứng, kéo dài đến 10 ngày theo BYT 2026. VPCĐ có cúm bổ sung oseltamivir cho KS, không phụ thuộc thời gian-BYT 2026. Dự phòng: nguy cơ cao tiếp xúc ca xác định liều 1 lần/ngày x 10 ngày theo BYT 2015. Trẻ em: thể thông thường không cần kháng virus theo Nhi TW 2018. AN TOÀN Ở PNMT.', preg:{lv:1, m:'An toàn ở phụ nữ mang thai (bác sĩ đặt 2026-11-29).'},
+ ae:'Buồn nôn, nôn (giảm khi uống sau ăn), đau đầu, đau bụng.', warn:'Lú lẫn, kích động, hành vi bất thường (hiếm, hay gặp ở trẻ em, thanh thiếu niên); phát ban, sưng mặt, khó thở; sốt cao không giảm sau 48 giờ, khó thở tăng → đi khám ngay.',
+ pro:'Hiệu quả nhất khi bắt đầu trong 48 giờ đầu; rút ngắn thời gian bệnh; dùng được cho người có nguy cơ cao và dự phòng sau phơi nhiễm.', con:'Cần giảm liều khi suy thận (CrCl ≤ 60 mL/phút); không thay thế tiêm vắc xin cúm.'},
 {id:'clari500', n:'Clarithromycin 500 mg', hc:'clarithromycin', o:'Nội', u:'viên', p:4500, cls:'Macrolid', g:'abx', tags:['macrolide','strong_3a4_inh','qt'], dose:[1,0,1,0], how:'Uống sau ăn',
  ae:'Đắng miệng, buồn nôn, tiêu chảy, đau bụng.', warn:'Hồi hộp, tim đập không đều; tiêu chảy nhiều.',
  pro:'Dùng trong phác đồ diệt H. pylori, nhiễm khuẩn hô hấp.', con:'Ức chế mạnh CYP3A4 → nhiều tương tác (statin, colchicin, domperidon, thuốc chống đông); kéo dài QT; H. pylori kháng clarithromycin cao ở Việt Nam.',
@@ -1107,13 +1112,13 @@ const ICD = [
   ['M54.5','Đau thắt lưng',[]],
   ['J06.9','Nhiễm khuẩn hô hấp trên cấp',[]],
   // Cúm (ICD-10 WHO 2019, J09–J11; bác sĩ yêu cầu 2026-11-29)
-  ['J09','Cúm do virus cúm động vật hoặc cúm đại dịch đã định danh (A/H5N1, A/H7N9…)',[]],
-  ['J10.0','Cúm có viêm phổi, virus cúm mùa đã định danh',[]],
-  ['J10.1','Cúm có biểu hiện hô hấp khác, virus cúm mùa đã định danh',[]],
-  ['J10.8','Cúm có biểu hiện khác, virus cúm mùa đã định danh',[]],
-  ['J11.0','Cúm có viêm phổi, virus chưa định danh',[]],
-  ['J11.1','Cúm có biểu hiện hô hấp khác, virus chưa định danh',[]],
-  ['J11.8','Cúm có biểu hiện khác, virus chưa định danh',[]],
+  ['J09','Cúm do virus cúm động vật hoặc cúm đại dịch đã định danh (A/H5N1, A/H7N9…)',['flu']],
+  ['J10.0','Cúm có viêm phổi, virus cúm mùa đã định danh',['flu']],
+  ['J10.1','Cúm có biểu hiện hô hấp khác, virus cúm mùa đã định danh',['flu']],
+  ['J10.8','Cúm có biểu hiện khác, virus cúm mùa đã định danh',['flu']],
+  ['J11.0','Cúm có viêm phổi, virus chưa định danh',['flu']],
+  ['J11.1','Cúm có biểu hiện hô hấp khác, virus chưa định danh',['flu']],
+  ['J11.8','Cúm có biểu hiện khác, virus chưa định danh',['flu']],
   ['J45.9','Hen phế quản',['asthma']],
   ['N39.0','Nhiễm khuẩn tiết niệu',[]],
   ['F41.1','Rối loạn lo âu lan toả',['depression']],
@@ -1457,6 +1462,9 @@ const LABS = [
   // "tăng > 2 lần giới hạn trên" trong tiêu chuẩn nhồi máu cơ tim cũ (MONICA). Chưa đối chiếu được văn bản QĐ 320/QĐ-BYT — bác sĩ đã duyệt 2026-11-29
   ['Máu','ck','CK (creatin kinase)','U/L','Nam 24–190; nữ 24–167 (37 °C — tham khảo, tuỳ phòng xét nghiệm)','n'],
   ['Máu','ckmb','CK-MB','U/L','< 24 (hoạt độ, tham khảo). CK-MB/CK > 6% gợi ý nguồn gốc cơ tim; WHO (MONICA): tăng > 2 lần giới hạn trên + triệu chứng / điện tim gợi ý nhồi máu cơ tim','n'],
+  ['Máu','crp','CRP (protein phản ứng C)','mg/L','< 5 (tham khảo, tuỳ phòng xét nghiệm)','n'],   // bác sĩ yêu cầu 2026-11-29
+  ['Máu','ldh','LDH (lactat dehydrogenase)','U/L','Người lớn 135–225 (IFCC, 37 °C — tham khảo, tuỳ phòng xét nghiệm)','n'],   // bác sĩ yêu cầu 2026-11-29
+  ['Máu','pct','Procalcitonin','ng/mL','< 0,05 bình thường; < 0,25 ít nghĩ nhiễm khuẩn; ≥ 0,5 gợi ý nhiễm khuẩn toàn thân; ≥ 2 nguy cơ nhiễm khuẩn huyết nặng (tham khảo)','n'],   // bác sĩ yêu cầu 2026-11-29
   ['Máu','hbsag','HBsAg','','Âm tính','t'],
   ['Máu','antihcv','Anti-HCV','','Âm tính','t'],
   ['Máu','tsh','TSH','mIU/L','0,4–4,0','n'],
@@ -2653,6 +2661,7 @@ const TEMPLATES_SEED = [
  {id:'adv_psych', cat:'advice', title:'Tâm bệnh', tags:['depression','bipolar','insomnia','anorexia','bulimia','tag:ssri','tag:snri'], text:'Uống thuốc đúng giờ, đủ liều; không tự ý ngừng thuốc. Tránh mang thai trong thời gian sử dụng thuốc. Báo bác sĩ ngay lập tức khi xuất hiện triệu chứng bất thường (nôn, tiêu chảy, đau bụng, vàng da, rối loạn ý thức, co giật, sốt cao, mẩn ngứa, đau ngực, khó thở, đau đầu, chóng mặt, yếu liệt, tê bì tay chân…) hoặc tác dụng phụ khi sử dụng thuốc khác. Mang theo phiếu này và các kết quả xét nghiệm khi tái khám.\nĂn chế độ ăn Địa Trung Hải, thức ăn mềm, dễ tiêu; giảm đường, giảm ngọt; tránh chất kích thích; uống đủ nước; tránh nước ép bưởi.\nLập lịch hoạt động có niềm vui và có mục đích, tăng dần mức độ. Hoạt động thể lực 30–45 phút/ngày × 3–5 ngày/tuần.\nĐi ngủ và thức dậy vào giờ cố định, ngủ đủ 8–9 giờ/ngày. Ra nắng vào buổi sáng. Tập luyện cách thích nghi, đối phó với stress.'},
  {id:'adv_viagra', cat:'advice', title:'Dùng Viagra (sildenafil)', tags:['sexual_dysf','tag:pde5'], text:'Ăn ít dầu mỡ.\nTái khám lại ngay lập tức khi: mất thị lực đột ngột, cương kéo dài > 1 giờ.'},
  {id:'adv_trazo', cat:'advice', title:'Dùng trazodon', tags:['tag:trazodone'], text:'Tái khám ngay lập tức khi: hồi hộp, đánh trống ngực, hụt hơi, khó thở, đau ngực, ngất, rối loạn cương dương.'},
+ {id:'adv_flu', cat:'advice', title:'Cúm', tags:['flu'], text:'Uống thuốc theo đơn, không tự ý bỏ thuốc. Quên thuốc: uống ngay khi nhớ; nếu gần liều kế tiếp trong 2 giờ thì bỏ liều đã quên, không uống gấp đôi; giữ khoảng cách 12 giờ. Bổ sung dinh dưỡng, giữ ấm cơ thể, tránh uống nước lạnh, ăn đồ chua cay, nhiều mỡ. Tái khám sau 1 tuần. Khám lại ngay lập tức khi: Đau ngực, khó thở nhiều, li bì, nôn, đờm đổi màu. Đeo khẩu trang, vệ sinh tay, hô hấp khi ho'},   // bác sĩ soạn 2026-11-29
  {id:'adv_sleep', cat:'advice', title:'Rối loạn giấc ngủ', tags:['sleep_dis','insomnia'], text:'Bổ sung dinh dưỡng, vitamin nhóm B và khoáng chất. Chế độ ăn dễ tiêu hóa (mềm, nhiều xơ), đủ vitamin và khoáng chất (hoa quả…). Tránh chất kích thích như cà phê, rượu, trà, nước tăng lực, thuốc lá, uống đủ nước.\nChỉ đi ngủ khi buồn ngủ. Tập thức ngủ đúng giờ; hằng sáng thức dậy vào một giờ nhất định, không phụ thuộc thời lượng ngủ đêm trước. Ngày ngủ đủ 7–8 giờ.\nThiết lập chế độ tập luyện thể dục thể thao hằng ngày (không tập gắng sức sát giờ ngủ). Sử dụng kỹ thuật thư giãn như: giãn cơ tiến triển, hít thở sâu, thiền, nghe nhạc nhẹ trước ngủ.\nChỉ dùng giường để ngủ và sinh hoạt tình dục; không đọc, xem ti vi, dùng điện thoại, ăn trên giường. Nếu không ngủ được sau khoảng 20 phút, rời giường, sang phòng khác làm việc nhẹ nhàng, chỉ quay lại khi buồn ngủ; lặp lại nếu cần.\nTiếp xúc ánh nắng vào buổi sáng. Tránh các căng thẳng tâm lý mạnh trong cuộc sống. Thiết lập chế độ làm việc hợp lý.'},
  {id:'adv_behav', cat:'advice', title:'Rối loạn hành vi', tags:['behav_dis'], text:'Tái khám sau 2 tuần. Uống thuốc đúng giờ, đủ liều; không tự ý ngừng thuốc. Báo bác sĩ ngay lập tức khi xuất hiện triệu chứng bất thường (nôn, tiêu chảy, đau bụng, vàng da, rối loạn ý thức, co giật, sốt cao, mẩn ngứa, đau ngực, khó thở, đau đầu, chóng mặt, yếu liệt, tê bì tay chân…) hoặc tác dụng phụ khi sử dụng thuốc khác. Mang theo phiếu này và các kết quả xét nghiệm khi tái khám.\nTâm lý trị liệu – CBT: học chiến lược đối phó mới, kỹ năng giải quyết vấn đề; cá nhân hoặc nhóm, có sự tham gia của cha mẹ. Dạy giải quyết vấn đề: xác định vấn đề, nghĩ cách giải quyết, chọn cách tốt nhất và thử. Dạy trẻ nhận biết dấu hiệu tức giận của bản thân (nắm chặt tay, mím môi, nhíu mày) và dừng lại suy nghĩ "Không đánh. Làm điều khác". Khen ngợi hành vi tốt cụ thể, phớt lờ hành vi gây chú ý nhỏ, ra lệnh rõ ràng, hệ thống điểm thưởng, hậu quả cho hành vi tiêu cực, không trừng phạt thân thể. Theo dõi: kết quả học tập, quan hệ gia đình, hành vi ở trường (phối hợp giáo viên); sử dụng chất, ý tưởng tự sát, hành vi phạm pháp.\nĂn chế độ ăn Địa Trung Hải, thức ăn mềm, dễ tiêu; giảm đường, giảm ngọt; tránh chất kích thích; uống đủ nước; tránh nước ép bưởi.\nLập lịch hoạt động có niềm vui và có mục đích, tăng dần mức độ. Hoạt động thể lực 30–45 phút/ngày × 3–5 ngày/tuần.\nĐi ngủ và thức dậy vào giờ cố định, ngủ đủ 8–9 giờ/ngày. Ra nắng vào buổi sáng. Tập luyện cách thích nghi, đối phó với stress.'},
  {id:'adv_cog', cat:'advice', title:'Rối loạn nhận thức', tags:['cog_dis','dementia'], text:'Uống thuốc đúng giờ, đủ liều; không tự ý ngừng thuốc. Báo bác sĩ ngay lập tức khi xuất hiện triệu chứng bất thường (nôn, tiêu chảy, đau bụng, vàng da, rối loạn ý thức, co giật, sốt cao, mẩn ngứa, đau ngực, khó thở, đau đầu, chóng mặt, yếu liệt, tê bì tay chân…) hoặc tác dụng phụ khi sử dụng thuốc khác. Mang theo phiếu này và các kết quả xét nghiệm khi tái khám.\nBổ sung dinh dưỡng, vitamin, khoáng chất; chế độ ăn Địa Trung Hải, MIND (rau lá xanh, các loại hạt, quả mọng, đậu, ngũ cốc nguyên hạt, cá, dầu ô liu; hạn chế thịt đỏ, bơ, phô mai, đồ chiên, đồ ngọt); bổ sung omega-3, DHA. Theo dõi cân nặng. Ăn chậm, chia nhiều bữa nhỏ, thức ăn dễ cầm, dễ nhai. Tránh chất kích thích. Uống đủ nước.\nVận động trị liệu, ngôn ngữ trị liệu, liệu pháp mùi hương và massage; âm nhạc. Lập lịch hoạt động có niềm vui và có mục đích, tăng dần mức độ. Hoạt động thể lực, tập thăng bằng, sức cơ phòng ngã 30–45 phút/ngày × 3–5 ngày/tuần.\nĐi ngủ và thức dậy vào giờ cố định, ngủ đủ 8–9 giờ/ngày. Ra nắng vào buổi sáng. Tập luyện cách thích nghi, đối phó với stress.\nDạy chiến lược ghi nhớ, tạo danh sách, dán nhãn đồ vật trong nhà. Bảo đảm môi trường an toàn cho bệnh nhân và người xung quanh.'},

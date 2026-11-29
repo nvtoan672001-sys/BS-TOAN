@@ -189,7 +189,7 @@ def main():
             r = pg.evaluate("""async () => { const d = S.drugs.find(x => x.id === 'tiane12'); d.p = 9999; delete d.preg; d.warn = 'cũ';
                 await Store.put('drugs', d); S.settings.seedUpdated = []; await saveSettings(); await loadAll();
                 const e = S.drugs.find(x => x.id === 'tiane12'); return {p: e.p, preg: e.preg && e.preg.lv, warn: e.warn, ver: S.settings.seedUpdated}; }""")
-            assert r['p'] == 9999 and r['preg'] == 3 and r['warn'] != 'cũ' and r['ver'] == ['stahl-2026-10', 'moi-2026-10', 'tha-abcd-2026-10-30', 'zolpidem-2026-11-02', 'trazodon-2026-11-02', 'mirtazapin-2026-11-02', 'tca-2026-11-02', 'diazepam-2026-11-02', 'piracetam-2026-11-05', 'donepezil-2026-11-07', 'piracetam400-2026-11-07', 'amitriptylin-2026-11-09', 'alprazolam-bo-05-2026-11-09', 'fluoxetin-bo-20-2026-11-12', 'sertralin-2026-11-12', 'fluvoxamin-2026-11-12', 'venlafaxin-2026-11-12', 'mirtazapin-2026-11-12', 'amitriptylin-luu-y-2026-11-12', 'valproat-2026-11-12', 'olanzapin-2026-11-12', 'quetiapin-2026-11-12', 'risperidon-luu-y-2026-11-12', 'sulpirid-2026-11-12', 'sulpirid-than-2026-11-12', 'escitalopram-2026-11-14', 'paroxetin-2026-11-14', 'duloxetin-2026-11-14', 'propranolol-2026-11-14', 'diazepam-bo-2026-11-15', 'pregabalin-2026-11-15', 'hydroxyzin-2026-11-15', 'etifoxin-bo-2026-11-15', 'zopiclon-2026-11-15', 'melatonin-2026-11-15', 'zolpidem-2026-11-15', 'zaleplon-2026-11-15', 'sildenafil-2026-11-15', 'trazodon-2026-11-16', 'lamotrigin-2026-11-16', 'tuong-tac-tam-than-2026-11-09'], r
+            assert r['p'] == 9999 and r['preg'] == 3 and r['warn'] != 'cũ' and r['ver'] == ['stahl-2026-10', 'moi-2026-10', 'tha-abcd-2026-10-30', 'zolpidem-2026-11-02', 'trazodon-2026-11-02', 'mirtazapin-2026-11-02', 'tca-2026-11-02', 'diazepam-2026-11-02', 'piracetam-2026-11-05', 'donepezil-2026-11-07', 'piracetam400-2026-11-07', 'amitriptylin-2026-11-09', 'alprazolam-bo-05-2026-11-09', 'fluoxetin-bo-20-2026-11-12', 'sertralin-2026-11-12', 'fluvoxamin-2026-11-12', 'venlafaxin-2026-11-12', 'mirtazapin-2026-11-12', 'amitriptylin-luu-y-2026-11-12', 'valproat-2026-11-12', 'olanzapin-2026-11-12', 'quetiapin-2026-11-12', 'risperidon-luu-y-2026-11-12', 'sulpirid-2026-11-12', 'sulpirid-than-2026-11-12', 'escitalopram-2026-11-14', 'paroxetin-2026-11-14', 'duloxetin-2026-11-14', 'propranolol-2026-11-14', 'diazepam-bo-2026-11-15', 'pregabalin-2026-11-15', 'hydroxyzin-2026-11-15', 'etifoxin-bo-2026-11-15', 'zopiclon-2026-11-15', 'melatonin-2026-11-15', 'zolpidem-2026-11-15', 'zaleplon-2026-11-15', 'sildenafil-2026-11-15', 'trazodon-2026-11-16', 'lamotrigin-2026-11-16', 'oseltamivir-2026-11-29', 'tuong-tac-tam-than-2026-11-09'], r
             assert pg.evaluate("S.drugs.find(x => x.id === 'quet100n').lact.lv") == 1, 'quetiapin cho con bú phải theo LactMed (mức lưu ý)'
             # Methylphenidat (bác sĩ đặt 2026-11-05): chặn theo tiền sử; cách dùng chọn sẵn; lưu ý chỉnh liều
             MB = "([id, o]) => { const p = JSON.parse(JSON.stringify(curP())), v = JSON.parse(JSON.stringify(curV())); Object.assign(p, o); v.hpi = ''; v.dx = {icd: '', text: ''}; p.meds = []; return drugBlockReasons(p, v, drugById(id)).join(' | '); }"
@@ -1852,6 +1852,41 @@ def main():
             assert r == [True, True, False, True], r
             # CK, CK-MB (2026-11-29)
             assert pg.evaluate("() => ['ck', 'ckmb'].every(k => LABS.some(l => l[1] === k && l[5] === 'n' && l[3] === 'U/L'))")
+            # Oseltamivir 75 mg (bác sĩ đặt 2026-11-29): sáng 1, tối 1 × 5 ngày; cách dùng có sẵn
+            r = pg.evaluate('''() => { const d = drugById('osel75'), l = rxLine(d, curV()); return [!!S.drugs.find(x => x.id === 'osel75'), [l.s, l.tr, l.c, l.t, l.days].join(','), d.howOpts[0], /BYT 2026/.test(d.dnote)]; }''')
+            assert r == [True, '1,0,0,1,5', 'Uống sau ăn 1 viên, ngày uống 2 lần sáng-tối', True], r
+            # Oseltamivir — liều theo tuổi, cân nặng (bảng BYT 2025; 2026-11-29)
+            r = pg.evaluate('''() => { const v = {date: '2026-11-29', vitals: {}}; const D = (p, kg) => oseltamivirDose(p, {...v, vitals: {weight: kg}});
+              return [D({birthYear: 1990}, 60), D({birthYear: 2020}, 14), D({birthYear: 2018}, 30), D({dob: '2026-01-10'}, 8), D({dob: '2026-05-01'}, 6)]; }''')
+            assert '75 mg × 2' in r[0] and '30 mg × 2' in r[1] and '60 mg × 2' in r[2] and '3,5 mg/kg' in r[3] and '28 mg' in r[3] and '0–8 tháng' in r[4] and '18 mg' in r[4], r
+            # Oseltamivir — chặn CrCl < 10, tiền sử thận nhân tạo (2026-11-29)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), n0 = p.condNote, rm0 = p.renalManual, d = drugById('osel75');
+              const B = () => drugBlockReasons(p, v, d).some(t => /^oseltamivir:/.test(t));
+              p.condNote = ''; p.renalManual = {egfr: 80, date: v.date}; const r = [B()];
+              p.condNote = 'Thận nhân tạo 3 lần/tuần'; r.push(B()); p.condNote = 'Không chạy thận'; r.push(B()); p.condNote = '';
+              p.condNote = n0; p.renalManual = rm0; return r; }''')
+            assert r == [False, True, False], r
+            # Lời dặn cúm (bác sĩ soạn 2026-11-29): mẫu adv_flu, gợi ý khi chẩn đoán J09–J11 (cond flu)
+            r = pg.evaluate('''() => { const t = TEMPLATES_SEED.find(x => x.id === 'adv_flu'); return [!!t && t.tags.includes('flu') && /Tái khám sau 1 tuần/.test(t.text), ['J09', 'J10.1', 'J11.8'].every(c => (ICD.find(x => x[0] === c) || [, , []])[2].includes('flu')), S.tpls.some(x => x.id === 'adv_flu')]; }''')
+            assert r == [True, True, True], r
+            # Cúm + > 18 tuổi → tự kê oseltamivir đủ liều; bị chặn thì không (bác sĩ đặt 2026-11-29)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), h0 = v.hpi, dx0 = JSON.stringify(v.dx), rx0 = v.rx, a0 = v.autoAD, l0 = v.autoADLines, m0 = p.meds, c0 = p.conds, n0 = p.condNote, by0 = p.birthYear, dob0 = p.dob, rm0 = p.renalManual;
+              p.meds = []; p.conds = []; p.condNote = ''; p.dob = ''; p.renalManual = {egfr: 80, date: v.date};
+              const R = (age, icd, note) => { p.birthYear = +v.date.slice(0, 4) - age; p.condNote = note || ''; v.rx = []; v.autoAD = []; v.autoADLines = []; v.hpi = 'Sốt, ho'; v.dx = {...v.dx, icd, icd2: '', main: '', secondary: ''}; afterChange('v.dx.icd');
+                const l = v.rx.find(x => x.drugId === 'osel75'); return l ? [l.s, l.tr, l.c, l.t, l.days, l.how].join('|') : ''; };
+              const r = [R(40, 'J10.1 – Cúm'), R(15, 'J10.1 – Cúm'), R(40, 'J06.9 – Nhiễm khuẩn hô hấp trên'), R(40, 'J11.0 – Cúm', 'Thận nhân tạo')];
+              v.hpi = h0; v.dx = JSON.parse(dx0); v.rx = rx0; v.autoAD = a0; v.autoADLines = l0; p.meds = m0; p.conds = c0; p.condNote = n0; p.birthYear = by0; p.dob = dob0; p.renalManual = rm0; return r; }''')
+            assert r == ['1|0|0|1|5|Uống sau ăn 1 viên, ngày uống 2 lần sáng-tối', '', '', ''], r
+            # LDH, procalcitonin (bác sĩ yêu cầu 2026-11-29)
+            assert pg.evaluate("() => ['ldh', 'pct'].every(k => LABS.some(r => r[1] === k && r[5] === 'n'))")
+            # Sốt → tự chọn CLS (bác sĩ đặt 2026-11-29)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), o0 = v.orders, r0 = v.reason, h0 = v.hpi, f0 = v.feverAuto;
+              const R = (reason, hpi) => { v.orders = []; v.feverAuto = false; v.reason = reason; v.hpi = hpi; afterChange('v.reason'); return v.orders.map(o => o.key).join(','); };
+              const r = [R('Sốt 2 ngày', ''), R('Ho', 'Ho khan, sốt nhẹ về chiều'), R('Ho', 'Không sốt, ho khan'), R('Mất ngủ', 'Hay sốt ruột')];
+              v.orders = []; v.feverAuto = false; v.reason = 'Sốt'; afterChange('v.reason'); v.orders = []; afterChange('v.hpi'); const again = v.orders.length;
+              v.orders = o0; v.reason = r0; v.hpi = h0; v.feverAuto = f0; return r.concat([again]); }''')
+            full = 'ctm,na,k,cl,ure,ast,alt,creat,crp,rt_covid,rt_flu,xq_nguc'
+            assert r == [full, full, '', '', 0], r
             # Khám lâm sàng theo cơ quan (bác sĩ đặt 2026-11-12)
             r = pg.evaluate("""() => { const v = curV(), s0 = S.view.step, e0 = JSON.stringify(v.examSys || {}); v.examSys = {};
               go({name: 'visit', pid: S.view.pid, vid: v.id, step: 1}); const sel = document.querySelector('select.howpick[data-for="v.examSys.cv"]');

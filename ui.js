@@ -67,6 +67,7 @@ function afterChange(path){
     if(v){ if(path === 'v.dx.disp'){ v.dx.dispManual = true; v.dx.dispAuto = false; }
       else if(/^v\.(mental|hpi$|exam$|examSys\.|vitals\.|dx\.(icd2?|main|secondary)$|orders\.)|^p\.(conds|condNote|bodyFat|weight|height)$/.test(path)) autoRefer(v, p);
       if(/^v\.(hpi$|mental\.sx)/.test(path)) autoPsyOrders(p, v);
+      if(/^v\.(hpi|reason)$/.test(path)) autoFeverOrders(p, v);
       if(/^v\.(hpi$|dx\.icd2?$|vitals\.(weight|height)$|mental\.sx|orders\.)|^p\.(conds|condNote)$/.test(path) && autoSertraline(p, v) && S.view.step === 3) setTimeout(() => renderMain(true), 400); }
     if(p) savePatient(p);
     if(path === 'p.name' || path === 'p.phone') renderPlist();
@@ -263,6 +264,15 @@ function autoCogOrders(p, v){
   keys.forEach(k => { const l = LABS.find(x => x[1] === k); v.orders.push({id: uid('o'), key: k, name: l[2], unit: l[3], ref: l[4], type: l[5], value: '', flag: '', note: ''}); });
   return keys.length;
 }
+// Sốt (feverText) → tự chọn FEVER_LABS một lần mỗi lượt khám (v.feverAuto) — bác sĩ bỏ bớt thì không thêm lại; không áp cho hồ sơ cũ
+function autoFeverOrders(p, v){
+  if(!v || v.kind === 'old' || v.feverAuto || !feverText(v)) return 0;
+  v.feverAuto = true;
+  const keys = FEVER_LABS.filter(k => !v.orders.some(o => o.key === k) && LABS.some(x => x[1] === k));
+  keys.forEach(k => { const l = LABS.find(x => x[1] === k); v.orders.push({id: uid('o'), key: k, name: l[2], unit: l[3], ref: l[4], type: l[5], value: '', flag: '', note: ''}); });
+  if(keys.length) toast('Có sốt: đã tự chọn công thức máu, điện giải đồ, ure, AST, ALT, creatinin, CRP, test nhanh COVID-19, cúm A/B, X-quang ngực thẳng — anh kiểm tra lại');
+  return keys.length;
+}
 // Tự chọn trắc nghiệm tâm lý theo psyAutoPlan: mỗi trắc nghiệm chỉ tự thêm một lần mỗi lượt khám (v.psyAutoKeys) — bác sĩ bỏ bớt thì không thêm lại; không áp cho hồ sơ cũ
 function autoPsyOrders(p, v){
   if(!v || v.kind === 'old') return 0;
@@ -317,6 +327,8 @@ const AUTO_AD = [
     why: 'Rối loạn lo âu kèm béo phì / đái tháo đường / rối loạn lipid / BMI > 23', drugs: [['sert50', 'sertralin']]},
   // Rối loạn lo âu khác F41.x (chẩn đoán chính / phụ) + bệnh sử ăn kém (không phủ định) → mirtazapin (bác sĩ đặt 2026-11-17)
   {dx: /^F41/i, test: hpiSays(['an kem', 'an uong kem']), why: 'Rối loạn lo âu kèm ăn kém', drugs: [['mirta30n', 'mirtazapin']]},
+  // Cúm (J09, J10.x, J11.x — chính hoặc phụ) + > 18 tuổi → tự kê Oseltamivir 75 mg đủ liều mặc định 1-0-0-1 × 5 ngày (bác sĩ đặt 2026-11-29); bị quy tắc chặn thì không kê
+  {dx: /^J(09|1[01])/i, test: (p, v) => (ageOf(p, v.date) ?? 0) > 18, why: 'Chẩn đoán cúm, > 18 tuổi', full: true, drugs: [['osel75', 'oseltamivir']]},
   // Rối loạn hỗn hợp lo âu và trầm cảm F41.2 → sertralin (bác sĩ đặt 2026-11-16)
   {dx: /^F41\.2/i, test: () => true, why: 'Rối loạn hỗn hợp lo âu và trầm cảm', drugs: [['sert50', 'sertralin']]},
   // Mọi giai đoạn trầm cảm / trầm cảm tái diễn (F32.x, F33.x) → sertralin + olanzapin (bác sĩ đặt 2026-11-15, theo đúng yêu cầu: không giới hạn ở thể có loạn thần)
@@ -360,8 +372,9 @@ function autoSertraline(p, v){
       const d = pick(id, hc); if(!d) return;
       const blk = pairBlockReasons(p, v, d).concat(drugBlockReasons(p, v, d));
       if(blk.length){ toast(`${r.why} — chưa tự chọn ${d.n} vì: ${blk[0]}`); return; }
-      const l = {id: uid('r'), drugId: d.id, s: 0, tr: 0, c: 0, t: 0, days: null, how: '', note: ''}; v.rx.push(l); lines.push(l.id);
-      toast(`${r.why}: đã tự chọn ${d.n} — anh điền liều, số ngày, cách dùng`); added = true;
+      // r.full (2026-11-29): kê sẵn liều / số ngày / cách dùng mặc định của thuốc (rxLine) thay vì dòng trống
+      const l = r.full ? {...rxLine(d, v), how: d.how || (d.howOpts || [])[0] || ''} : {id: uid('r'), drugId: d.id, s: 0, tr: 0, c: 0, t: 0, days: null, how: '', note: ''}; v.rx.push(l); lines.push(l.id);
+      toast(r.full ? `${r.why}: đã tự kê ${d.n} (${[l.s, l.tr, l.c, l.t].join('-')} × ${l.days} ngày) — anh kiểm tra lại` : `${r.why}: đã tự chọn ${d.n} — anh điền liều, số ngày, cách dùng`); added = true;
     });
   });
   return added;
@@ -946,7 +959,7 @@ const ACT = {
       conds: [], allergies: [], meds: [], risk: {smoke: 'never', alcohol: 'no'}, fam: [], screen: {}, recalls: [], visits: [], activity: 'sedentary'};
     S.patients.push(p);
     if(a.dataset.only){ savePatient(p); go({name: 'patient', pid: p.id, tab: 'profile'}); return; }
-    const v = newVisitObj(p, 'clinic'); v.reason = n.reason || ''; p.visits.push(v); const nAuto = autoCogOrders(p, v), nF33 = autoF33Orders(p, v); savePatient(p);
+    const v = newVisitObj(p, 'clinic'); v.reason = n.reason || ''; p.visits.push(v); const nAuto = autoCogOrders(p, v), nF33 = autoF33Orders(p, v); autoFeverOrders(p, v); savePatient(p);
     go({name: 'visit', pid: p.id, vid: v.id, step: 1}); if(nAuto) toast(`Tiền sử rối loạn nhận thức: đã tự chọn ${nAuto} chỉ định cận lâm sàng`);
   },
   openP: a => go({name: 'patient', pid: a.dataset.id, tab: a.dataset.tab || 'visits'}),
@@ -1028,7 +1041,7 @@ const ACT = {
   addDemo: async () => { const p = demoPatient(); S.patients.push(p); await Store.put('patients', p); render(); },
   wipeAll: async () => { if(!confirm('XOÁ TOÀN BỘ bệnh nhân, danh mục, mẫu?' + (Store.mode === 'dir' ? ' (Các file sẽ được chuyển vào du-lieu\\da-xoa)' : ''))) return; if(!confirm('Anh đã sao lưu chưa? Thao tác không hoàn tác được.')) return; for(const s of ['patients', 'drugs', 'templates', 'files', 'kv']) await Store.clear(s); await seedAll(false); S.view = {name: 'home'}; render(); toast('Đã xoá toàn bộ dữ liệu'); },
 };
-function rxLine(d, v){ return {id: uid('r'), drugId: d.id, s: d.dose[0], tr: d.dose[1], c: d.dose[2], t: d.dose[3], days: isBzd(d) ? Math.min(num(v.plan.followDays) || 7, BZD_MAX_DAYS) : (num(v.plan.followDays) || 7), how: d.how || '', note: ''}; }
+function rxLine(d, v){ return {id: uid('r'), drugId: d.id, s: d.dose[0], tr: d.dose[1], c: d.dose[2], t: d.dose[3], days: isBzd(d) ? Math.min(num(v.plan.followDays) || 7, BZD_MAX_DAYS) : (num(d.defDays) || num(v.plan.followDays) || 7), how: d.how || '', note: ''}; }   // defDays: số ngày mặc định riêng của thuốc (oseltamivir 5 ngày, 2026-11-29)
 // Quy tắc phòng khám: không cho thêm SSRI/SNRI khi có lý do chặn (ssriBlockReasons); trả về true nếu bị chặn
 function rxBlocked(d){ const pr = pairBlockReasons(curP(), curV(), d);
   if(pr.length){ alert(`Không kê cùng lúc ${d.n} với:\n- ${pr.join('\n- ')}\n\nTương tác chống chỉ định / nguy cơ cao — anh chọn thuốc khác hoặc bỏ thuốc đang kê.`); return true; }
@@ -1156,7 +1169,7 @@ async function loadAll(){
   await purgeDemo();
 }
 // Mẫu lời dặn bổ sung sau khi phát hành: chỉ thêm id chưa có, mỗi id đúng một lần (BS đã xoá thì không thêm lại)
-const TPL_ADDED = ['adv_psych', 'adv_viagra', 'adv_ed', 'adv_pe', 'adv_sex_f', 'adv_relax', 'adv_trazo', 'adv_sleep', 'adv_child_psy', 'adv_asd', 'adv_stutter', 'adv_cog', 'adv_behav'];
+const TPL_ADDED = ['adv_psych', 'adv_viagra', 'adv_ed', 'adv_pe', 'adv_sex_f', 'adv_relax', 'adv_trazo', 'adv_sleep', 'adv_child_psy', 'adv_asd', 'adv_stutter', 'adv_cog', 'adv_behav', 'adv_flu'];
 // Sửa nội dung mẫu đã phát hành: thay đoạn `from` bằng `to` một lần (nhớ ở settings.tplUpdated); mẫu bác sĩ đã sửa đoạn đó thì giữ nguyên
 const TPL_UPDATES = [{ver: 'psych-mang-thai-2026-10-28', id: 'adv_psych', from: 'không tự ý ngừng thuốc. Báo bác sĩ', to: 'không tự ý ngừng thuốc. Tránh mang thai trong thời gian sử dụng thuốc. Báo bác sĩ'},
   {ver: 'tre-em-theo-doi-2026-11-05', id: 'adv_child_psy', from: 'hỗ trợ trẻ.', to: 'hỗ trợ trẻ.\nTheo dõi phát triển: cân nặng, chiều cao, kỹ năng ngôn ngữ, xã hội, học tập. Theo dõi đáp ứng của giáo viên, người xung quanh. Tái khám sau 2 tuần.'}];
@@ -1213,7 +1226,7 @@ const SEED_ADDED = ['gavis10',
   // Risperdal 1 mg — 2026-11-07
   'risperdal1',
   // alprazolam 0,25 mg thay 0,5 mg — 2026-11-09
-  'alpra025n', 'alpra025f', 'prozac10', 'bupro150', 'seduxen5', 'buspi5', 'stresam50', 'eszopi2', 'doxep3', 'diphen25', 'moda200', 'flib100', 'milna25', 'naltrex25', 'varen05'];
+  'alpra025n', 'alpra025f', 'prozac10', 'bupro150', 'seduxen5', 'buspi5', 'stresam50', 'eszopi2', 'doxep3', 'diphen25', 'moda200', 'flib100', 'milna25', 'naltrex25', 'varen05', 'osel75'];
 async function addNewSeedDrugs(){
   const done = S.settings.seedAdded || [], todo = SEED_ADDED.filter(id => !done.includes(id));
   if(!todo.length) return;
@@ -1261,6 +1274,7 @@ const SEED_UPDATES = [{ver: 'stahl-2026-10', ids: SEED_ADDED.slice(1)},   // 44 
   {ver: 'sildenafil-2026-11-15', ids: ['silde50'], only: ['how', 'howOpts', 'dnote']},
   {ver: 'trazodon-2026-11-16', ids: ['trazo50'], only: ['how', 'howOpts', 'dnote', 'dose']},
   {ver: 'lamotrigin-2026-11-16', ids: ['lamo50n', 'lamo50f'], only: ['how', 'howOpts', 'dnote', 'dose']},
+  {ver: 'oseltamivir-2026-11-29', ids: ['osel75'], only: ['dnote', 'preg']},
   {ver: 'tuong-tac-tam-than-2026-11-09', ids: DRUGS_SEED.filter(d => PSY_EXTRA_TAGS[d.hc]).map(d => d.id), only: ['tags']}];                          // ưu tiên khuyến cáo mới hơn Stahl 2004 (LactMed, FDA/EMA, SmPC)
 const SEED_CLIN = ['tags', 'how', 'howOpts', 'dnote', 'ae', 'warn', 'pro', 'con', 'renal', 'hep', 'old', 'preg', 'lact', 'cond'];
 async function updateSeedDrugs(){
