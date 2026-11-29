@@ -1836,6 +1836,22 @@ def main():
             r = pg.evaluate('''() => { const ids = (age, conds) => { const p = {sex: 'Nam', birthYear: new Date().getFullYear() - age, conds: conds || [], visits: [], risk: {}}; return screenList(p).filter(s => s.r.grp === 'vx').map(s => s.r.id).sort().join(','); };
               const h = tabScreen({id: 'px', sex: 'Nam', birthYear: 1980, conds: [], visits: [], risk: {}, screen: {}, recalls: []}); return [ids(0), ids(30), ids(80), ids(55, ['diabetes']), h.includes('Tiêm chủng (vắc xin)')]; }''')
             assert r == ['vx_epi,vx_flu,vx_rota', 'vx_dengue,vx_flu,vx_hbv', 'vx_covid,vx_dengue,vx_flu,vx_hbv,vx_rsv', 'vx_covid,vx_dengue,vx_flu,vx_hbv,vx_rsv', True], r
+            # Test nhanh: cúm, COVID, Dengue NS1, Dengue IgM/IgG — ô tải ảnh + chọn Dương / Âm tính (2026-11-29)
+            r = pg.evaluate('''() => { const ks = ['rt_flu', 'rt_covid', 'dengue_ns1', 'dengue_ab']; const v = curV(), p = curP(), o0 = v.orders, f0 = v.files;
+              v.orders = [{id: 'o_rt', key: 'rt_flu', name: 'Test nhanh cúm (A/B)', unit: '', ref: 'Âm tính', type: 'r', value: 'Dương tính', flag: '', note: ''}]; v.files = [{id: 'f_rt', name: 'cum.jpg', type: 'image/jpeg', size: 1, ord: 'o_rt'}];
+              const h = step2(p, v); v.orders = o0; v.files = f0;
+              return [ks.every(k => LABS.some(l => l[1] === k && l[5] === 'r')) && LABS.some(l => l[1] === 'pcr' && l[5] === 't' && l[4] === ''), h.includes('class="ordFileUp" data-id="o_rt"'), h.includes('cum.jpg'), /<option value="Dương tính" selected/.test(h)]; }''')
+            assert r == [True, True, True, True], r
+            # Cúm (J09–J11) + aspirin → lưu ý dừng aspirin (bác sĩ đặt 2026-11-29)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), dx0 = JSON.stringify(v.dx), rx0 = v.rx, m0 = p.meds;
+              p.meds = []; v.rx = [{id: 'ra', drugId: 'asp81', s: 1, tr: 0, c: 0, t: 0, days: 5}];
+              const W = icd => { v.dx = {...v.dx, icd, icd2: ''}; return checkAll(p, v).items.some(x => /dừng aspirin/.test(x.m)); };
+              const r = [W('J10.1 – Cúm có biểu hiện hô hấp khác'), W('J11.0 – Cúm có viêm phổi'), W('K29.7 – Viêm dạ dày')];
+              v.rx = []; p.meds = [{id: 'ma', drugId: 'asp81'}]; r.push(W('J09 – Cúm'));
+              v.dx = JSON.parse(dx0); v.rx = rx0; p.meds = m0; return r; }''')
+            assert r == [True, True, False, True], r
+            # CK, CK-MB (2026-11-29)
+            assert pg.evaluate("() => ['ck', 'ckmb'].every(k => LABS.some(l => l[1] === k && l[5] === 'n' && l[3] === 'U/L'))")
             # Khám lâm sàng theo cơ quan (bác sĩ đặt 2026-11-12)
             r = pg.evaluate("""() => { const v = curV(), s0 = S.view.step, e0 = JSON.stringify(v.examSys || {}); v.examSys = {};
               go({name: 'visit', pid: S.view.pid, vid: v.id, step: 1}); const sel = document.querySelector('select.howpick[data-for="v.examSys.cv"]');

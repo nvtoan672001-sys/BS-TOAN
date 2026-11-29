@@ -1453,6 +1453,10 @@ const LABS = [
   ['Máu','ddimer','D-dimer','µg/mL FEU','< 0,5 (người > 50 tuổi: tuổi × 0,01)','n'],
   ['Máu','ntprobnp','NT-proBNP','pg/mL','< 125 không nghĩ suy tim mạn; < 300 loại trừ suy tim cấp','n'],
   ['Máu','tnths','Troponin T-hs','ng/L','< 14 (bách phân vị 99, tuỳ phòng xét nghiệm)','n'],
+  // CK, CK-MB (bác sĩ yêu cầu 2026-11-29): ngưỡng thường dùng tại phòng xét nghiệm VN (37 °C, IFCC); WHO không ban hành khoảng tham chiếu — chỉ dùng
+  // "tăng > 2 lần giới hạn trên" trong tiêu chuẩn nhồi máu cơ tim cũ (MONICA). Chưa đối chiếu được văn bản QĐ 320/QĐ-BYT — bác sĩ đã duyệt 2026-11-29
+  ['Máu','ck','CK (creatin kinase)','U/L','Nam 24–190; nữ 24–167 (37 °C — tham khảo, tuỳ phòng xét nghiệm)','n'],
+  ['Máu','ckmb','CK-MB','U/L','< 24 (hoạt độ, tham khảo). CK-MB/CK > 6% gợi ý nguồn gốc cơ tim; WHO (MONICA): tăng > 2 lần giới hạn trên + triệu chứng / điện tim gợi ý nhồi máu cơ tim','n'],
   ['Máu','hbsag','HBsAg','','Âm tính','t'],
   ['Máu','antihcv','Anti-HCV','','Âm tính','t'],
   ['Máu','tsh','TSH','mIU/L','0,4–4,0','n'],
@@ -1469,6 +1473,12 @@ const LABS = [
   ['Máu','acth','ACTH (sáng 7–9 giờ)','pg/mL','7,2–63 buổi sáng (tuỳ phòng xét nghiệm)','n'],
   ['Nước tiểu','tptnt','Tổng phân tích nước tiểu','','','t'],
   ['Nước tiểu','acr','Albumin/creatinin niệu (ACR)','mg/mmol','< 3','n'],
+  // Test nhanh (bác sĩ đặt 2026-11-29): kiểu 'r' — kết quả chọn Dương tính / Âm tính + tải ảnh kết quả riêng cho từng test
+  ['Test nhanh','rt_flu','Test nhanh cúm (A/B)','','Âm tính','r'],
+  ['Test nhanh','rt_covid','Test nhanh COVID-19 (kháng nguyên)','','Âm tính','r'],
+  ['Test nhanh','dengue_ns1','Dengue NS1Ag','','Âm tính','r'],
+  ['Test nhanh','dengue_ab','Dengue IgM / IgG','','Âm tính','r'],
+  ['Sinh học phân tử','pcr','PCR','','','t'],   // bác sĩ đặt 2026-11-29: ô kết quả trống, ghi tác nhân + kết quả
   ['H. pylori','hp_ubt','Test thở H. pylori (UBT)','','Âm tính','t'],
   ['H. pylori','hp_stool','Kháng nguyên H. pylori trong phân','','Âm tính','t'],
   ['Hình ảnh','sa_bung','Siêu âm ổ bụng','','','t'],

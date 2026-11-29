@@ -182,6 +182,7 @@ Các phần khác:
 - **Vareniclin `varen05` (2026-11-17)**: chặn tiền sử động kinh (ô / chữ); `renal` lt 30 cảnh báo tối đa 0,5 mg × 2.
 - **Naltrexon `naltrex25` (2026-11-17)**: chặn xơ gan, rối loạn tiền đình (ô / chữ), AST / ALT > 2 × giới hạn trên.
 - **Milnacipran `milna25` (2026-11-16)**: chặn táo bón (bệnh sử), eGFR < 30; hai chiều với digoxin, clonidin, clomipramin (`MIL_PART`).
+- **Cúm + aspirin (2026-11-29)**: `checkAll` — mã J09 / J10 / J11 + aspirin (đơn / dài hạn) → lưu ý mức 2 "dừng aspirin" (không chặn).
 - **Tramadol + thuốc tâm thần (2026-11-15)**: `drugBlockReasons` chặn hai chiều (lý do "tăng nguy cơ co giật"); thuốc tâm thần = `g:'neuro'` trừ cls hỗ trợ / tuần hoàn não, peptid, cholinesterase, NMDA, ergot, MAO-B, tăng tỉnh táo.
 - **Sertralin (2026-11-12)**: chặn khi tiền sử ghi NSAID / rối loạn đông máu, ô glôcôm, nghề lái xe, điện tim QTc dài.
 - **Prozac 10 mg (2026-11-12)**: `prozac10` thay `fluox20n` / `fluox20f` (`off`); chặn < 18 tuổi, ô lưỡng cực / động kinh, eGFR < 10, tiền sử ghi lưỡng cực hoặc đang dùng IMAO.
@@ -240,7 +241,7 @@ Các phần khác:
 `{id, code:'BN0001', demo?, createdAt, updatedAt, name, sex:'Nam'|'Nữ', dob:'YYYY-MM-DD' | birthYear, phone, job, address, height(cm), weight(kg), waist, activity:'sedentary'|…(ACT_LV), exerciseMin, conds:[CONDS.k], condNote, allergies:[ALLERGY.k], allergyText, noAllergy, meds:[{id, drugId? | text?, grp?, dose, note}], risk:{smoke, packYears, quitYear, alcohol:'no'|'some'|'heavy'}, edu?, ethnic?, religion? (2026-11-24), fam:[FAM_CANCER key], famNote, social, screen:{[SCREEN.id]:{last}}, recalls:[{id,title,due,note,done}], renalManual?:{creat,egfr,date}, visits:[Visit]}`
 
 **Lượt khám** (tạo bằng `newVisitObj(p, kind)`):
-`{id, date, kind:'clinic'|'old', place, status:'draft'|'done', reason, informant?, reliability?:'cao'|'tb'|'kem' (2026-11-24), hpi, vitals:{sbp,dbp,pulse,temp,spo2,weight,height,waist}, exam (ô "Ghi thêm"), examSys:{[khoá EXAM_FORM]: chữ}, orders:[{id,key(LABS),name,unit,ref,type,value,flag,note}], files:[{id,name,type,size}], dx:{main, icd:'K29.7 – Tên', secondary, disp, note}, rx:[{id, drugId, s,tr,c,t (liều sáng/trưa/chiều/tối), days, how, note}], rxNote, noRx?:{reason:'home'|'none'|'consult'|'other', note} (lý do không kê đơn; `rxGate(v)` chặn sang bước 4 khi có chẩn đoán mà không có thuốc và không có lý do, trừ `kind:'old'`), plan:{followDays, followDate, followReason, returnSigns, notes}, nutrition:{goal,text}, activity:{minutes,joint,text}, rehab:{text}, tcm:{text}, psych:{phq9,gad7,text}, mental:{sx:[MENTAL_SX item key], severe?:bool (bác sĩ xác nhận "một số triệu chứng đặc biệt nặng" — điều kiện để psyDx xếp trầm cảm nặng; có loạn thần thì tự coi là nặng), weeks, impair:'none'|'marked'|'hosp', hist:[MENTAL_HIST key], excl:[MENTAL_EXCL key], text}, print:{reason,dx,labs,rx,ae,plan,ret,diet,act,rehab,tcm,psych,price: bool}}`
+`{id, date, kind:'clinic'|'old', place, status:'draft'|'done', reason, informant?, reliability?:'cao'|'tb'|'kem' (2026-11-24), hpi, vitals:{sbp,dbp,pulse,temp,spo2,weight,height,waist}, exam (ô "Ghi thêm"), examSys:{[khoá EXAM_FORM]: chữ}, orders:[{id,key(LABS),name,unit,ref,type,value,flag,note}], files:[{id,name,type,size,ord?}] (`ord` = id chỉ định khi tải ở dòng test nhanh, 2026-11-29), dx:{main, icd:'K29.7 – Tên', secondary, disp, note}, rx:[{id, drugId, s,tr,c,t (liều sáng/trưa/chiều/tối), days, how, note}], rxNote, noRx?:{reason:'home'|'none'|'consult'|'other', note} (lý do không kê đơn; `rxGate(v)` chặn sang bước 4 khi có chẩn đoán mà không có thuốc và không có lý do, trừ `kind:'old'`), plan:{followDays, followDate, followReason, returnSigns, notes}, nutrition:{goal,text}, activity:{minutes,joint,text}, rehab:{text}, tcm:{text}, psych:{phq9,gad7,text}, mental:{sx:[MENTAL_SX item key], severe?:bool (bác sĩ xác nhận "một số triệu chứng đặc biệt nặng" — điều kiện để psyDx xếp trầm cảm nặng; có loạn thần thì tự coi là nặng), weeks, impair:'none'|'marked'|'hosp', hist:[MENTAL_HIST key], excl:[MENTAL_EXCL key], text}, print:{reason,dx,labs,rx,ae,plan,ret,diet,act,rehab,tcm,psych,price: bool}}`
 `kind:'old'` là hồ sơ cũ nhập lại từ nơi khác.
 
 **Thuốc** (`DRUGS_SEED`, `danh-muc-thuoc.json`):
@@ -250,7 +251,7 @@ Các phần khác:
 
 **Settings** (`kv` id `settings`): `{clinic, doctor, address, phone, footer, lastBackup, created, demoCleared?}`.
 
-**Bảng tra trong `data.js`**: `LABS` = `[nhóm, key, tên, đơn vị, khoảng tham chiếu, kiểu 'n'|'t']`, `ICD` = `[mã, tên, [cond keys]]`, `RULES` = `{a: tag, b: tag, lv, m}`, `SCREEN` = `{id, t, every(tháng), when(c), how}`.
+**Bảng tra trong `data.js`**: `LABS` = `[nhóm, key, tên, đơn vị, khoảng tham chiếu, kiểu 'n'|'t'|'r']` ('r' = test nhanh: chọn Dương / Âm tính + tải ảnh riêng, 2026-11-29), `ICD` = `[mã, tên, [cond keys]]`, `RULES` = `{a: tag, b: tag, lv, m}`, `SCREEN` = `{id, t, every(tháng), when(c), how}`.
 
 ## 6. Công thức cho các việc hay gặp
 

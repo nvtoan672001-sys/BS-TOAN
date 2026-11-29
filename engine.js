@@ -1489,6 +1489,10 @@ function checkAll(p, v, entries){
   for(const e of ents) if(e.src === 'rx') drugChecks(e.drug, ctx).forEach(w => items.push({...w, lines: [e.id]}));
   if(v){
     const bip = bipolarHistory(p, v, ctx);
+    // Chẩn đoán cúm (J09, J10.x, J11.x — chính hoặc phụ) + đang dùng aspirin (đơn hoặc thuốc dài hạn) → lưu ý dừng aspirin (bác sĩ đặt 2026-11-29)
+    const fluDx = dxCodes(v).find(c => /^J(09|1[01])/i.test(c));
+    if(fluDx) for(const e of ents) if(e.tags.has('aspirin') || /aspirin|acetylsalicylic/.test(norm(((e.drug && e.drug.hc) || '') + ' ' + e.name)))
+      items.push({lv: 2, kind: 'Quy tắc phòng khám', title: `${e.name} — dừng aspirin`, m: `Chẩn đoán cúm (${fluDx}): dừng aspirin.`, lines: e.src === 'rx' ? [e.id] : []});
     for(const e of ents) if(e.src === 'rx'){
       const block = drugBlockReasons(p, v, e.drug, ctx, e.line);
       if(block.length) items.push({lv: 3, kind: 'Quy tắc phòng khám', title: e.name, m: 'Không kê thuốc này vì ' + block.join('; ') + '. Chọn thuốc khác.', lines: [e.id]});
