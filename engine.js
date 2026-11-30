@@ -354,7 +354,32 @@ function admitReasons(v, p){
     if(saysNotNeg(hpi, 'non mau') || saysNotNeg(hpi, 'non ra mau')) a.push('nôn máu');
     if(a.length) out.push('ăn vô độ tâm thần kèm ' + a.join(', '));
   }
+  if(p && v) out.push(...fluAdmitReasons(p, v));
   return out.filter((l, i, x) => x.indexOf(l) === i);
+}
+// Cúm / COVID-19 → nhập viện (bác sĩ đặt 2026-11-29): chẩn đoán chính / phụ J09, J10.x, J11.x, U07.1, U07.2 VÀ có một trong: thở nhanh theo tuổi,
+// SpO₂ ≤ 95%, tiền sử đẻ non / bệnh phổi mạn – hen / bệnh tim / bệnh thận mạn / đái tháo đường / xơ gan, BMI > 25 hoặc < 19 (chỉ tính ở người ≥ 18 tuổi)
+function ageMonthsOf(p, at){
+  if(p.dob){ const [y, m, d] = p.dob.split('-').map(Number), [Y, M, D] = (at || todayISO()).split('-').map(Number); return (Y - y) * 12 + (M - m) - (D < d ? 1 : 0); }
+  const a = ageOf(p, at); return a == null ? null : a * 12;
+}
+function rrFastLimit(p, at){
+  const mo = ageMonthsOf(p, at); if(mo == null) return 22;
+  return mo < 2 ? 60 : mo < 12 ? 50 : mo < 72 ? 40 : mo < 156 ? 25 : 22;   // < 2 th; 2–11 th; 1–5 tuổi; 6–12 tuổi; > 12 tuổi
+}
+function fluAdmitReasons(p, v){
+  if(!dxCodes(v).some(c => /^(J09|J1[01]|U07\.[12])/i.test(c))) return [];
+  const out = [], vt = v.vitals || {}, rr = num(vt.rr), spo2 = num(vt.spo2), lim = rrFastLimit(p, v.date), age = ageOf(p, v.date);
+  if(rr != null && rr > lim) out.push(`thở nhanh ${fmtN(rr)} lần/phút (> ${lim})`);
+  if(spo2 != null && spo2 <= 95) out.push(`SpO₂ ${fmtN(spo2)}%`);
+  const cs = ctxOf(p, v).conds, note = p.condNote || '', say = k => saysNotNeg(note, k);
+  const H = [['đẻ non', say('de non') || say('sinh non')], ['bệnh phổi mạn / hen', cs.has('asthma') || cs.has('copd') || say('benh phoi man') || say('hen') || say('copd')],
+    ['bệnh tim', ['cvd', 'heart_failure', 'af'].some(k => cs.has(k)) || say('benh tim')], ['bệnh thận mạn', cs.has('ckd') || say('benh than man') || say('suy than')],
+    ['đái tháo đường', cs.has('diabetes') || say('dai thao duong')], ['xơ gan', say('xo gan') || /^K74/i.test(dxCodes(v).join(' '))]].filter(x => x[1]).map(x => x[0]);
+  if(H.length) out.push('tiền sử ' + H.join(', '));
+  const b = bmiOf(num(vt.weight) ?? num(p.weight), num(vt.height) ?? num(p.height));
+  if(b != null && (age ?? 0) >= 18 && (b > 25 || b < 19)) out.push(`BMI ${fmtN(b, 1)}`);
+  return out.length ? ['cúm / COVID-19 kèm ' + out.join(', ')] : [];
 }
 // Tự tích "Chuyển tuyến" (bác sĩ đặt 2026-11-07): có khám tâm thần (tích bất kỳ mục nào) VÀ
 // bệnh sử ghi tự sát / tự hại / bạo lực / gây hại người khác / kích động nặng / không ăn uống, HOẶC
@@ -1113,6 +1138,13 @@ function drugBlockReasons(p, v, d, ctx, line){
     else if(rn && rn.crcl == null && rn.egfr != null && rn.egfr < 10) r.push(`MLCT ≈ ${fmtN(rn.egfr)} mL/phút/1,73 m² (< 10; chưa có CrCl)`);
     if(['than nhan tao', 'chay than', 'loc mau', 'loc mau chu ky', 'tham phan'].some(k => mentionsSymptom(p.condNote || '', k))) r.push('tiền sử thận nhân tạo');
     if(r.length) out.push('oseltamivir: ' + r.join('; '));
+  }
+  // Molnupiravir (bác sĩ đặt 2026-11-29): < 18 tuổi, mang thai
+  if(norm(d.hc || '').includes('molnupiravir')){
+    const r = [], age = ageOf(p, v && v.date), pr = pregnancyReason(p, v, ctx);
+    if(age != null && age < 18) r.push(`${age} tuổi (< 18)`);
+    if(pr) r.push(`đang mang thai: ${pr}`);
+    if(r.length) out.push('molnupiravir: ' + r.join('; '));
   }
   // Naltrexon (bác sĩ đặt 2026-11-17): tiền sử xơ gan, rối loạn tiền đình (ô tích hoặc ghi chữ); AST hoặc ALT mới nhất > 2 lần giới hạn trên
   if(norm(d.hc || '').includes('naltrexon')){

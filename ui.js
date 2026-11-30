@@ -549,7 +549,7 @@ function step1(p, v){
     <div class="g2" style="margin-top:8px">${F('Người cung cấp thông tin (bệnh nhân, người nhà)', I('v.informant', v.informant))}${F('Độ tin cậy của thông tin', SEL('v.reliability', v.reliability, [['', '—'], ['cao', 'Cao'], ['tb', 'Trung bình'], ['kem', 'Kém']]))}</div></div>
   <div class="card"><h3>Bệnh sử – triệu chứng</h3>${T('v.hpi', v.hpi, {rows: 4, ph: 'Diễn biến, tính chất triệu chứng, thuốc đã tự dùng…'})}</div>
   <div class="card"><div class="ch"><h3>Sinh hiệu</h3><div data-live="bmiV"></div></div><div class="g4">
-    ${F('HA tâm thu', U('v.vitals.sbp', v.vitals.sbp, 'mmHg'))}${F('HA tâm trương', U('v.vitals.dbp', v.vitals.dbp, 'mmHg'))}${F('Mạch', U('v.vitals.pulse', v.vitals.pulse, 'l/ph'))}${F('Nhiệt độ', U('v.vitals.temp', v.vitals.temp, '°C'))}
+    ${F('HA tâm thu', U('v.vitals.sbp', v.vitals.sbp, 'mmHg'))}${F('HA tâm trương', U('v.vitals.dbp', v.vitals.dbp, 'mmHg'))}${F('Mạch', U('v.vitals.pulse', v.vitals.pulse, 'l/ph'))}${F('Nhiệt độ', U('v.vitals.temp', v.vitals.temp, '°C'))}${F('Nhịp thở', U('v.vitals.rr', v.vitals.rr, 'l/ph'))}
     ${F('SpO₂', U('v.vitals.spo2', v.vitals.spo2, '%'))}${F('Cân nặng', U('v.vitals.weight', v.vitals.weight, 'kg'))}${F('Chiều cao', U('v.vitals.height', v.vitals.height, 'cm'))}${F('Vòng eo', U('v.vitals.waist', v.vitals.waist, 'cm'))}
   </div></div>
   <div class="card"><h3>Nguy cơ tim mạch</h3><div data-live="cvrisk"></div></div>
@@ -1226,7 +1226,7 @@ const SEED_ADDED = ['gavis10',
   // Risperdal 1 mg — 2026-11-07
   'risperdal1',
   // alprazolam 0,25 mg thay 0,5 mg — 2026-11-09
-  'alpra025n', 'alpra025f', 'prozac10', 'bupro150', 'seduxen5', 'buspi5', 'stresam50', 'eszopi2', 'doxep3', 'diphen25', 'moda200', 'flib100', 'milna25', 'naltrex25', 'varen05', 'osel75'];
+  'alpra025n', 'alpra025f', 'prozac10', 'bupro150', 'seduxen5', 'buspi5', 'stresam50', 'eszopi2', 'doxep3', 'diphen25', 'moda200', 'flib100', 'milna25', 'naltrex25', 'varen05', 'osel75', 'molnu400'];
 async function addNewSeedDrugs(){
   const done = S.settings.seedAdded || [], todo = SEED_ADDED.filter(id => !done.includes(id));
   if(!todo.length) return;
@@ -1275,6 +1275,8 @@ const SEED_UPDATES = [{ver: 'stahl-2026-10', ids: SEED_ADDED.slice(1)},   // 44 
   {ver: 'trazodon-2026-11-16', ids: ['trazo50'], only: ['how', 'howOpts', 'dnote', 'dose']},
   {ver: 'lamotrigin-2026-11-16', ids: ['lamo50n', 'lamo50f'], only: ['how', 'howOpts', 'dnote', 'dose']},
   {ver: 'oseltamivir-2026-11-29', ids: ['osel75'], only: ['dnote', 'preg']},
+  {ver: 'molnupiravir-2026-11-30', ids: ['molnu400'], only: ['howOpts', 'dnote']},   // cách dùng, lưu ý do bác sĩ soạn
+  {ver: 'molnupiravir-2026-11-30b', ids: ['molnu400'], only: ['howOpts']},   // bác sĩ sửa cách dùng: uống 2 viên
   {ver: 'tuong-tac-tam-than-2026-11-09', ids: DRUGS_SEED.filter(d => PSY_EXTRA_TAGS[d.hc]).map(d => d.id), only: ['tags']}];                          // ưu tiên khuyến cáo mới hơn Stahl 2004 (LactMed, FDA/EMA, SmPC)
 const SEED_CLIN = ['tags', 'how', 'howOpts', 'dnote', 'ae', 'warn', 'pro', 'con', 'renal', 'hep', 'old', 'preg', 'lact', 'cond'];
 async function updateSeedDrugs(){

@@ -287,6 +287,12 @@ const DRUGS_SEED = [
  pro:'Phổ rộng hơn amoxicilin (vi khuẩn tiết beta-lactamase).', con:'Đắt hơn; tiêu chảy nhiều hơn; độc gan hiếm gặp.',
  renal:[{lt:30,lv:2,m:'CrCl 10–30: 500/125 mg mỗi 12 giờ; không dùng viên 875/125 mg.'}],
  hep:{lv:2,m:'Thận trọng: có thể gây viêm gan ứ mật (nhất là người cao tuổi, dùng > 14 ngày). Theo dõi men gan.'}, preg:{lv:1,m:'Có thể dùng.'}},
+// Molnupiravir 400 mg (bác sĩ yêu cầu 2026-11-29): liều theo tờ HDSD / hướng dẫn BYT điều trị COVID-19 — 800 mg mỗi 12 giờ × 5 ngày, bắt đầu trong 5 ngày đầu có triệu chứng
+{id:'molnu400', n:'Molnupiravir 400 mg', hc:'molnupiravir', o:'Nội', u:'viên', p:0, cls:'Kháng virus SARS-CoV-2', g:'abx', tags:[], dose:[2,0,0,2], defDays:5, how:'',
+ howOpts:['Uống 2 viên sau ăn, ngày dùng 2 lần sau ăn sáng tối'],   // bác sĩ soạn 2026-11-30
+ dnote:'Nữ cần loại trừ có thai và tránh thai đến 4 ngày sau liều cuối; nam tránh thai đến 3 tháng. Không cho con bú trong khi điều trị và 4 ngày sau liều cuối (có thể vắt bỏ sữa). Không dùng quá 5 ngày liên tiếp; không dùng dự phòng trước hoặc sau phơi nhiễm. Không khởi đầu cho bệnh nhân cần nhập viện vì COVID-19 (chưa ghi nhận lợi ích); đã dùng trước nhập viện thì tiếp tục cho đủ liệu trình. Quên liều: trong 10 giờ → uống ngay; quá 10 giờ → bỏ qua, không gấp đôi.',
+ ae:'Tiêu chảy, buồn nôn, chóng mặt, đau đầu', warn:'Phát ban, ngứa, sưng môi – mặt, khó thở; khó thở tăng, SpO₂ giảm, đau ngực',
+ preg:{lv:3, m:'Chống chỉ định khi mang thai (độc tính trên phôi thai ở động vật).'}, lact:{lv:2, m:'Không cho con bú trong khi dùng và 4 ngày sau liều cuối.'}},
 {id:'osel75', n:'Oseltamivir 75 mg', hc:'oseltamivir', o:'Ngoại', u:'viên', p:0, cls:'Kháng virus cúm (ức chế neuraminidase)', g:'abx', tags:[], dose:[1,0,0,1], defDays:5, how:'',
  howOpts:['Uống sau ăn 1 viên, ngày uống 2 lần sáng-tối'],
  dnote:'Suy giảm miễn dịch + bệnh nặng dùng bất kể thời gian triệu chứng, kéo dài đến 10 ngày theo BYT 2026. VPCĐ có cúm bổ sung oseltamivir cho KS, không phụ thuộc thời gian-BYT 2026. Dự phòng: nguy cơ cao tiếp xúc ca xác định liều 1 lần/ngày x 10 ngày theo BYT 2015. Trẻ em: thể thông thường không cần kháng virus theo Nhi TW 2018. AN TOÀN Ở PNMT.', preg:{lv:1, m:'An toàn ở phụ nữ mang thai (bác sĩ đặt 2026-11-29).'},
@@ -1119,6 +1125,16 @@ const ICD = [
   ['J11.0','Cúm có viêm phổi, virus chưa định danh',['flu']],
   ['J11.1','Cúm có biểu hiện hô hấp khác, virus chưa định danh',['flu']],
   ['J11.8','Cúm có biểu hiện khác, virus chưa định danh',['flu']],
+  // COVID-19 — mã dùng khẩn cấp của WHO trong ICD-10 (U07–U12, 2020–2021) và mã coronavirus sẵn có (bác sĩ yêu cầu 2026-11-29)
+  ['U07.1','COVID-19, đã xác định virus (xét nghiệm)',[]],
+  ['U07.2','COVID-19, chưa xác định virus (chẩn đoán lâm sàng / dịch tễ)',[]],
+  ['U08.9','Tiền sử bản thân mắc COVID-19',[]],
+  ['U09.9','Tình trạng sau COVID-19 (hậu COVID-19)',[]],
+  ['U10.9','Hội chứng viêm đa hệ thống liên quan COVID-19 (MIS-C / MIS-A)',[]],
+  ['U11.9','Cần tiêm chủng vắc xin COVID-19',[]],
+  ['U12.9','Vắc xin COVID-19 gây tác dụng có hại khi dùng điều trị',[]],
+  ['B34.2','Nhiễm coronavirus, không xác định vị trí',[]],
+  ['B97.2','Coronavirus là nguyên nhân gây bệnh xếp ở chương khác',[]],
   ['J45.9','Hen phế quản',['asthma']],
   ['N39.0','Nhiễm khuẩn tiết niệu',[]],
   ['F41.1','Rối loạn lo âu lan toả',['depression']],
@@ -2628,7 +2644,7 @@ const SCREEN = [
   {id:'vx_rota', grp:'vx', t:'Rotavirus (uống)', every:0, when:c=>c.age<1, how:'Uống từ 6 tuần tuổi: 2 liều (Rotarix, Rotavin — lúc 2 và 3–4 tháng) hoặc 3 liều (RotaTeq — 2, 4, 6 tháng); hoàn thành trước 6–8 tháng tuổi tuỳ loại. Đã có trong TCMR tại nhiều tỉnh từ 2024.'},
   {id:'vx_rsv', grp:'vx', t:'RSV (virus hợp bào hô hấp)', every:0, when:c=>c.age>=75 || (c.age>=50 && ['diabetes','ckd','cvd','heart_failure','asthma','copd','liver'].some(c.has)) || c.has('pregnant'), how:'Một liều duy nhất (Arexvy, Abrysvo): mọi người ≥ 75 tuổi; 50–74 tuổi có bệnh mạn tính (tim, phổi, thận, gan, đái tháo đường), suy giảm miễn dịch, sống ở cơ sở chăm sóc dài hạn (ACIP 2025). Phụ nữ mang thai 32–36 tuần (Abrysvo) để bảo vệ trẻ sơ sinh.'},
   {id:'vx_flu', grp:'vx', t:'Cúm mùa', every:12, when:c=>true, how:'Mọi người từ 6 tháng tuổi: mỗi năm 1 mũi (trẻ < 9 tuổi tiêm lần đầu: 2 mũi cách 4 tuần). Ưu tiên ≥ 65 tuổi, bệnh mạn tính, mang thai, nhân viên y tế, trẻ 6 tháng – 5 tuổi.'},
-  {id:'vx_covid', grp:'vx', t:'COVID-19', every:12, when:c=>c.age>=65 || ['diabetes','ckd','cvd','heart_failure','asthma','copd','liver'].some(c.has) || c.has('pregnant'), how:'Nhóm nguy cơ cao (≥ 65 tuổi, bệnh mạn tính, suy giảm miễn dịch, mang thai): tiêm liều cập nhật theo hướng dẫn hiện hành, thường mỗi năm.'},
+  {id:'vx_covid', grp:'vx', t:'COVID-19', every:12, when:c=>c.age>=65 || ['diabetes','ckd','cvd','heart_failure','asthma','copd','liver'].some(c.has) || c.has('pregnant'), how:'Nhóm nguy cơ cao (≥ 65 tuổi, bệnh mạn tính, suy giảm miễn dịch, mang thai): tiêm liều cập nhật theo hướng dẫn hiện hành, thường mỗi năm. Lưu ý: Pfizer dùng cho trẻ ≥ 5 tuổi.'},   // lưu ý bác sĩ thêm 2026-11-30
   {id:'vx_dengue', grp:'vx', t:'Sốt xuất huyết (Qdenga)', every:0, when:c=>c.age>=4, how:'Từ 4 tuổi trở lên: 2 liều 0,5 ml cách nhau 3 tháng, không cần xét nghiệm trước tiêm; chưa khuyến cáo liều nhắc. Chống chỉ định: mang thai, cho con bú, suy giảm miễn dịch; phụ nữ nên tránh có thai ≥ 1 tháng sau tiêm.'},
 ];
 

@@ -189,7 +189,7 @@ def main():
             r = pg.evaluate("""async () => { const d = S.drugs.find(x => x.id === 'tiane12'); d.p = 9999; delete d.preg; d.warn = 'cũ';
                 await Store.put('drugs', d); S.settings.seedUpdated = []; await saveSettings(); await loadAll();
                 const e = S.drugs.find(x => x.id === 'tiane12'); return {p: e.p, preg: e.preg && e.preg.lv, warn: e.warn, ver: S.settings.seedUpdated}; }""")
-            assert r['p'] == 9999 and r['preg'] == 3 and r['warn'] != 'cũ' and r['ver'] == ['stahl-2026-10', 'moi-2026-10', 'tha-abcd-2026-10-30', 'zolpidem-2026-11-02', 'trazodon-2026-11-02', 'mirtazapin-2026-11-02', 'tca-2026-11-02', 'diazepam-2026-11-02', 'piracetam-2026-11-05', 'donepezil-2026-11-07', 'piracetam400-2026-11-07', 'amitriptylin-2026-11-09', 'alprazolam-bo-05-2026-11-09', 'fluoxetin-bo-20-2026-11-12', 'sertralin-2026-11-12', 'fluvoxamin-2026-11-12', 'venlafaxin-2026-11-12', 'mirtazapin-2026-11-12', 'amitriptylin-luu-y-2026-11-12', 'valproat-2026-11-12', 'olanzapin-2026-11-12', 'quetiapin-2026-11-12', 'risperidon-luu-y-2026-11-12', 'sulpirid-2026-11-12', 'sulpirid-than-2026-11-12', 'escitalopram-2026-11-14', 'paroxetin-2026-11-14', 'duloxetin-2026-11-14', 'propranolol-2026-11-14', 'diazepam-bo-2026-11-15', 'pregabalin-2026-11-15', 'hydroxyzin-2026-11-15', 'etifoxin-bo-2026-11-15', 'zopiclon-2026-11-15', 'melatonin-2026-11-15', 'zolpidem-2026-11-15', 'zaleplon-2026-11-15', 'sildenafil-2026-11-15', 'trazodon-2026-11-16', 'lamotrigin-2026-11-16', 'oseltamivir-2026-11-29', 'tuong-tac-tam-than-2026-11-09'], r
+            assert r['p'] == 9999 and r['preg'] == 3 and r['warn'] != 'cũ' and r['ver'] == ['stahl-2026-10', 'moi-2026-10', 'tha-abcd-2026-10-30', 'zolpidem-2026-11-02', 'trazodon-2026-11-02', 'mirtazapin-2026-11-02', 'tca-2026-11-02', 'diazepam-2026-11-02', 'piracetam-2026-11-05', 'donepezil-2026-11-07', 'piracetam400-2026-11-07', 'amitriptylin-2026-11-09', 'alprazolam-bo-05-2026-11-09', 'fluoxetin-bo-20-2026-11-12', 'sertralin-2026-11-12', 'fluvoxamin-2026-11-12', 'venlafaxin-2026-11-12', 'mirtazapin-2026-11-12', 'amitriptylin-luu-y-2026-11-12', 'valproat-2026-11-12', 'olanzapin-2026-11-12', 'quetiapin-2026-11-12', 'risperidon-luu-y-2026-11-12', 'sulpirid-2026-11-12', 'sulpirid-than-2026-11-12', 'escitalopram-2026-11-14', 'paroxetin-2026-11-14', 'duloxetin-2026-11-14', 'propranolol-2026-11-14', 'diazepam-bo-2026-11-15', 'pregabalin-2026-11-15', 'hydroxyzin-2026-11-15', 'etifoxin-bo-2026-11-15', 'zopiclon-2026-11-15', 'melatonin-2026-11-15', 'zolpidem-2026-11-15', 'zaleplon-2026-11-15', 'sildenafil-2026-11-15', 'trazodon-2026-11-16', 'lamotrigin-2026-11-16', 'oseltamivir-2026-11-29', 'molnupiravir-2026-11-30', 'molnupiravir-2026-11-30b', 'tuong-tac-tam-than-2026-11-09'], r
             assert pg.evaluate("S.drugs.find(x => x.id === 'quet100n').lact.lv") == 1, 'quetiapin cho con bú phải theo LactMed (mức lưu ý)'
             # Methylphenidat (bác sĩ đặt 2026-11-05): chặn theo tiền sử; cách dùng chọn sẵn; lưu ý chỉnh liều
             MB = "([id, o]) => { const p = JSON.parse(JSON.stringify(curP())), v = JSON.parse(JSON.stringify(curV())); Object.assign(p, o); v.hpi = ''; v.dx = {icd: '', text: ''}; p.meds = []; return drugBlockReasons(p, v, drugById(id)).join(' | '); }"
@@ -1887,6 +1887,29 @@ def main():
               v.orders = o0; v.reason = r0; v.hpi = h0; v.feverAuto = f0; return r.concat([again]); }''')
             full = 'ctm,na,k,cl,ure,ast,alt,creat,crp,rt_covid,rt_flu,xq_nguc'
             assert r == [full, full, '', '', 0], r
+            # ICD COVID-19 (bác sĩ yêu cầu 2026-11-29)
+            assert pg.evaluate("() => ['U07.1', 'U07.2', 'U08.9', 'U09.9', 'U10.9', 'U11.9', 'U12.9', 'B34.2', 'B97.2'].every(c => ICD.filter(r => r[0] === c).length === 1)")
+            # Sinh hiệu: nhịp thở (bác sĩ yêu cầu 2026-11-29)
+            assert pg.evaluate("() => step1(curP(), curV()).includes('v.vitals.rr')")
+            # Cúm / COVID-19 → nhập viện (bác sĩ đặt 2026-11-29)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), dx0 = JSON.stringify(v.dx), vt0 = JSON.stringify(v.vitals), c0 = p.conds, n0 = p.condNote, by0 = p.birthYear, dob0 = p.dob;
+              p.conds = []; p.condNote = ''; p.dob = ''; p.birthYear = +v.date.slice(0, 4) - 40;
+              const R = (icd, vt, f) => { v.vitals = {weight: 60, height: 165, ...vt}; if(f) f(); v.dx = {icd, icd2: ''}; const r = fluAdmitReasons(p, v).length > 0; p.conds = []; p.condNote = ''; p.dob = ''; p.birthYear = +v.date.slice(0, 4) - 40; return r; };
+              const dobAgo = m => { const d = new Date(+v.date.slice(0, 4), +v.date.slice(5, 7) - 1 - m, 1); p.dob = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-01'; };
+              const r = [R('J10.1 – Cúm', {rr: 20, spo2: 98}), R('J10.1 – Cúm', {rr: 24, spo2: 98}), R('U07.1 – COVID-19', {rr: 18, spo2: 95}), R('J11.0 – Cúm', {rr: 18, spo2: 98}, () => { p.conds = ['diabetes']; }),
+                R('J11.0 – Cúm', {rr: 18, spo2: 98}, () => { p.condNote = 'Đẻ non 32 tuần'; }), R('J11.0 – Cúm', {rr: 18, spo2: 98, weight: 80}), R('J06.9 – Viêm họng', {rr: 30, spo2: 90}),
+                R('J10.1 – Cúm', {rr: 45, spo2: 98}, () => dobAgo(3)), R('J10.1 – Cúm', {rr: 55, spo2: 98}, () => dobAgo(1)), R('J10.1 – Cúm', {rr: 24, spo2: 98, weight: 20, height: 120}, () => { p.birthYear = +v.date.slice(0, 4) - 8; })];
+              v.dx = JSON.parse(dx0); v.vitals = JSON.parse(vt0); p.conds = c0; p.condNote = n0; p.birthYear = by0; p.dob = dob0; return r; }''')
+            assert r == [False, True, True, True, True, True, False, False, False, False], r
+            # Molnupiravir 400 mg: chặn < 18 tuổi, mang thai (bác sĩ đặt 2026-11-29)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), d = drugById('molnu400'), c0 = p.conds, n0 = p.condNote, by0 = p.birthYear, dob0 = p.dob, sx0 = p.sex, h0 = v.hpi;
+              p.conds = []; p.condNote = ''; p.dob = ''; v.hpi = '';
+              const B = (age, sex, f) => { p.birthYear = +v.date.slice(0, 4) - age; p.sex = sex; p.conds = []; if(f) f(); return drugBlockReasons(p, v, d).some(x => /molnupiravir/.test(x)); };
+              const r = [!!d && d.dose.join('') === '2002' && d.defDays === 5 && d.howOpts[0] === 'Uống 2 viên sau ăn, ngày dùng 2 lần sau ăn sáng tối' && /vắt bỏ sữa/.test(d.dnote) && /quá 10 giờ/.test(d.dnote), B(40, 'Nữ'), B(16, 'Nam'), B(30, 'Nữ', () => { p.conds = ['pregnant']; })];
+              p.conds = c0; p.condNote = n0; p.birthYear = by0; p.dob = dob0; p.sex = sx0; v.hpi = h0; return r; }''')
+            assert r == [True, False, True, True], r
+            # Vắc xin COVID-19: lưu ý Pfizer ≥ 5 tuổi (bác sĩ thêm 2026-11-30)
+            assert pg.evaluate("() => /Pfizer dùng cho trẻ ≥ 5 tuổi/.test(SCREEN.find(x => x.id === 'vx_covid').how)")
             # Khám lâm sàng theo cơ quan (bác sĩ đặt 2026-11-12)
             r = pg.evaluate("""() => { const v = curV(), s0 = S.view.step, e0 = JSON.stringify(v.examSys || {}); v.examSys = {};
               go({name: 'visit', pid: S.view.pid, vid: v.id, step: 1}); const sel = document.querySelector('select.howpick[data-for="v.examSys.cv"]');
