@@ -68,6 +68,7 @@ function afterChange(path){
       else if(/^v\.(mental|hpi$|exam$|examSys\.|vitals\.|dx\.(icd2?|main|secondary)$|orders\.)|^p\.(conds|condNote|bodyFat|weight|height)$/.test(path)) autoRefer(v, p);
       if(/^v\.(hpi$|mental\.sx)/.test(path)) autoPsyOrders(p, v);
       if(/^v\.(hpi|reason)$/.test(path)) autoFeverOrders(p, v);
+      if(/^v\.(hpi$|exam$|examSys\.|orders\.|dx\.icd2?$)/.test(path) && autoDengueWarn(p, v) && S.view.step === 3) setTimeout(() => renderMain(true), 400);
       if(/^v\.(hpi$|dx\.icd2?$|vitals\.(weight|height)$|mental\.sx|orders\.)|^p\.(conds|condNote)$/.test(path) && autoSertraline(p, v) && S.view.step === 3) setTimeout(() => renderMain(true), 400); }
     if(p) savePatient(p);
     if(path === 'p.name' || path === 'p.phone') renderPlist();
@@ -79,7 +80,7 @@ const CHRONIC = ['ckd','htn','diabetes','dyslipid','af','heart_failure','gout','
 function autoRefer(v, p){
   if(!v.dx) v.dx = {};
   if(v.dx.dispManual) return;
-  const adm = admitReasons(v, p), ref = adm.length ? [] : referReasons(p, v), want = adm.length ? 'admit' : ref.length ? 'refer' : '';
+  const adm = admitReasons(v, p), ref = adm.length ? [] : referReasons(p, v).concat(measlesReferReasons(p, v)), want = adm.length ? 'admit' : ref.length ? 'refer' : '';
   if(want && v.dx.disp !== want){ if(!v.dx.dispAuto) v.dx.dispPrev = v.dx.disp || ''; v.dx.disp = want; v.dx.dispAuto = true; toast(`Đã tự tích "${want === 'admit' ? 'Nhập viện' : 'Chuyển tuyến'}": ` + (adm.length ? adm : ref).join('; ')); }
   else if(!want && v.dx.dispAuto){ v.dx.disp = v.dx.dispPrev || ''; v.dx.dispAuto = false; }
   $$('input[name="v.dx.disp"]').forEach(el => { el.checked = el.value === v.dx.disp; });
@@ -100,6 +101,7 @@ const LIVE = {
   rxqty: el => { const l = curV().rx.find(x => x.id === el.dataset.id); if(!l) return ''; const d = drugById(l.drugId), q = rxQty(l); return `<b>${fmtN(q.give)}</b> ${esc(d ? d.u : '')}`; },
   rxcost: el => { const l = curV().rx.find(x => x.id === el.dataset.id); return l ? money(rxCost(l)) : ''; },
   rxtotal: () => { const v = curV(); const t = (v.rx || []).reduce((a, l) => a + rxCost(l), 0); return `Tổng tiền thuốc (giá mẫu): <b>${money(t)}</b>`; },
+  dengueNote: el => { const o = curV().orders.find(x => x.id === el.dataset.id); return o && o.value === 'Dương tính' ? `<div class="banner info small" style="margin-top:4px">${esc(DENGUE_POS_NOTE)}</div>` : ''; },   // bác sĩ soạn 2026-11-30
   scale: el => { const o = curV().orders.find(x => x.id === el.dataset.id); if(!o) return ''; const r = scaleResult(o.key, o.value, curP(), curV()); return r ? chip(r.t, ['ok', 'r1', 'r2', 'r3'][r.lv]) : '<span class="small muted">Nhập tổng điểm để có kết luận.</span>'; },
   cvrisk: () => { const p = curP(), v = curV(), r = cvRisk(p, v);
     const lvl = r.level ? chip('VNHA 2026: nguy cơ ' + r.level.toLowerCase(), {Thấp: 'ok', 'Trung bình': 'r1', Cao: 'r3'}[r.level]) : `<span class="small muted">${r.bp == null ? 'Nhập huyết áp để phân tầng.' : 'HA < 130/80: bảng kiểm VNHA 2026 áp dụng từ tiền THA trở lên.'}</span>`;
@@ -263,6 +265,19 @@ function autoCogOrders(p, v){
   const keys = cogAutoOrderKeys(p, v).filter(k => !v.orders.some(o => o.key === k) && LABS.some(x => x[1] === k));
   keys.forEach(k => { const l = LABS.find(x => x[1] === k); v.orders.push({id: uid('o'), key: k, name: l[2], unit: l[3], ref: l[4], type: l[5], value: '', flag: '', note: ''}); });
   return keys.length;
+}
+// Sốt xuất huyết Dengue + dấu hiệu cảnh báo → tự đổi chẩn đoán (chính / phụ) sang A97.1, một lần mỗi lượt khám (v.dengueWarnAuto); bác sĩ sửa lại thì không đổi nữa
+function autoDengueWarn(p, v){
+  if(!v || v.kind === 'old' || v.dengueWarnAuto) return false;
+  const why = dengueWarnReasons(p, v); if(!why.length) return false;
+  const row = ICD.find(x => x[0] === 'A97.1'), val = `${row[0]} – ${row[1]}`;
+  [['icd', 'main'], ['icd2', 'secondary']].forEach(([f, t]) => {
+    const cur = String(v.dx[f] || ''), m = cur.match(/^(\S+)\s+–\s+(.+)$/);
+    if(m && DENGUE_WARN_DX.test(m[1])){ v.dx[f] = val; setDom('v.dx.' + f, val); if(!v.dx[t] || v.dx[t] === m[2]){ v.dx[t] = row[1]; setDom('v.dx.' + t, row[1]); } }
+  });
+  v.dengueWarnAuto = true; autoRefer(v, p);   // A97.1 → tự tích nhập viện
+  toast('Có dấu hiệu cảnh báo (' + why.join('; ') + '): đã đổi chẩn đoán sang A97.1 – Sốt xuất huyết Dengue có dấu hiệu cảnh báo — anh kiểm tra lại');
+  return true;
 }
 // Sốt (feverText) → tự chọn FEVER_LABS một lần mỗi lượt khám (v.feverAuto) — bác sĩ bỏ bớt thì không thêm lại; không áp cho hồ sơ cũ
 function autoFeverOrders(p, v){
@@ -627,7 +642,7 @@ function step2(p, v){
     list.push({_hdr: pn.name}); pn.keys.forEach(k => v.orders.filter(x => x.key === k).forEach(x => list.push(x))); });
   // Test nhanh (kiểu 'r', 2026-11-29): ô tải ảnh kết quả riêng (v.files có trường ord = id chỉ định) + ô chọn Dương tính / Âm tính (lưu vào value)
   const rtFiles = o => (v.files || []).filter(f => f.ord === o.id).map(f => `<span class="chip">${esc(f.name)} <button class="btn xs ghost" data-act="fileOpen" data-id="${f.id}">Mở</button><button class="btn xs ghost" data-act="fileDel" data-id="${f.id}">✕</button></span>`).join(' ');
-  const rtRow = o => `<tr><td style="width:30%"><b>${esc(o.name)}</b></td><td style="width:220px"><label class="btn xs">+ Tải ảnh kết quả<input type="file" class="ordFileUp" data-id="${o.id}" accept="image/*,application/pdf" multiple hidden></label> ${rtFiles(o)}</td><td style="width:140px">${SEL(`v.orders.#${o.id}.value`, o.value, [['', '— kết quả —'], ['Dương tính', 'Dương tính'], ['Âm tính', 'Âm tính']])}</td><td>${I(`v.orders.#${o.id}.note`, o.note, {ph: 'Ghi chú'})}</td><td><button class="btn xs danger" data-act="ordDel" data-id="${o.id}">✕</button></td></tr>`;
+  const rtRow = o => `<tr><td style="width:30%"><b>${esc(o.name)}</b>${o.ref && o.ref !== 'Âm tính' ? `<div class="tiny muted">${esc(o.ref)}</div>` : ''}${/^dengue/.test(o.key) ? `<div data-live="dengueNote" data-id="${o.id}"></div>` : ''}</td><td style="width:220px"><label class="btn xs">+ Tải ảnh kết quả<input type="file" class="ordFileUp" data-id="${o.id}" accept="image/*,application/pdf" multiple hidden></label> ${rtFiles(o)}</td><td style="width:140px">${SEL(`v.orders.#${o.id}.value`, o.value, [['', '— kết quả —'], ['Dương tính', 'Dương tính'], ['Âm tính', 'Âm tính']])}</td><td>${I(`v.orders.#${o.id}.note`, o.note, {ph: 'Ghi chú'})}</td><td><button class="btn xs danger" data-act="ordDel" data-id="${o.id}">✕</button></td></tr>`;
   const rows = list.map(o => o._hdr ? `<tr class="panel-hdr"><td colspan="5"><b>${esc(o._hdr)}</b></td></tr>` : o.type === 'r' ? rtRow(o) : o.type === 't'
     ? `<tr><td style="width:30%"><b>${esc(o.name)}</b>${o.ref ? `<div class="tiny muted">BT: ${esc(o.ref)}</div>` : ''}${scaleLinkHTML(o.key)}</td><td colspan="3">${T(`v.orders.#${o.id}.value`, o.value, {rows: 2, ph: 'Kết quả / mô tả'})}</td><td><button class="btn xs danger" data-act="ordDel" data-id="${o.id}">✕</button></td></tr>`
     : `<tr><td style="width:30%"><b>${esc(o.name)}</b>${o.ref ? `<div class="tiny muted">Tham chiếu: ${esc(o.ref)}</div>` : ''}${scaleLinkHTML(o.key)}</td><td style="width:150px">${U(`v.orders.#${o.id}.value`, o.value, o.unit || '')}</td><td style="width:140px">${SEL(`v.orders.#${o.id}.flag`, o.flag, [['', '— đánh giá —']].concat(FLAG_OPTS[o.key] ? FLAG_OPTS[o.key].map(x => [x, x]) : [['BT', 'Bình thường'], ['Cao', 'Cao'], ['Thấp', 'Thấp'], ['BTh', 'Bất thường']]))}</td><td>${I(`v.orders.#${o.id}.note`, o.note, {ph: 'Ghi chú'})}</td><td><button class="btn xs danger" data-act="ordDel" data-id="${o.id}">✕</button></td></tr>`
@@ -1169,7 +1184,7 @@ async function loadAll(){
   await purgeDemo();
 }
 // Mẫu lời dặn bổ sung sau khi phát hành: chỉ thêm id chưa có, mỗi id đúng một lần (BS đã xoá thì không thêm lại)
-const TPL_ADDED = ['adv_psych', 'adv_viagra', 'adv_ed', 'adv_pe', 'adv_sex_f', 'adv_relax', 'adv_trazo', 'adv_sleep', 'adv_child_psy', 'adv_asd', 'adv_stutter', 'adv_cog', 'adv_behav', 'adv_flu'];
+const TPL_ADDED = ['adv_psych', 'adv_viagra', 'adv_ed', 'adv_pe', 'adv_sex_f', 'adv_relax', 'adv_trazo', 'adv_sleep', 'adv_child_psy', 'adv_asd', 'adv_stutter', 'adv_cog', 'adv_behav', 'adv_flu', 'adv_dengue'];
 // Sửa nội dung mẫu đã phát hành: thay đoạn `from` bằng `to` một lần (nhớ ở settings.tplUpdated); mẫu bác sĩ đã sửa đoạn đó thì giữ nguyên
 const TPL_UPDATES = [{ver: 'psych-mang-thai-2026-10-28', id: 'adv_psych', from: 'không tự ý ngừng thuốc. Báo bác sĩ', to: 'không tự ý ngừng thuốc. Tránh mang thai trong thời gian sử dụng thuốc. Báo bác sĩ'},
   {ver: 'tre-em-theo-doi-2026-11-05', id: 'adv_child_psy', from: 'hỗ trợ trẻ.', to: 'hỗ trợ trẻ.\nTheo dõi phát triển: cân nặng, chiều cao, kỹ năng ngôn ngữ, xã hội, học tập. Theo dõi đáp ứng của giáo viên, người xung quanh. Tái khám sau 2 tuần.'}];
@@ -1226,7 +1241,7 @@ const SEED_ADDED = ['gavis10',
   // Risperdal 1 mg — 2026-11-07
   'risperdal1',
   // alprazolam 0,25 mg thay 0,5 mg — 2026-11-09
-  'alpra025n', 'alpra025f', 'prozac10', 'bupro150', 'seduxen5', 'buspi5', 'stresam50', 'eszopi2', 'doxep3', 'diphen25', 'moda200', 'flib100', 'milna25', 'naltrex25', 'varen05', 'osel75', 'molnu400'];
+  'alpra025n', 'alpra025f', 'prozac10', 'bupro150', 'seduxen5', 'buspi5', 'stresam50', 'eszopi2', 'doxep3', 'diphen25', 'moda200', 'flib100', 'milna25', 'naltrex25', 'varen05', 'osel75', 'molnu400', 'acic800'];
 async function addNewSeedDrugs(){
   const done = S.settings.seedAdded || [], todo = SEED_ADDED.filter(id => !done.includes(id));
   if(!todo.length) return;
@@ -1277,6 +1292,7 @@ const SEED_UPDATES = [{ver: 'stahl-2026-10', ids: SEED_ADDED.slice(1)},   // 44 
   {ver: 'oseltamivir-2026-11-29', ids: ['osel75'], only: ['dnote', 'preg']},
   {ver: 'molnupiravir-2026-11-30', ids: ['molnu400'], only: ['howOpts', 'dnote']},   // cách dùng, lưu ý do bác sĩ soạn
   {ver: 'molnupiravir-2026-11-30b', ids: ['molnu400'], only: ['howOpts']},   // bác sĩ sửa cách dùng: uống 2 viên
+  {ver: 'aciclovir-2026-11-30', ids: ['acic800'], only: ['dnote']},   // thêm bảng hiệu chỉnh liều theo ClCr do bác sĩ gửi
   {ver: 'tuong-tac-tam-than-2026-11-09', ids: DRUGS_SEED.filter(d => PSY_EXTRA_TAGS[d.hc]).map(d => d.id), only: ['tags']}];                          // ưu tiên khuyến cáo mới hơn Stahl 2004 (LactMed, FDA/EMA, SmPC)
 const SEED_CLIN = ['tags', 'how', 'howOpts', 'dnote', 'ae', 'warn', 'pro', 'con', 'renal', 'hep', 'old', 'preg', 'lact', 'cond'];
 async function updateSeedDrugs(){

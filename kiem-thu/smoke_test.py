@@ -189,7 +189,7 @@ def main():
             r = pg.evaluate("""async () => { const d = S.drugs.find(x => x.id === 'tiane12'); d.p = 9999; delete d.preg; d.warn = 'cũ';
                 await Store.put('drugs', d); S.settings.seedUpdated = []; await saveSettings(); await loadAll();
                 const e = S.drugs.find(x => x.id === 'tiane12'); return {p: e.p, preg: e.preg && e.preg.lv, warn: e.warn, ver: S.settings.seedUpdated}; }""")
-            assert r['p'] == 9999 and r['preg'] == 3 and r['warn'] != 'cũ' and r['ver'] == ['stahl-2026-10', 'moi-2026-10', 'tha-abcd-2026-10-30', 'zolpidem-2026-11-02', 'trazodon-2026-11-02', 'mirtazapin-2026-11-02', 'tca-2026-11-02', 'diazepam-2026-11-02', 'piracetam-2026-11-05', 'donepezil-2026-11-07', 'piracetam400-2026-11-07', 'amitriptylin-2026-11-09', 'alprazolam-bo-05-2026-11-09', 'fluoxetin-bo-20-2026-11-12', 'sertralin-2026-11-12', 'fluvoxamin-2026-11-12', 'venlafaxin-2026-11-12', 'mirtazapin-2026-11-12', 'amitriptylin-luu-y-2026-11-12', 'valproat-2026-11-12', 'olanzapin-2026-11-12', 'quetiapin-2026-11-12', 'risperidon-luu-y-2026-11-12', 'sulpirid-2026-11-12', 'sulpirid-than-2026-11-12', 'escitalopram-2026-11-14', 'paroxetin-2026-11-14', 'duloxetin-2026-11-14', 'propranolol-2026-11-14', 'diazepam-bo-2026-11-15', 'pregabalin-2026-11-15', 'hydroxyzin-2026-11-15', 'etifoxin-bo-2026-11-15', 'zopiclon-2026-11-15', 'melatonin-2026-11-15', 'zolpidem-2026-11-15', 'zaleplon-2026-11-15', 'sildenafil-2026-11-15', 'trazodon-2026-11-16', 'lamotrigin-2026-11-16', 'oseltamivir-2026-11-29', 'molnupiravir-2026-11-30', 'molnupiravir-2026-11-30b', 'tuong-tac-tam-than-2026-11-09'], r
+            assert r['p'] == 9999 and r['preg'] == 3 and r['warn'] != 'cũ' and r['ver'] == ['stahl-2026-10', 'moi-2026-10', 'tha-abcd-2026-10-30', 'zolpidem-2026-11-02', 'trazodon-2026-11-02', 'mirtazapin-2026-11-02', 'tca-2026-11-02', 'diazepam-2026-11-02', 'piracetam-2026-11-05', 'donepezil-2026-11-07', 'piracetam400-2026-11-07', 'amitriptylin-2026-11-09', 'alprazolam-bo-05-2026-11-09', 'fluoxetin-bo-20-2026-11-12', 'sertralin-2026-11-12', 'fluvoxamin-2026-11-12', 'venlafaxin-2026-11-12', 'mirtazapin-2026-11-12', 'amitriptylin-luu-y-2026-11-12', 'valproat-2026-11-12', 'olanzapin-2026-11-12', 'quetiapin-2026-11-12', 'risperidon-luu-y-2026-11-12', 'sulpirid-2026-11-12', 'sulpirid-than-2026-11-12', 'escitalopram-2026-11-14', 'paroxetin-2026-11-14', 'duloxetin-2026-11-14', 'propranolol-2026-11-14', 'diazepam-bo-2026-11-15', 'pregabalin-2026-11-15', 'hydroxyzin-2026-11-15', 'etifoxin-bo-2026-11-15', 'zopiclon-2026-11-15', 'melatonin-2026-11-15', 'zolpidem-2026-11-15', 'zaleplon-2026-11-15', 'sildenafil-2026-11-15', 'trazodon-2026-11-16', 'lamotrigin-2026-11-16', 'oseltamivir-2026-11-29', 'molnupiravir-2026-11-30', 'molnupiravir-2026-11-30b', 'aciclovir-2026-11-30', 'tuong-tac-tam-than-2026-11-09'], r
             assert pg.evaluate("S.drugs.find(x => x.id === 'quet100n').lact.lv") == 1, 'quetiapin cho con bú phải theo LactMed (mức lưu ý)'
             # Methylphenidat (bác sĩ đặt 2026-11-05): chặn theo tiền sử; cách dùng chọn sẵn; lưu ý chỉnh liều
             MB = "([id, o]) => { const p = JSON.parse(JSON.stringify(curP())), v = JSON.parse(JSON.stringify(curV())); Object.assign(p, o); v.hpi = ''; v.dx = {icd: '', text: ''}; p.meds = []; return drugBlockReasons(p, v, drugById(id)).join(' | '); }"
@@ -1910,6 +1910,58 @@ def main():
             assert r == [True, False, True, True], r
             # Vắc xin COVID-19: lưu ý Pfizer ≥ 5 tuổi (bác sĩ thêm 2026-11-30)
             assert pg.evaluate("() => /Pfizer dùng cho trẻ ≥ 5 tuổi/.test(SCREEN.find(x => x.id === 'vx_covid').how)")
+            # ICD sởi B05 (bác sĩ yêu cầu 2026-11-30)
+            assert pg.evaluate("() => ['B05.0', 'B05.1', 'B05.2', 'B05.3', 'B05.4', 'B05.8', 'B05.9'].every(c => ICD.filter(r => r[0] === c).length === 1)")
+            # Measles IgM: test dạng 'r' (tải ảnh + Âm / Dương tính), lưu ý test lại sau 72h (bác sĩ yêu cầu 2026-11-30)
+            assert pg.evaluate("() => { const l = LABS.find(r => r[1] === 'measles_igm'); return !!l && l[5] === 'r' && /test lại sau 72h/.test(l[4]); }")
+            # Sởi → tự tích chuyển tuyến (bác sĩ đặt 2026-11-30)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), j = JSON.stringify({dx: v.dx, vt: v.vitals, h: v.hpi, ex: v.examSys, e: v.exam}), c0 = p.conds, n0 = p.condNote, by0 = p.birthYear, dob0 = p.dob, sx0 = p.sex, so0 = p.social;
+              const reset = () => { p.conds = []; p.condNote = ''; p.social = ''; p.dob = ''; p.birthYear = +v.date.slice(0, 4) - 30; p.sex = 'Nam'; v.hpi = ''; v.examSys = {}; v.exam = ''; v.vitals = {weight: 60, height: 165, spo2: 98}; };
+              const R = (icd, f) => { reset(); if(f) f(); v.dx = {icd, icd2: ''}; return measlesReferReasons(p, v).length > 0; };
+              const r = [R('B05.9 – Sởi'), R('B05.9 – Sởi', () => { const d = new Date(+v.date.slice(0, 4), +v.date.slice(5, 7) - 7, 1); p.dob = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-01'; }),
+                R('B05.2 – Sởi', () => { p.condNote = 'Chưa tiêm vắc xin sởi'; }), R('B05.9 – Sởi', () => { v.vitals.weight = 50; }), R('B05.9 – Sởi', () => { p.sex = 'Nữ'; p.conds = ['pregnant']; }),
+                R('B05.9 – Sởi', () => { v.vitals.spo2 = 93; }), R('B05.9 – Sởi', () => { v.hpi = 'Sốt, phát ban, bỏ ăn 2 ngày'; }), R('B05.9 – Sởi', () => { v.exam = 'Loét miệng'; }), R('J06.9 – Viêm họng', () => { v.vitals.spo2 = 90; })];
+              reset(); const x = JSON.parse(j); v.dx = x.dx; v.vitals = x.vt; v.hpi = x.h; v.examSys = x.ex; v.exam = x.e; p.conds = c0; p.condNote = n0; p.birthYear = by0; p.dob = dob0; p.sex = sx0; p.social = so0; return r; }''')
+            assert r == [False, True, True, True, True, True, True, True, False], r
+            # Sởi + < 18 tuổi → chặn aspirin (bác sĩ đặt 2026-11-30)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), d = drugById('asp81'), dx0 = JSON.stringify(v.dx), by0 = p.birthYear, dob0 = p.dob; p.dob = '';
+              const B = (age, icd) => { p.birthYear = +v.date.slice(0, 4) - age; v.dx = {icd, icd2: ''}; return drugBlockReasons(p, v, d).some(x => /sởi/.test(x)); };
+              const r = [B(10, 'B05.9 – Sởi'), B(30, 'B05.9 – Sởi'), B(10, 'J06.9 – Viêm họng')];
+              v.dx = JSON.parse(dx0); p.birthYear = by0; p.dob = dob0; return r; }''')
+            assert r == [True, False, False], r
+            # ICD thuỷ đậu B01 (bác sĩ yêu cầu 2026-11-30)
+            assert pg.evaluate("() => ['B01.0', 'B01.1', 'B01.2', 'B01.8', 'B01.9'].every(c => ICD.filter(r => r[0] === c).length === 1)")
+            # ICD sốt xuất huyết Dengue (bác sĩ yêu cầu 2026-11-30)
+            assert pg.evaluate("() => ['A90', 'A91', 'A97.0', 'A97.1', 'A97.2', 'A97.9'].every(c => ICD.filter(r => r[0] === c).length === 1)")
+            # Sốt xuất huyết Dengue + dấu hiệu cảnh báo → tự đổi sang A97.1; lưu ý khi test Dengue dương tính (bác sĩ đặt 2026-11-30)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), j = JSON.stringify({dx: v.dx, h: v.hpi, o: v.orders, ex: v.examSys, e: v.exam, a: v.dengueWarnAuto});
+              const R = (icd, f) => { v.dx = {icd, icd2: '', main: '', secondary: ''}; v.hpi = 'Sốt 3 ngày'; v.orders = []; v.examSys = {}; v.exam = ''; v.dengueWarnAuto = false; if(f) f(); afterChange('v.hpi'); return v.dx.icd.split(' ')[0]; };
+              const r = [R('A90 – Sốt Dengue'), R('A90 – Sốt Dengue', () => { v.hpi = 'Sốt 3 ngày, đau bụng'; }), R('A91 – Sốt xuất huyết Dengue', () => { v.hpi = 'Không đau bụng'; }),
+                R('A97.0 – Sốt xuất huyết Dengue không có dấu hiệu cảnh báo', () => { v.exam = 'Gan to 2 cm dưới bờ sườn'; }),
+                R('A90 – Sốt Dengue', () => { v.orders = [{id: 'o1', key: 'sa_bung', type: 't', value: 'Tràn dịch màng bụng lượng ít'}]; }),
+                R('A90 – Sốt Dengue', () => { v.orders = [{id: 'o2', key: 'ast', type: 'n', value: '450'}]; }), R('J10.1 – Cúm', () => { v.hpi = 'Đau bụng'; })];
+              const o = {id: 'o3', key: 'dengue_ns1', type: 'r', value: 'Dương tính'}; v.orders = [o]; const el = document.createElement('div'); el.dataset.id = 'o3'; const note = LIVE.dengueNote(el);
+              const x = JSON.parse(j); v.dx = x.dx; v.hpi = x.h; v.orders = x.o; v.examSys = x.ex; v.exam = x.e; v.dengueWarnAuto = x.a; return r.concat([/li bì/.test(note)]); }''')
+            assert r == ['A90', 'A97.1', 'A91', 'A97.1', 'A97.1', 'A97.1', 'J10.1', True], r
+            # Dengue không có dấu hiệu cảnh báo + yếu tố nguy cơ → nhập viện (bác sĩ đặt 2026-11-30)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), j = JSON.stringify({dx: v.dx, vt: v.vitals}), c0 = p.conds, n0 = p.condNote, by0 = p.birthYear, dob0 = p.dob, sx0 = p.sex;
+              const reset = () => { p.conds = []; p.condNote = ''; p.dob = ''; p.birthYear = +v.date.slice(0, 4) - 30; p.sex = 'Nam'; v.vitals = {weight: 55, height: 165}; };
+              const R = (icd, f) => { reset(); if(f) f(); v.dx = {icd, icd2: ''}; return dengueAdmitReasons(p, v).length > 0; };
+              const r = [R('A97.0 – Dengue'), R('A97.0 – Dengue', () => { v.vitals.weight = 70; }), R('A97.0 – Dengue', () => { p.birthYear -= 35; }), R('A97.0 – Dengue', () => { p.condNote = 'Hen/COPD kém kiểm soát'; }),
+                R('A97.0 – Dengue', () => { p.condNote = 'Hen phế quản ổn định'; }), R('A97.0 – Dengue', () => { p.conds = ['diabetes']; }), R('A97.0 – Dengue', () => { p.sex = 'Nữ'; p.conds = ['pregnant']; }), R('A90 – Sốt Dengue', () => { v.vitals.weight = 70; }), R('A97.1 – Dengue có DHCB')];
+              reset(); const x = JSON.parse(j); v.dx = x.dx; v.vitals = x.vt; p.conds = c0; p.condNote = n0; p.birthYear = by0; p.dob = dob0; p.sex = sx0; return r; }''')
+            assert r == [False, True, True, True, False, True, True, False, True], r
+            # Sốt xuất huyết Dengue → chặn aspirin, ibuprofen (bác sĩ đặt 2026-11-30)
+            r = pg.evaluate('''() => { const p = curP(), v = curV(), dx0 = JSON.stringify(v.dx), ib = S.drugs.find(d => /ibuprofen/i.test(d.hc || '') && !d.off), as = drugById('asp81');
+              const B = (icd, d) => { v.dx = {icd, icd2: ''}; return drugBlockReasons(p, v, d).some(x => /Dengue/.test(x)); };
+              const r = [!!ib, B('A97.0 – Dengue', as), B('A90 – Sốt Dengue', ib), B('A97.2 – Dengue nặng', ib), B('J06.9 – Viêm họng', ib)];
+              v.dx = JSON.parse(dx0); return r; }''')
+            assert r == [True, True, True, True, False], r
+            # Lời dặn sốt xuất huyết Dengue (bác sĩ soạn 2026-11-30): mẫu adv_dengue, gợi ý khi chẩn đoán A90 / A91 / A97.x (cond dengue)
+            r = pg.evaluate('''() => { const t = TEMPLATES_SEED.find(x => x.id === 'adv_dengue'); return [!!t && t.tags.includes('dengue') && /không tiểu >4 giờ/.test(t.text), ['A90', 'A91', 'A97.0', 'A97.1', 'A97.2', 'A97.9'].every(c => (ICD.find(x => x[0] === c) || [, , []])[2].includes('dengue')), S.tpls.some(x => x.id === 'adv_dengue')]; }''')
+            assert r == [True, True, True], r
+            # Aciclovir 800 mg (bác sĩ yêu cầu 2026-11-30)
+            assert pg.evaluate("() => { const d = drugById('acic800'); return !!d && /20 mg\/kg mỗi 6 giờ/.test(d.dnote) && /BYT 5642\/2015/.test(d.dnote) && /10–25: 800 mg mỗi 8 giờ/.test(d.dnote) && S.drugs.some(x => x.id === 'acic800'); }")
             # Khám lâm sàng theo cơ quan (bác sĩ đặt 2026-11-12)
             r = pg.evaluate("""() => { const v = curV(), s0 = S.view.step, e0 = JSON.stringify(v.examSys || {}); v.examSys = {};
               go({name: 'visit', pid: S.view.pid, vid: v.id, step: 1}); const sel = document.querySelector('select.howpick[data-for="v.examSys.cv"]');

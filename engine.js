@@ -354,11 +354,26 @@ function admitReasons(v, p){
     if(saysNotNeg(hpi, 'non mau') || saysNotNeg(hpi, 'non ra mau')) a.push('nôn máu');
     if(a.length) out.push('ăn vô độ tâm thần kèm ' + a.join(', '));
   }
-  if(p && v) out.push(...fluAdmitReasons(p, v));
+  if(p && v) out.push(...fluAdmitReasons(p, v), ...dengueAdmitReasons(p, v));
   return out.filter((l, i, x) => x.indexOf(l) === i);
 }
 // Cúm / COVID-19 → nhập viện (bác sĩ đặt 2026-11-29): chẩn đoán chính / phụ J09, J10.x, J11.x, U07.1, U07.2 VÀ có một trong: thở nhanh theo tuổi,
 // SpO₂ ≤ 95%, tiền sử đẻ non / bệnh phổi mạn – hen / bệnh tim / bệnh thận mạn / đái tháo đường / xơ gan, BMI > 25 hoặc < 19 (chỉ tính ở người ≥ 18 tuổi)
+// Sốt xuất huyết Dengue không có dấu hiệu cảnh báo (A97.0, chính / phụ) → nhập viện (bác sĩ đặt 2026-11-30) khi có một trong: BMI > 23, mang thai, ≥ 60 tuổi,
+// nhũ nhi (< 12 tháng), tiền sử ghi "hen / COPD kém kiểm soát", đái tháo đường (ô bệnh nền hoặc chữ tiền sử)
+function dengueAdmitReasons(p, v){
+  if(dxCodes(v).some(c => /^A97\.1$/i.test(c))) return ['sốt xuất huyết Dengue có dấu hiệu cảnh báo (A97.1)'];   // bác sĩ đặt 2026-11-30
+  if(!dxCodes(v).some(c => /^A97\.0$/i.test(c))) return [];
+  const out = [], vt = v.vitals || {}, age = ageOf(p, v.date), mo = ageMonthsOf(p, v.date), note = p.condNote || '';
+  const b = bmiOf(num(vt.weight) ?? num(p.weight), num(vt.height) ?? num(p.height));
+  if(b != null && b > 23) out.push(`BMI ${fmtN(b, 1)} (> 23)`);
+  if(pregnancyReason(p, v)) out.push('mang thai');
+  if(age != null && age >= 60) out.push(`${age} tuổi (≥ 60)`);
+  if(mo != null && mo < 12) out.push('nhũ nhi');
+  if(/\b(hen|copd)( copd)? kem kiem soat/.test(' ' + norm(note).replace(/[^a-z0-9]+/g, ' ') + ' ')) out.push('hen / COPD kém kiểm soát');
+  if((p.conds || []).includes('diabetes') || saysNotNeg(note, 'dai thao duong')) out.push('đái tháo đường');
+  return out.length ? ['sốt xuất huyết Dengue kèm ' + out.join(', ')] : [];
+}
 function ageMonthsOf(p, at){
   if(p.dob){ const [y, m, d] = p.dob.split('-').map(Number), [Y, M, D] = (at || todayISO()).split('-').map(Number); return (Y - y) * 12 + (M - m) - (D < d ? 1 : 0); }
   const a = ageOf(p, at); return a == null ? null : a * 12;
@@ -388,6 +403,37 @@ function fluAdmitReasons(p, v){
 function examText(v){
   const s = (v && v.examSys) || {};
   return EXAM_FORM.filter(x => x[0] === 'f' && String(s[x[1]] || '').trim()).map(x => `${x[2]}: ${String(s[x[1]]).trim()}`).concat((v && v.exam) ? [v.exam] : []).join('. ');
+}
+// Sởi → chuyển tuyến (bác sĩ đặt 2026-11-30): mã B05.x (chính / phụ) VÀ có một trong: < 12 tháng tuổi; tiền sử / bệnh sử ghi "chưa tiêm (vắc xin / phòng) sởi";
+// BMI < 19 (chỉ người ≥ 18 tuổi); mang thai; SpO₂ < 94%; bệnh sử bỏ bú, bỏ ăn; khám đục giác mạc, loét miệng, rít thanh quản
+function measlesReferReasons(p, v){
+  if(!v || !dxCodes(v).some(c => /^B05/i.test(c))) return [];
+  const r = [], vt = v.vitals || {}, mo = ageMonthsOf(p, v.date), age = ageOf(p, v.date), hpi = v.hpi || '', ex = examText(v);
+  if(mo != null && mo < 12) r.push(`${mo} tháng tuổi (< 12 tháng)`);
+  if([p.condNote, hpi, p.social].some(t => /chua (duoc )?tiem (vac ?xin |vaccin |phong |mui )?soi/.test(norm(t || '')))) r.push('chưa tiêm vắc xin sởi');
+  const b = bmiOf(num(vt.weight) ?? num(p.weight), num(vt.height) ?? num(p.height));
+  if(b != null && (age ?? 0) >= 18 && b < 19) r.push(`BMI ${fmtN(b, 1)} (< 19)`);
+  const pr = pregnancyReason(p, v); if(pr) r.push('mang thai');
+  const spo2 = num(vt.spo2); if(spo2 != null && spo2 < 94) r.push(`SpO₂ ${fmtN(spo2)}% (< 94)`);
+  [['bo bu', 'bỏ bú'], ['bo an', 'bỏ ăn']].forEach(([k, t]) => { if(saysNotNeg(hpi, k)) r.push('bệnh sử: ' + t); });
+  [['duc giac mac', 'đục giác mạc'], ['loet mieng', 'loét miệng'], ['rit thanh quan', 'rít thanh quản']].forEach(([k, t]) => { if(saysNotNeg(ex, k)) r.push('khám: ' + t); });
+  return r.length ? ['sởi kèm ' + r.join(', ')] : [];
+}
+// Sốt xuất huyết Dengue có dấu hiệu cảnh báo (bác sĩ đặt 2026-11-30): chẩn đoán A90 / A91 / A97.0 / A97.9 (chính hoặc phụ) VÀ một trong:
+// bệnh sử đau bụng, chảy máu chân răng / mũi, nôn ra máu, phân đen / có máu, ra máu âm đạo, tiểu máu, tiểu ít; khám gan to;
+// X-quang / siêu âm có tràn dịch màng phổi / màng bụng; AST hoặc ALT ≥ 400 U/L (lượt khám này) → lý do để tự đổi sang A97.1
+const DENGUE_WARN_DX = /^(A90|A91|A97\.[09])$/i;
+function dengueWarnReasons(p, v){
+  if(!v || !dxCodes(v).some(c => DENGUE_WARN_DX.test(c))) return [];
+  const r = [], hpi = v.hpi || '', ex = examText(v), say = k => saysNotNeg(hpi, k);
+  [['dau bung', 'đau bụng'], ['chay mau chan rang', 'chảy máu chân răng'], ['chay mau mui', 'chảy máu mũi'], ['chay mau cam', 'chảy máu mũi'], ['non ra mau', 'nôn ra máu'], ['non mau', 'nôn ra máu'],
+   ['phan den', 'phân đen'], ['phan co mau', 'phân có máu'], ['ra mau am dao', 'ra máu âm đạo'], ['tieu mau', 'tiểu máu'], ['tieu it', 'tiểu ít']]
+    .forEach(([k, t]) => { if(say(k) && !r.includes('bệnh sử: ' + t)) r.push('bệnh sử: ' + t); });
+  if(saysNotNeg(ex, 'gan to')) r.push('khám: gan to');
+  const img = (v.orders || []).filter(o => o.type === 't' && /^(xq_|sa_|ct_)/.test(o.key)).map(o => o.value || '').join('. ');
+  [['tran dich mang phoi', 'tràn dịch màng phổi'], ['tran dich mang bung', 'tràn dịch màng bụng']].forEach(([k, t]) => { if(saysNotNeg(img, k)) r.push('hình ảnh: ' + t); });
+  ['ast', 'alt'].forEach(k => { const o = (v.orders || []).find(x => x.key === k), n = o ? num(o.value) : null; if(n != null && n >= 400) r.push(`${k.toUpperCase()} ${fmtN(n)} U/L (≥ 400)`); });
+  return r;
 }
 function referReasons(p, v){
   const sx = ((v && v.mental) || {}).sx || [];
@@ -1138,6 +1184,16 @@ function drugBlockReasons(p, v, d, ctx, line){
     else if(rn && rn.crcl == null && rn.egfr != null && rn.egfr < 10) r.push(`MLCT ≈ ${fmtN(rn.egfr)} mL/phút/1,73 m² (< 10; chưa có CrCl)`);
     if(['than nhan tao', 'chay than', 'loc mau', 'loc mau chu ky', 'tham phan'].some(k => mentionsSymptom(p.condNote || '', k))) r.push('tiền sử thận nhân tạo');
     if(r.length) out.push('oseltamivir: ' + r.join('; '));
+  }
+  // Sốt xuất huyết Dengue (A90, A91, A97.x — chính / phụ) → không kê aspirin, ibuprofen (bác sĩ đặt 2026-11-30)
+  if(v && dxCodes(v).some(c => /^(A90|A91|A97)/i.test(c))){
+    const t = norm((d.hc || '') + ' ' + (d.n || ''));
+    if((d.tags || []).includes('aspirin') || /aspirin|acetylsalicylic/.test(t)) out.push('aspirin: sốt xuất huyết Dengue (nguy cơ chảy máu)');
+    if(/ibuprofen/.test(t)) out.push('ibuprofen: sốt xuất huyết Dengue (nguy cơ chảy máu)');
+  }
+  // Sởi + < 18 tuổi → không kê aspirin (bác sĩ đặt 2026-11-30)
+  if(((d.tags || []).includes('aspirin') || /aspirin|acetylsalicylic/.test(norm((d.hc || '') + ' ' + (d.n || '')))) && v && dxCodes(v).some(c => /^B05/i.test(c))){
+    const age = ageOf(p, v.date); if(age != null && age < 18) out.push(`aspirin: sởi ở trẻ ${age} tuổi (< 18)`);
   }
   // Molnupiravir (bác sĩ đặt 2026-11-29): < 18 tuổi, mang thai
   if(norm(d.hc || '').includes('molnupiravir')){

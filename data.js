@@ -35,7 +35,7 @@ const CONDS = [
   {k:'vestibular', t:'Rối loạn tiền đình'},
   {k:'erectile_dysf', t:'Rối loạn cương dương'},
 ];
-const COND_EXTRA = {flu:'Cúm (J09–J11)', behav_dis:'Rối loạn hành vi (F91, F92, F63.8)', cog_dis:'Rối loạn nhận thức (F00–F05, F06.7)', stutter:'Nói lắp (F98.5)', asd:'Tự kỷ / rối loạn phát triển lan toả (F84)', child_psy:'Rối loạn tâm thần trẻ em (F70–F98)', elderly:'Người cao tuổi (≥ 65)', alcohol:'Có uống rượu bia', alcohol_heavy:'Uống rượu nhiều', obese:'Thừa cân / béo phì', sedentary:'Ít vận động', child:'Dưới 18 tuổi', anorexia:'Chán ăn tâm thần (F50.0 / F50.1)', bulimia:'Ăn vô độ tâm thần (F50.2 / F50.3)', erectile_dysf:'Rối loạn cương dương (F52.2 / N48.4)', premature_ejac:'Xuất tinh sớm (F52.4)', sexual_dysf_f:'Nữ có rối loạn chức năng tình dục', insomnia:'Mất ngủ (G47.0 / F51.0)', sleep_dis:'Rối loạn giấc ngủ (F51.x / G47.x)', orthostatic:'Hạ huyết áp tư thế (I95.1)', 'tag:anticoag':'Đang dùng thuốc chống đông'};
+const COND_EXTRA = {flu:'Cúm (J09–J11)', dengue:'Sốt xuất huyết Dengue (A90, A91, A97)', behav_dis:'Rối loạn hành vi (F91, F92, F63.8)', cog_dis:'Rối loạn nhận thức (F00–F05, F06.7)', stutter:'Nói lắp (F98.5)', asd:'Tự kỷ / rối loạn phát triển lan toả (F84)', child_psy:'Rối loạn tâm thần trẻ em (F70–F98)', elderly:'Người cao tuổi (≥ 65)', alcohol:'Có uống rượu bia', alcohol_heavy:'Uống rượu nhiều', obese:'Thừa cân / béo phì', sedentary:'Ít vận động', child:'Dưới 18 tuổi', anorexia:'Chán ăn tâm thần (F50.0 / F50.1)', bulimia:'Ăn vô độ tâm thần (F50.2 / F50.3)', erectile_dysf:'Rối loạn cương dương (F52.2 / N48.4)', premature_ejac:'Xuất tinh sớm (F52.4)', sexual_dysf_f:'Nữ có rối loạn chức năng tình dục', insomnia:'Mất ngủ (G47.0 / F51.0)', sleep_dis:'Rối loạn giấc ngủ (F51.x / G47.x)', orthostatic:'Hạ huyết áp tư thế (I95.1)', 'tag:anticoag':'Đang dùng thuốc chống đông'};
 
 const ALLERGY = [
   {k:'penicillin', t:'Penicillin / Amoxicilin', hit:{penicillin:3, cephalosporin:1}},
@@ -287,6 +287,13 @@ const DRUGS_SEED = [
  pro:'Phổ rộng hơn amoxicilin (vi khuẩn tiết beta-lactamase).', con:'Đắt hơn; tiêu chảy nhiều hơn; độc gan hiếm gặp.',
  renal:[{lt:30,lv:2,m:'CrCl 10–30: 500/125 mg mỗi 12 giờ; không dùng viên 875/125 mg.'}],
  hep:{lv:2,m:'Thận trọng: có thể gây viêm gan ứ mật (nhất là người cao tuổi, dùng > 14 ngày). Theo dõi men gan.'}, preg:{lv:1,m:'Có thể dùng.'}},
+// Aciclovir 800 mg (bác sĩ yêu cầu 2026-11-30): lưu ý liều theo bảng bác sĩ gửi (BYT 5642/2015, NHP 2018); chống chỉ định, thận, thai, cho bú theo DTQG 3 tr. 131–134
+{id:'acic800', n:'Aciclovir 800 mg', hc:'aciclovir', o:'Nội', u:'viên', p:0, cls:'Kháng virus herpes', g:'abx', tags:[], dose:[0,0,0,0], how:'',
+ dnote:'Người lớn / thanh thiếu niên (uống): Acyclovir 800 mg × 5 lần/ngày × 5–7 ngày (BYT 5642/2015, tr. 23–24); trẻ > 40 kg: 800 mg × 5 lần/ngày × 5–7 ngày (NHP 2018, tr. 948). Trẻ < 12 tuổi (uống): 20 mg/kg mỗi 6 giờ (BYT 5642/2015); 20 mg/kg mỗi 6 giờ × 5–7 ngày (NHP 2018). Hiệu chỉnh liều theo ClCr (mL/phút): uống 200 mg mỗi 4 giờ (5 lần/ngày) — > 10: không chỉnh, 0–10: 200 mg mỗi 12 giờ; uống 400 mg mỗi 12 giờ — > 10: không chỉnh, 0–10: 200 mg mỗi 12 giờ; uống 800 mg mỗi 4 giờ (5 lần/ngày, liều thủy đậu, zona) — > 25: không chỉnh, 10–25: 800 mg mỗi 8 giờ, 0–10: 800 mg mỗi 12 giờ.',
+ ae:'Buồn nôn, nôn, đau bụng, tiêu chảy, đau đầu, phát ban', warn:'Tiểu ít, lú lẫn, ngủ lịm, co giật, phát ban lan rộng, khó thở',
+ con:'Mẫn cảm với aciclovir hoặc valaciclovir (DTQG 3).',
+ renal:[{lt:25, lv:2, m:'Liều 800 mg × 5 lần/ngày: CrCl 10–25 → 800 mg mỗi 8 giờ; CrCl < 10 → 800 mg mỗi 12 giờ (DTQG 3, tr. 133). Uống đủ nước.'}],
+ preg:{lv:2, m:'Chỉ dùng khi lợi ích vượt trội nguy cơ cho thai; chưa ghi nhận tăng dị tật (DTQG 3).'}, lact:{lv:1, m:'Có thể dùng khi có chỉ định; lượng bài tiết vào sữa ít ý nghĩa lâm sàng (DTQG 3).'}},
 // Molnupiravir 400 mg (bác sĩ yêu cầu 2026-11-29): liều theo tờ HDSD / hướng dẫn BYT điều trị COVID-19 — 800 mg mỗi 12 giờ × 5 ngày, bắt đầu trong 5 ngày đầu có triệu chứng
 {id:'molnu400', n:'Molnupiravir 400 mg', hc:'molnupiravir', o:'Nội', u:'viên', p:0, cls:'Kháng virus SARS-CoV-2', g:'abx', tags:[], dose:[2,0,0,2], defDays:5, how:'',
  howOpts:['Uống 2 viên sau ăn, ngày dùng 2 lần sau ăn sáng tối'],   // bác sĩ soạn 2026-11-30
@@ -1135,6 +1142,27 @@ const ICD = [
   ['U12.9','Vắc xin COVID-19 gây tác dụng có hại khi dùng điều trị',[]],
   ['B34.2','Nhiễm coronavirus, không xác định vị trí',[]],
   ['B97.2','Coronavirus là nguyên nhân gây bệnh xếp ở chương khác',[]],
+  // Sởi B05 — ICD-10 WHO (bác sĩ yêu cầu 2026-11-30)
+  ['B05.0','Sởi biến chứng viêm não',[]],
+  ['B05.1','Sởi biến chứng viêm màng não',[]],
+  ['B05.2','Sởi biến chứng viêm phổi',[]],
+  ['B05.3','Sởi biến chứng viêm tai giữa',[]],
+  ['B05.4','Sởi biến chứng đường ruột',[]],
+  ['B05.8','Sởi có biến chứng khác (viêm giác mạc, viêm kết mạc…)',[]],
+  ['B05.9','Sởi không biến chứng',[]],
+  // Thuỷ đậu B01 — ICD-10 WHO (bác sĩ yêu cầu 2026-11-30)
+  ['B01.0','Thuỷ đậu biến chứng viêm màng não',[]],
+  ['B01.1','Thuỷ đậu biến chứng viêm não',[]],
+  ['B01.2','Thuỷ đậu biến chứng viêm phổi',[]],
+  ['B01.8','Thuỷ đậu có biến chứng khác',[]],
+  ['B01.9','Thuỷ đậu không biến chứng',[]],
+  // Sốt xuất huyết Dengue — A90, A91 (ICD-10 bản dùng ở VN) và A97.x (bản cập nhật WHO 2019, theo phân độ WHO 2009) (bác sĩ yêu cầu 2026-11-30)
+  ['A90','Sốt Dengue (sốt Dengue cổ điển)',['dengue']],
+  ['A91','Sốt xuất huyết Dengue',['dengue']],
+  ['A97.0','Sốt xuất huyết Dengue không có dấu hiệu cảnh báo',['dengue']],
+  ['A97.1','Sốt xuất huyết Dengue có dấu hiệu cảnh báo',['dengue']],
+  ['A97.2','Sốt xuất huyết Dengue nặng',['dengue']],
+  ['A97.9','Sốt xuất huyết Dengue, không xác định',['dengue']],
   ['J45.9','Hen phế quản',['asthma']],
   ['N39.0','Nhiễm khuẩn tiết niệu',[]],
   ['F41.1','Rối loạn lo âu lan toả',['depression']],
@@ -1502,6 +1530,7 @@ const LABS = [
   ['Test nhanh','rt_covid','Test nhanh COVID-19 (kháng nguyên)','','Âm tính','r'],
   ['Test nhanh','dengue_ns1','Dengue NS1Ag','','Âm tính','r'],
   ['Test nhanh','dengue_ab','Dengue IgM / IgG','','Âm tính','r'],
+  ['Test nhanh','measles_igm','Measles IgM (sởi)','','Âm tính. Lưu ý: âm tính mà vẫn còn LS → test lại sau 72h','r'],   // bác sĩ yêu cầu 2026-11-30
   ['Sinh học phân tử','pcr','PCR','','','t'],   // bác sĩ đặt 2026-11-29: ô kết quả trống, ghi tác nhân + kết quả
   ['H. pylori','hp_ubt','Test thở H. pylori (UBT)','','Âm tính','t'],
   ['H. pylori','hp_stool','Kháng nguyên H. pylori trong phân','','Âm tính','t'],
@@ -1798,6 +1827,8 @@ const CV_LINKS = [['CAREME – Yêu lấy mình', 'https://caremeyeulayminh.com/
 const SCORE2_AP = {"F":[[[[1,3,4,4],[4,4,5,5],[5,6,6,7],[7,7,8,10]],[[4,5,5,6],[5,6,7,7],[7,8,8,9],[9,10,11,12]],[[6,6,7,8],[7,8,9,10],[9,10,11,12],[12,13,14,15]],[[8,9,10,10],[10,11,12,13],[13,14,15,16],[16,17,18,19]],[[12,12,13,14],[14,15,16,17],[17,18,19,20],[21,22,23,24]],[[16,17,18,18],[19,20,21,22],[23,24,25,26],[27,28,29,30]]],[[[6,7,8,9],[8,9,11,12],[11,12,14,16],[14,16,18,20]],[[8,9,10,11],[11,12,13,15],[14,15,17,19],[18,19,21,24]],[[11,12,13,14],[14,15,16,18],[17,19,20,22],[22,23,25,28]],[[14,15,16,18],[18,19,20,22],[22,23,25,26],[26,28,30,32]],[[18,20,21,22],[22,24,25,26],[27,28,30,31],[32,34,35,37]],[[24,25,26,27],[28,29,30,31],[33,34,35,37],[38,40,41,43]]]],"M":[[[[3,4,5,6],[4,5,7,8],[6,7,9,11],[8,10,12,15]],[[5,6,7,8],[6,7,9,10],[8,10,12,14],[11,13,15,18]],[[7,8,9,10],[8,10,11,13],[11,13,15,17],[14,16,19,22]],[[9,10,12,13],[12,13,15,17],[15,16,19,21],[18,21,23,26]],[[13,14,16,17],[16,17,19,21],[19,21,23,26],[23,26,28,31]],[[18,19,21,22],[21,23,25,27],[25,27,29,31],[30,32,35,37]]],[[[7,8,10,12],[9,11,13,16],[12,15,18,21],[16,20,23,28]],[[9,11,13,15],[12,14,16,19],[15,18,21,25],[20,23,27,32]],[[12,14,16,18],[15,17,20,23],[19,22,25,29],[24,28,32,36]],[[15,17,19,22],[19,21,24,27],[24,27,30,33],[29,33,36,40]],[[20,22,24,26],[24,26,29,32],[29,32,35,38],[35,38,42,45]],[[25,27,29,32],[30,32,35,37],[36,38,41,43],[42,44,47,50]]]]};
 
 // Bộ chỉ định gộp ở bước 2: tích một ô → thêm các xét nghiệm thành phần (mỗi chất một dòng kết quả riêng)
+// Lưu ý hiện dưới test Dengue khi chọn "Dương tính" (bác sĩ soạn 2026-11-30)
+const DENGUE_POS_NOTE = 'DHCB còn có: Nôn ói nhiều ≥ 3 lần/1 giờ hoặc ≥ 4 lần/6 giờ; Hct tăng kèm tiểu cầu giảm nhanh; Vật vã, lừ đừ, li bì.';
 const LAB_PANELS = [{id: 'dgd', g: 'Máu', name: 'Điện giải đồ (Na, K, Clo)', keys: ['na', 'k', 'cl']}];
 
 // Lựa chọn ô "đánh giá" riêng theo key (bác sĩ đặt 2026-10-27); key khác dùng Bình thường / Cao / Thấp / Bất thường
@@ -2677,6 +2708,7 @@ const TEMPLATES_SEED = [
  {id:'adv_psych', cat:'advice', title:'Tâm bệnh', tags:['depression','bipolar','insomnia','anorexia','bulimia','tag:ssri','tag:snri'], text:'Uống thuốc đúng giờ, đủ liều; không tự ý ngừng thuốc. Tránh mang thai trong thời gian sử dụng thuốc. Báo bác sĩ ngay lập tức khi xuất hiện triệu chứng bất thường (nôn, tiêu chảy, đau bụng, vàng da, rối loạn ý thức, co giật, sốt cao, mẩn ngứa, đau ngực, khó thở, đau đầu, chóng mặt, yếu liệt, tê bì tay chân…) hoặc tác dụng phụ khi sử dụng thuốc khác. Mang theo phiếu này và các kết quả xét nghiệm khi tái khám.\nĂn chế độ ăn Địa Trung Hải, thức ăn mềm, dễ tiêu; giảm đường, giảm ngọt; tránh chất kích thích; uống đủ nước; tránh nước ép bưởi.\nLập lịch hoạt động có niềm vui và có mục đích, tăng dần mức độ. Hoạt động thể lực 30–45 phút/ngày × 3–5 ngày/tuần.\nĐi ngủ và thức dậy vào giờ cố định, ngủ đủ 8–9 giờ/ngày. Ra nắng vào buổi sáng. Tập luyện cách thích nghi, đối phó với stress.'},
  {id:'adv_viagra', cat:'advice', title:'Dùng Viagra (sildenafil)', tags:['sexual_dysf','tag:pde5'], text:'Ăn ít dầu mỡ.\nTái khám lại ngay lập tức khi: mất thị lực đột ngột, cương kéo dài > 1 giờ.'},
  {id:'adv_trazo', cat:'advice', title:'Dùng trazodon', tags:['tag:trazodone'], text:'Tái khám ngay lập tức khi: hồi hộp, đánh trống ngực, hụt hơi, khó thở, đau ngực, ngất, rối loạn cương dương.'},
+ {id:'adv_dengue', cat:'advice', title:'Sốt xuất huyết Dengue', tags:['dengue'], text:'Uống thuốc theo đơn. Đảm bảo bổ sung dinh dưỡng, tăng tỷ lệ đạm trong thức ăn, chia nhiều bữa ăn, thức ăn lỏng dễ tiêu, uống đủ nước. Không kiêng ăn uống. Tránh thức ăn đồ uống màu sẫm, đen, nâu. Theo dõi nhiệt độ mỗi 6-8h. Lau mát bằng nước ấm khi sốt cao chưa hạ bằng thuốc, không dùng nước đá. Tái khám hằng ngày đến khi hết sốt 2 ngày hoặc ít nhất đến ngày 7 để xét nghiệm máu. Tái khám ngay lập tức khi: không ăn uống được; nôn nhiều; đau bụng nhiều; tay chân lạnh, ẩm; chảy máu mũi, miệng, âm đạo; không tiểu >4 giờ; thay đổi hành vi'},   // bác sĩ soạn 2026-11-30
  {id:'adv_flu', cat:'advice', title:'Cúm', tags:['flu'], text:'Uống thuốc theo đơn, không tự ý bỏ thuốc. Quên thuốc: uống ngay khi nhớ; nếu gần liều kế tiếp trong 2 giờ thì bỏ liều đã quên, không uống gấp đôi; giữ khoảng cách 12 giờ. Bổ sung dinh dưỡng, giữ ấm cơ thể, tránh uống nước lạnh, ăn đồ chua cay, nhiều mỡ. Tái khám sau 1 tuần. Khám lại ngay lập tức khi: Đau ngực, khó thở nhiều, li bì, nôn, đờm đổi màu. Đeo khẩu trang, vệ sinh tay, hô hấp khi ho'},   // bác sĩ soạn 2026-11-29
  {id:'adv_sleep', cat:'advice', title:'Rối loạn giấc ngủ', tags:['sleep_dis','insomnia'], text:'Bổ sung dinh dưỡng, vitamin nhóm B và khoáng chất. Chế độ ăn dễ tiêu hóa (mềm, nhiều xơ), đủ vitamin và khoáng chất (hoa quả…). Tránh chất kích thích như cà phê, rượu, trà, nước tăng lực, thuốc lá, uống đủ nước.\nChỉ đi ngủ khi buồn ngủ. Tập thức ngủ đúng giờ; hằng sáng thức dậy vào một giờ nhất định, không phụ thuộc thời lượng ngủ đêm trước. Ngày ngủ đủ 7–8 giờ.\nThiết lập chế độ tập luyện thể dục thể thao hằng ngày (không tập gắng sức sát giờ ngủ). Sử dụng kỹ thuật thư giãn như: giãn cơ tiến triển, hít thở sâu, thiền, nghe nhạc nhẹ trước ngủ.\nChỉ dùng giường để ngủ và sinh hoạt tình dục; không đọc, xem ti vi, dùng điện thoại, ăn trên giường. Nếu không ngủ được sau khoảng 20 phút, rời giường, sang phòng khác làm việc nhẹ nhàng, chỉ quay lại khi buồn ngủ; lặp lại nếu cần.\nTiếp xúc ánh nắng vào buổi sáng. Tránh các căng thẳng tâm lý mạnh trong cuộc sống. Thiết lập chế độ làm việc hợp lý.'},
  {id:'adv_behav', cat:'advice', title:'Rối loạn hành vi', tags:['behav_dis'], text:'Tái khám sau 2 tuần. Uống thuốc đúng giờ, đủ liều; không tự ý ngừng thuốc. Báo bác sĩ ngay lập tức khi xuất hiện triệu chứng bất thường (nôn, tiêu chảy, đau bụng, vàng da, rối loạn ý thức, co giật, sốt cao, mẩn ngứa, đau ngực, khó thở, đau đầu, chóng mặt, yếu liệt, tê bì tay chân…) hoặc tác dụng phụ khi sử dụng thuốc khác. Mang theo phiếu này và các kết quả xét nghiệm khi tái khám.\nTâm lý trị liệu – CBT: học chiến lược đối phó mới, kỹ năng giải quyết vấn đề; cá nhân hoặc nhóm, có sự tham gia của cha mẹ. Dạy giải quyết vấn đề: xác định vấn đề, nghĩ cách giải quyết, chọn cách tốt nhất và thử. Dạy trẻ nhận biết dấu hiệu tức giận của bản thân (nắm chặt tay, mím môi, nhíu mày) và dừng lại suy nghĩ "Không đánh. Làm điều khác". Khen ngợi hành vi tốt cụ thể, phớt lờ hành vi gây chú ý nhỏ, ra lệnh rõ ràng, hệ thống điểm thưởng, hậu quả cho hành vi tiêu cực, không trừng phạt thân thể. Theo dõi: kết quả học tập, quan hệ gia đình, hành vi ở trường (phối hợp giáo viên); sử dụng chất, ý tưởng tự sát, hành vi phạm pháp.\nĂn chế độ ăn Địa Trung Hải, thức ăn mềm, dễ tiêu; giảm đường, giảm ngọt; tránh chất kích thích; uống đủ nước; tránh nước ép bưởi.\nLập lịch hoạt động có niềm vui và có mục đích, tăng dần mức độ. Hoạt động thể lực 30–45 phút/ngày × 3–5 ngày/tuần.\nĐi ngủ và thức dậy vào giờ cố định, ngủ đủ 8–9 giờ/ngày. Ra nắng vào buổi sáng. Tập luyện cách thích nghi, đối phó với stress.'},
