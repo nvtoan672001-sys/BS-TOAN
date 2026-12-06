@@ -35,7 +35,7 @@ const CONDS = [
   {k:'vestibular', t:'Rối loạn tiền đình'},
   {k:'erectile_dysf', t:'Rối loạn cương dương'},
 ];
-const COND_EXTRA = {flu:'Cúm (J09–J11)', dengue:'Sốt xuất huyết Dengue (A90, A91, A97)', behav_dis:'Rối loạn hành vi (F91, F92, F63.8)', cog_dis:'Rối loạn nhận thức (F00–F05, F06.7)', stutter:'Nói lắp (F98.5)', asd:'Tự kỷ / rối loạn phát triển lan toả (F84)', child_psy:'Rối loạn tâm thần trẻ em (F70–F98)', elderly:'Người cao tuổi (≥ 65)', alcohol:'Có uống rượu bia', alcohol_heavy:'Uống rượu nhiều', obese:'Thừa cân / béo phì', sedentary:'Ít vận động', child:'Dưới 18 tuổi', anorexia:'Chán ăn tâm thần (F50.0 / F50.1)', bulimia:'Ăn vô độ tâm thần (F50.2 / F50.3)', erectile_dysf:'Rối loạn cương dương (F52.2 / N48.4)', premature_ejac:'Xuất tinh sớm (F52.4)', sexual_dysf_f:'Nữ có rối loạn chức năng tình dục', insomnia:'Mất ngủ (G47.0 / F51.0)', sleep_dis:'Rối loạn giấc ngủ (F51.x / G47.x)', orthostatic:'Hạ huyết áp tư thế (I95.1)', 'tag:anticoag':'Đang dùng thuốc chống đông'};
+const COND_EXTRA = {flu:'Cúm (J09–J11)', measles:'Sởi (B05)', dengue:'Sốt xuất huyết Dengue (A90, A91, A97)', behav_dis:'Rối loạn hành vi (F91, F92, F63.8)', cog_dis:'Rối loạn nhận thức (F00–F05, F06.7)', stutter:'Nói lắp (F98.5)', asd:'Tự kỷ / rối loạn phát triển lan toả (F84)', child_psy:'Rối loạn tâm thần trẻ em (F70–F98)', elderly:'Người cao tuổi (≥ 65)', alcohol:'Có uống rượu bia', alcohol_heavy:'Uống rượu nhiều', obese:'Thừa cân / béo phì', sedentary:'Ít vận động', child:'Dưới 18 tuổi', anorexia:'Chán ăn tâm thần (F50.0 / F50.1)', bulimia:'Ăn vô độ tâm thần (F50.2 / F50.3)', erectile_dysf:'Rối loạn cương dương (F52.2 / N48.4)', premature_ejac:'Xuất tinh sớm (F52.4)', sexual_dysf_f:'Nữ có rối loạn chức năng tình dục', insomnia:'Mất ngủ (G47.0 / F51.0)', sleep_dis:'Rối loạn giấc ngủ (F51.x / G47.x)', orthostatic:'Hạ huyết áp tư thế (I95.1)', 'tag:anticoag':'Đang dùng thuốc chống đông'};
 
 const ALLERGY = [
   {k:'penicillin', t:'Penicillin / Amoxicilin', hit:{penicillin:3, cephalosporin:1}},
@@ -1143,19 +1143,35 @@ const ICD = [
   ['B34.2','Nhiễm coronavirus, không xác định vị trí',[]],
   ['B97.2','Coronavirus là nguyên nhân gây bệnh xếp ở chương khác',[]],
   // Sởi B05 — ICD-10 WHO (bác sĩ yêu cầu 2026-11-30)
-  ['B05.0','Sởi biến chứng viêm não',[]],
-  ['B05.1','Sởi biến chứng viêm màng não',[]],
-  ['B05.2','Sởi biến chứng viêm phổi',[]],
-  ['B05.3','Sởi biến chứng viêm tai giữa',[]],
-  ['B05.4','Sởi biến chứng đường ruột',[]],
-  ['B05.8','Sởi có biến chứng khác (viêm giác mạc, viêm kết mạc…)',[]],
-  ['B05.9','Sởi không biến chứng',[]],
+  ['B05.0','Sởi biến chứng viêm não',['measles']],
+  ['B05.1','Sởi biến chứng viêm màng não',['measles']],
+  ['B05.2','Sởi biến chứng viêm phổi',['measles']],
+  ['B05.3','Sởi biến chứng viêm tai giữa',['measles']],
+  ['B05.4','Sởi biến chứng đường ruột',['measles']],
+  ['B05.8','Sởi có biến chứng khác (viêm giác mạc, viêm kết mạc…)',['measles']],
+  ['B05.9','Sởi không biến chứng',['measles']],
+  // Liên quan sởi — ICD-10 WHO (bác sĩ yêu cầu 2026-12-06): biến chứng muộn, rubella (sởi Đức), tiêm chủng
+  ['A81.1','Viêm não xơ hoá bán cấp (SSPE – biến chứng muộn của sởi)',[]],
+  ['B06.0','Rubella (sởi Đức) có biến chứng thần kinh',[]],
+  ['B06.8','Rubella (sởi Đức) có biến chứng khác',[]],
+  ['B06.9','Rubella (sởi Đức) không biến chứng',[]],
+  ['P35.0','Hội chứng rubella bẩm sinh',[]],
+  ['Z24.4','Cần tiêm chủng phòng sởi đơn thuần',[]],
+  ['Z27.4','Cần tiêm chủng phối hợp sởi – quai bị – rubella (MMR)',[]],
   // Thuỷ đậu B01 — ICD-10 WHO (bác sĩ yêu cầu 2026-11-30)
   ['B01.0','Thuỷ đậu biến chứng viêm màng não',[]],
   ['B01.1','Thuỷ đậu biến chứng viêm não',[]],
   ['B01.2','Thuỷ đậu biến chứng viêm phổi',[]],
   ['B01.8','Thuỷ đậu có biến chứng khác',[]],
   ['B01.9','Thuỷ đậu không biến chứng',[]],
+  // Zona (herpes zoster) B02 — ICD-10 WHO (bác sĩ yêu cầu 2026-11-30)
+  ['B02.0','Zona biến chứng viêm não',[]],
+  ['B02.1','Zona biến chứng viêm màng não',[]],
+  ['B02.2','Zona có biến chứng thần kinh khác (đau dây thần kinh sau zona, viêm hạch gối…)',[]],
+  ['B02.3','Zona mắt',[]],
+  ['B02.7','Zona lan toả',[]],
+  ['B02.8','Zona có biến chứng khác',[]],
+  ['B02.9','Zona không biến chứng',[]],
   // Sốt xuất huyết Dengue — A90, A91 (ICD-10 bản dùng ở VN) và A97.x (bản cập nhật WHO 2019, theo phân độ WHO 2009) (bác sĩ yêu cầu 2026-11-30)
   ['A90','Sốt Dengue (sốt Dengue cổ điển)',['dengue']],
   ['A91','Sốt xuất huyết Dengue',['dengue']],
@@ -1604,6 +1620,8 @@ const LABS = [
   ['Trắc nghiệm tâm lý','ciwa','CIWA-Ar (mức độ cai rượu)','/67','≤ 8 bình thường; 9–19 nhẹ → trung bình; ≥ 20 nặng (bác sĩ đặt 2026-11-16)','n'],
   ['Trắc nghiệm tâm lý','isi','ISI – Chỉ số mức độ mất ngủ','/28','0–7 không mất ngủ; 8–14 dưới ngưỡng; 15–21 vừa; 22–28 nặng','n'],
   ['Trắc nghiệm tâm lý','edeq','EDE-Q 6.0 (rối loạn ăn uống) – điểm toàn thể','/6','0–6; ≥ 4 thường dùng làm ngưỡng mức lâm sàng (tham khảo)','n'],
+  ['Trắc nghiệm tâm lý','cheat','ChEAT (thang thái độ ăn uống trẻ em)','điểm','0–19: không có; ≥ 20: nghi ngờ chán ăn bệnh lý','n'],   // bác sĩ yêu cầu 2026-12-05
+  ['Trắc nghiệm tâm lý','abos','ABOS (thang hành vi chán ăn)','điểm','0–20: không có chán ăn bệnh lý; ≥ 21: nghi ngờ','n'],   // bác sĩ yêu cầu 2026-12-05
   ['Trắc nghiệm tâm lý','adascog','ADAS-Cog','/70','Điểm càng cao suy giảm càng nặng; dùng theo dõi diễn tiến','n'],
   ['Trắc nghiệm tâm lý','adl','ADL – hoạt động sinh hoạt cơ bản (Katz)','/6','6 độc lập; 5 suy giảm nhẹ; 3–4 vừa; ≤ 2 nặng (tham khảo, Katz)','n'],
   ['Trắc nghiệm tâm lý','iadl','IADL – hoạt động sinh hoạt có dùng dụng cụ (Lawton)','/8','8 độc lập; điểm càng thấp càng phụ thuộc (tham khảo, Lawton)','n'],
@@ -1833,7 +1851,7 @@ const LAB_PANELS = [{id: 'dgd', g: 'Máu', name: 'Điện giải đồ (Na, K, C
 
 // Lựa chọn ô "đánh giá" riêng theo key (bác sĩ đặt 2026-10-27); key khác dùng Bình thường / Cao / Thấp / Bất thường
 const DASS_FLAGS = ['Bình thường', 'Nhẹ', 'Vừa', 'Nặng', 'Rất nặng'];
-const FLAG_OPTS = {ess: ['Bình thường', 'Buồn ngủ vừa phải', 'Buồn ngủ bất thường'], ciwa: ['Bình thường', 'Nhẹ → trung bình', 'Nặng'], audit: ['I – Nguy cơ thấp', 'II – Có nguy cơ', 'III – Gây hại', 'IV – Nghiêm trọng'], fager: ['Lệ thuộc thấp', 'Lệ thuộc thấp → trung bình', 'Lệ thuộc trung bình', 'Lệ thuộc nặng'], epds: ['Nguy cơ thấp', 'Theo dõi', 'Nguy cơ cao'], gds: ['Bình thường', 'Nhẹ', 'Vừa', 'Nặng'], zung_d: ['Bình thường', 'Nhẹ', 'Vừa', 'Nặng'], bdi: ['Tối thiểu', 'Nhẹ', 'Vừa', 'Nặng'], hamd: ['Bình thường', 'Nhẹ', 'Vừa', 'Nặng', 'Rất nặng'], madrs: ['Bình thường', 'Nhẹ', 'Vừa', 'Nghiêm trọng', 'Cực kỳ nghiêm trọng'], zung_a: ['Bình thường', 'Nhẹ – vừa', 'Nặng', 'Rất nặng'], psqi: ['Tốt', 'Kém'], dass_d: DASS_FLAGS, dass_a: DASS_FLAGS, dass_s: DASS_FLAGS, isi: ['Không mất ngủ', 'Dưới ngưỡng', 'Vừa', 'Nặng']};
+const FLAG_OPTS = {cheat: ['Không có', 'Nghi ngờ chán ăn bệnh lý'], abos: ['Không có chán ăn bệnh lý', 'Nghi ngờ'], ess: ['Bình thường', 'Buồn ngủ vừa phải', 'Buồn ngủ bất thường'], ciwa: ['Bình thường', 'Nhẹ → trung bình', 'Nặng'], audit: ['I – Nguy cơ thấp', 'II – Có nguy cơ', 'III – Gây hại', 'IV – Nghiêm trọng'], fager: ['Lệ thuộc thấp', 'Lệ thuộc thấp → trung bình', 'Lệ thuộc trung bình', 'Lệ thuộc nặng'], epds: ['Nguy cơ thấp', 'Theo dõi', 'Nguy cơ cao'], gds: ['Bình thường', 'Nhẹ', 'Vừa', 'Nặng'], zung_d: ['Bình thường', 'Nhẹ', 'Vừa', 'Nặng'], bdi: ['Tối thiểu', 'Nhẹ', 'Vừa', 'Nặng'], hamd: ['Bình thường', 'Nhẹ', 'Vừa', 'Nặng', 'Rất nặng'], madrs: ['Bình thường', 'Nhẹ', 'Vừa', 'Nghiêm trọng', 'Cực kỳ nghiêm trọng'], zung_a: ['Bình thường', 'Nhẹ – vừa', 'Nặng', 'Rất nặng'], psqi: ['Tốt', 'Kém'], dass_d: DASS_FLAGS, dass_a: DASS_FLAGS, dass_s: DASS_FLAGS, isi: ['Không mất ngủ', 'Dưới ngưỡng', 'Vừa', 'Nặng']};
 
 // Diễn giải tổng điểm trắc nghiệm (ô "Kết quả" ở bước 2 và trên phiếu): key → [[điểm tối đa của khoảng, kết luận, mức 0–3]].
 // Ngưỡng lấy từ cột tham chiếu đã có của từng thang; GAD-7, GAD-2, PHQ-4 theo phiếu trong thư mục Tâm thần (Spitzer 2006, Kroenke 2007).
@@ -2676,6 +2694,7 @@ const SCREEN = [
   {id:'vx_rsv', grp:'vx', t:'RSV (virus hợp bào hô hấp)', every:0, when:c=>c.age>=75 || (c.age>=50 && ['diabetes','ckd','cvd','heart_failure','asthma','copd','liver'].some(c.has)) || c.has('pregnant'), how:'Một liều duy nhất (Arexvy, Abrysvo): mọi người ≥ 75 tuổi; 50–74 tuổi có bệnh mạn tính (tim, phổi, thận, gan, đái tháo đường), suy giảm miễn dịch, sống ở cơ sở chăm sóc dài hạn (ACIP 2025). Phụ nữ mang thai 32–36 tuần (Abrysvo) để bảo vệ trẻ sơ sinh.'},
   {id:'vx_flu', grp:'vx', t:'Cúm mùa', every:12, when:c=>true, how:'Mọi người từ 6 tháng tuổi: mỗi năm 1 mũi (trẻ < 9 tuổi tiêm lần đầu: 2 mũi cách 4 tuần). Ưu tiên ≥ 65 tuổi, bệnh mạn tính, mang thai, nhân viên y tế, trẻ 6 tháng – 5 tuổi.'},
   {id:'vx_covid', grp:'vx', t:'COVID-19', every:12, when:c=>c.age>=65 || ['diabetes','ckd','cvd','heart_failure','asthma','copd','liver'].some(c.has) || c.has('pregnant'), how:'Nhóm nguy cơ cao (≥ 65 tuổi, bệnh mạn tính, suy giảm miễn dịch, mang thai): tiêm liều cập nhật theo hướng dẫn hiện hành, thường mỗi năm. Lưu ý: Pfizer dùng cho trẻ ≥ 5 tuổi.'},   // lưu ý bác sĩ thêm 2026-11-30
+  {id:'vx_vzv', grp:'vx', t:'Thuỷ đậu (varicella)', every:0, when:c=>c.age>=1 && !c.has('pregnant'), how:'Lịch tiêm: + BYT: trẻ > 1 tuổi (đến 12 tuổi) chưa mắc: 1 liều; người lớn chưa có kháng thể: 2 liều (BYT 5642/2015, tr. 25). + NHP: trẻ 12–18 tháng tiêm 1 lần; 19 tháng – 13 tuổi chưa mắc: 1 lần; > 13 tuổi và người lớn: 2 lần cách nhau 4–8 tuần.'},   // bác sĩ soạn 2026-11-30; vắc xin sống — không hiện khi đang mang thai
   {id:'vx_dengue', grp:'vx', t:'Sốt xuất huyết (Qdenga)', every:0, when:c=>c.age>=4, how:'Từ 4 tuổi trở lên: 2 liều 0,5 ml cách nhau 3 tháng, không cần xét nghiệm trước tiêm; chưa khuyến cáo liều nhắc. Chống chỉ định: mang thai, cho con bú, suy giảm miễn dịch; phụ nữ nên tránh có thai ≥ 1 tháng sau tiêm.'},
 ];
 
@@ -2709,6 +2728,7 @@ const TEMPLATES_SEED = [
  {id:'adv_viagra', cat:'advice', title:'Dùng Viagra (sildenafil)', tags:['sexual_dysf','tag:pde5'], text:'Ăn ít dầu mỡ.\nTái khám lại ngay lập tức khi: mất thị lực đột ngột, cương kéo dài > 1 giờ.'},
  {id:'adv_trazo', cat:'advice', title:'Dùng trazodon', tags:['tag:trazodone'], text:'Tái khám ngay lập tức khi: hồi hộp, đánh trống ngực, hụt hơi, khó thở, đau ngực, ngất, rối loạn cương dương.'},
  {id:'adv_dengue', cat:'advice', title:'Sốt xuất huyết Dengue', tags:['dengue'], text:'Uống thuốc theo đơn. Đảm bảo bổ sung dinh dưỡng, tăng tỷ lệ đạm trong thức ăn, chia nhiều bữa ăn, thức ăn lỏng dễ tiêu, uống đủ nước. Không kiêng ăn uống. Tránh thức ăn đồ uống màu sẫm, đen, nâu. Theo dõi nhiệt độ mỗi 6-8h. Lau mát bằng nước ấm khi sốt cao chưa hạ bằng thuốc, không dùng nước đá. Tái khám hằng ngày đến khi hết sốt 2 ngày hoặc ít nhất đến ngày 7 để xét nghiệm máu. Tái khám ngay lập tức khi: không ăn uống được; nôn nhiều; đau bụng nhiều; tay chân lạnh, ẩm; chảy máu mũi, miệng, âm đạo; không tiểu >4 giờ; thay đổi hành vi'},   // bác sĩ soạn 2026-11-30
+ {id:'adv_measles', cat:'advice', title:'Sởi', tags:['measles'], text:'Uống thuốc đúng giờ, đủ liều; không tự ý ngừng thuốc. Cách ly tại nhà: phòng riêng, không đến nơi công cộng, nghỉ học 4 ngày sau phát ban, hạn chế tiếp xúc, đeo khẩu trang, vệ sinh tay, hô hấp khi ho. Chườm ấm khi sốt. Tái khám mỗi 2-3 ngày. Báo bác sĩ ngay lập tức khi xuất hiện triệu chứng bất thường (không ăn được, tím tái, nôn, tiêu chảy, đau bụng, vàng da, rối loạn ý thức, co giật, sốt cao, mẩn ngứa, đau ngực, khó thở, thở nhanh, đau đầu, chóng mặt, đổi màu đờm, yếu liệt, tê bì tay chân…) hoặc tác dụng phụ khi sử dụng thuốc khác. Mang theo phiếu này và các kết quả xét nghiệm khi tái khám. Bổ sung dinh dưỡng, giữ ấm cơ thể, tránh uống nước lạnh, ăn đồ chua cay, nhiều mỡ.'},   // bác sĩ soạn 2026-12-06
  {id:'adv_flu', cat:'advice', title:'Cúm', tags:['flu'], text:'Uống thuốc theo đơn, không tự ý bỏ thuốc. Quên thuốc: uống ngay khi nhớ; nếu gần liều kế tiếp trong 2 giờ thì bỏ liều đã quên, không uống gấp đôi; giữ khoảng cách 12 giờ. Bổ sung dinh dưỡng, giữ ấm cơ thể, tránh uống nước lạnh, ăn đồ chua cay, nhiều mỡ. Tái khám sau 1 tuần. Khám lại ngay lập tức khi: Đau ngực, khó thở nhiều, li bì, nôn, đờm đổi màu. Đeo khẩu trang, vệ sinh tay, hô hấp khi ho'},   // bác sĩ soạn 2026-11-29
  {id:'adv_sleep', cat:'advice', title:'Rối loạn giấc ngủ', tags:['sleep_dis','insomnia'], text:'Bổ sung dinh dưỡng, vitamin nhóm B và khoáng chất. Chế độ ăn dễ tiêu hóa (mềm, nhiều xơ), đủ vitamin và khoáng chất (hoa quả…). Tránh chất kích thích như cà phê, rượu, trà, nước tăng lực, thuốc lá, uống đủ nước.\nChỉ đi ngủ khi buồn ngủ. Tập thức ngủ đúng giờ; hằng sáng thức dậy vào một giờ nhất định, không phụ thuộc thời lượng ngủ đêm trước. Ngày ngủ đủ 7–8 giờ.\nThiết lập chế độ tập luyện thể dục thể thao hằng ngày (không tập gắng sức sát giờ ngủ). Sử dụng kỹ thuật thư giãn như: giãn cơ tiến triển, hít thở sâu, thiền, nghe nhạc nhẹ trước ngủ.\nChỉ dùng giường để ngủ và sinh hoạt tình dục; không đọc, xem ti vi, dùng điện thoại, ăn trên giường. Nếu không ngủ được sau khoảng 20 phút, rời giường, sang phòng khác làm việc nhẹ nhàng, chỉ quay lại khi buồn ngủ; lặp lại nếu cần.\nTiếp xúc ánh nắng vào buổi sáng. Tránh các căng thẳng tâm lý mạnh trong cuộc sống. Thiết lập chế độ làm việc hợp lý.'},
  {id:'adv_behav', cat:'advice', title:'Rối loạn hành vi', tags:['behav_dis'], text:'Tái khám sau 2 tuần. Uống thuốc đúng giờ, đủ liều; không tự ý ngừng thuốc. Báo bác sĩ ngay lập tức khi xuất hiện triệu chứng bất thường (nôn, tiêu chảy, đau bụng, vàng da, rối loạn ý thức, co giật, sốt cao, mẩn ngứa, đau ngực, khó thở, đau đầu, chóng mặt, yếu liệt, tê bì tay chân…) hoặc tác dụng phụ khi sử dụng thuốc khác. Mang theo phiếu này và các kết quả xét nghiệm khi tái khám.\nTâm lý trị liệu – CBT: học chiến lược đối phó mới, kỹ năng giải quyết vấn đề; cá nhân hoặc nhóm, có sự tham gia của cha mẹ. Dạy giải quyết vấn đề: xác định vấn đề, nghĩ cách giải quyết, chọn cách tốt nhất và thử. Dạy trẻ nhận biết dấu hiệu tức giận của bản thân (nắm chặt tay, mím môi, nhíu mày) và dừng lại suy nghĩ "Không đánh. Làm điều khác". Khen ngợi hành vi tốt cụ thể, phớt lờ hành vi gây chú ý nhỏ, ra lệnh rõ ràng, hệ thống điểm thưởng, hậu quả cho hành vi tiêu cực, không trừng phạt thân thể. Theo dõi: kết quả học tập, quan hệ gia đình, hành vi ở trường (phối hợp giáo viên); sử dụng chất, ý tưởng tự sát, hành vi phạm pháp.\nĂn chế độ ăn Địa Trung Hải, thức ăn mềm, dễ tiêu; giảm đường, giảm ngọt; tránh chất kích thích; uống đủ nước; tránh nước ép bưởi.\nLập lịch hoạt động có niềm vui và có mục đích, tăng dần mức độ. Hoạt động thể lực 30–45 phút/ngày × 3–5 ngày/tuần.\nĐi ngủ và thức dậy vào giờ cố định, ngủ đủ 8–9 giờ/ngày. Ra nắng vào buổi sáng. Tập luyện cách thích nghi, đối phó với stress.'},

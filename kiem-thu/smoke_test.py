@@ -1115,7 +1115,7 @@ def main():
             # Trắc nghiệm tâm lý: sàng lọc trước, chẩn đoán / mức độ sau (bác sĩ đặt 2026-11-12)
             r = pg.evaluate("""() => { const ks = LABS.filter(l => l[0] === 'Trắc nghiệm tâm lý').map(l => l[1]);
               return [ks.length === new Set(ks).size, ks[0], ks.indexOf('bdi') > ks.indexOf('scs_f'), ks.indexOf('mmse') < ks.indexOf('bdi'), ks.length]; }""")
-            assert r == [True, 'phq2', True, True, 71], r   # +Fagerström 2026-11-16
+            assert r == [True, 'phq2', True, True, 73], r   # +Fagerström 2026-11-16, +ChEAT, ABOS 2026-12-05
             # Bảng chống chỉ định thuốc tâm thần + tiền sử tim mạch (bác sĩ đặt 2026-11-12)
             r = pg.evaluate("""() => { const p = curP(), v = curV(), c0 = p.conds, m0 = p.meds, rx0 = v.rx, o0 = v.orders, n0 = p.condNote;
               const K = id => drugBlockReasons(p, v, drugById(id)).filter(x => /^chống chỉ định/.test(x)).join('|');
@@ -1835,7 +1835,7 @@ def main():
             # Tiêm chủng trong sàng lọc & nhắc hẹn (2026-11-29)
             r = pg.evaluate('''() => { const ids = (age, conds) => { const p = {sex: 'Nam', birthYear: new Date().getFullYear() - age, conds: conds || [], visits: [], risk: {}}; return screenList(p).filter(s => s.r.grp === 'vx').map(s => s.r.id).sort().join(','); };
               const h = tabScreen({id: 'px', sex: 'Nam', birthYear: 1980, conds: [], visits: [], risk: {}, screen: {}, recalls: []}); return [ids(0), ids(30), ids(80), ids(55, ['diabetes']), h.includes('Tiêm chủng (vắc xin)')]; }''')
-            assert r == ['vx_epi,vx_flu,vx_rota', 'vx_dengue,vx_flu,vx_hbv', 'vx_covid,vx_dengue,vx_flu,vx_hbv,vx_rsv', 'vx_covid,vx_dengue,vx_flu,vx_hbv,vx_rsv', True], r
+            assert r == ['vx_epi,vx_flu,vx_rota', 'vx_dengue,vx_flu,vx_hbv,vx_vzv', 'vx_covid,vx_dengue,vx_flu,vx_hbv,vx_rsv,vx_vzv', 'vx_covid,vx_dengue,vx_flu,vx_hbv,vx_rsv,vx_vzv', True], r   # + thuỷ đậu 2026-11-30
             # Test nhanh: cúm, COVID, Dengue NS1, Dengue IgM/IgG — ô tải ảnh + chọn Dương / Âm tính (2026-11-29)
             r = pg.evaluate('''() => { const ks = ['rt_flu', 'rt_covid', 'dengue_ns1', 'dengue_ab']; const v = curV(), p = curP(), o0 = v.orders, f0 = v.files;
               v.orders = [{id: 'o_rt', key: 'rt_flu', name: 'Test nhanh cúm (A/B)', unit: '', ref: 'Âm tính', type: 'r', value: 'Dương tính', flag: '', note: ''}]; v.files = [{id: 'f_rt', name: 'cum.jpg', type: 'image/jpeg', size: 1, ord: 'o_rt'}];
@@ -1962,6 +1962,15 @@ def main():
             assert r == [True, True, True], r
             # Aciclovir 800 mg (bác sĩ yêu cầu 2026-11-30)
             assert pg.evaluate("() => { const d = drugById('acic800'); return !!d && /20 mg\/kg mỗi 6 giờ/.test(d.dnote) && /BYT 5642\/2015/.test(d.dnote) && /10–25: 800 mg mỗi 8 giờ/.test(d.dnote) && S.drugs.some(x => x.id === 'acic800'); }")
+            # ICD zona B02 (bác sĩ yêu cầu 2026-11-30)
+            assert pg.evaluate("() => ['B02.0', 'B02.1', 'B02.2', 'B02.3', 'B02.7', 'B02.8', 'B02.9'].every(c => ICD.filter(r => r[0] === c).length === 1)")
+            # ChEAT, ABOS (bác sĩ yêu cầu 2026-12-05): đánh giá kết quả 2 lựa chọn theo tham chiếu
+            assert pg.evaluate("() => FLAG_OPTS.cheat.length === 2 && FLAG_OPTS.abos.length === 2 && ['cheat', 'abos'].every(k => LABS.some(l => l[1] === k && l[0] === 'Trắc nghiệm tâm lý'))")
+            # ICD liên quan sởi (bác sĩ yêu cầu 2026-12-06)
+            assert pg.evaluate("() => ['A81.1', 'B06.0', 'B06.8', 'B06.9', 'P35.0', 'Z24.4', 'Z27.4'].every(c => ICD.filter(r => r[0] === c).length === 1)")
+            # Lời dặn sởi (bác sĩ soạn 2026-12-06): mẫu adv_measles, gợi ý khi chẩn đoán B05.x (cond measles)
+            r = pg.evaluate('''() => { const t = TEMPLATES_SEED.find(x => x.id === 'adv_measles'); return [!!t && t.tags.includes('measles') && /nghỉ học 4 ngày sau phát ban/.test(t.text), ['B05.0', 'B05.2', 'B05.9'].every(c => (ICD.find(x => x[0] === c) || [, , []])[2].includes('measles')), S.tpls.some(x => x.id === 'adv_measles')]; }''')
+            assert r == [True, True, True], r
             # Khám lâm sàng theo cơ quan (bác sĩ đặt 2026-11-12)
             r = pg.evaluate("""() => { const v = curV(), s0 = S.view.step, e0 = JSON.stringify(v.examSys || {}); v.examSys = {};
               go({name: 'visit', pid: S.view.pid, vid: v.id, step: 1}); const sel = document.querySelector('select.howpick[data-for="v.examSys.cv"]');
