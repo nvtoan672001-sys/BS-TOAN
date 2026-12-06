@@ -189,6 +189,7 @@ Các phần khác:
 - **Dengue có dấu hiệu cảnh báo (2026-11-30)**: `dengueWarnReasons(p, v)` (engine.js) + `autoDengueWarn` (ui.js, gọi trong `afterChange` khi sửa `v.hpi`, `v.exam*`, `v.orders.*`, `v.dx.icd*`) — A90 / A91 / A97.0 / A97.9 → A97.1 một lần mỗi lượt khám (trường `v.dengueWarnAuto`); test Dengue dương tính → lưu ý `DENGUE_POS_NOTE` (LIVE `dengueNote`).
 - **Dengue không dấu hiệu cảnh báo → nhập viện (2026-11-30)**: `dengueAdmitReasons(p, v)` trong `admitReasons` — A97.1 luôn nhập viện; A97.0 + BMI > 23, mang thai, ≥ 60 tuổi, nhũ nhi, "hen / COPD kém kiểm soát", đái tháo đường.
 - **Sởi → chuyển tuyến (2026-11-30)**: `measlesReferReasons(p, v)` — B05.x + < 12 tháng, "chưa tiêm sởi", BMI < 19 (≥ 18 tuổi), mang thai, SpO₂ < 94%, bỏ bú / bỏ ăn, đục giác mạc / loét miệng / rít thanh quản; `autoRefer` nối sau `referReasons` (không cần tích mục khám tâm thần).
+- **Vitamin A / retinol (2026-12-06, DTQG 3 tr. 1412–1414)**: `drugBlockReasons` chặn khi dị ứng, tiền sử quá liều vitamin A, kém hấp thu, mang thai; hai chiều với retinoid và cyclin toàn thân (bỏ dạng tra / nhỏ mắt, bôi).
 - **Dengue + aspirin / ibuprofen (2026-11-30)**: A90 / A91 / A97.x → chặn aspirin, ibuprofen (`drugBlockReasons`).
 - **Sởi + aspirin (2026-11-30)**: B05.x + < 18 tuổi → chặn aspirin (`drugBlockReasons`).
 - **Cúm + aspirin (2026-11-29)**: `checkAll` — mã J09 / J10 / J11 + aspirin (đơn / dài hạn) → lưu ý mức 2 "dừng aspirin" (không chặn).

@@ -1187,7 +1187,8 @@ async function loadAll(){
 const TPL_ADDED = ['adv_psych', 'adv_viagra', 'adv_ed', 'adv_pe', 'adv_sex_f', 'adv_relax', 'adv_trazo', 'adv_sleep', 'adv_child_psy', 'adv_asd', 'adv_stutter', 'adv_cog', 'adv_behav', 'adv_flu', 'adv_dengue', 'adv_measles'];
 // Sửa nội dung mẫu đã phát hành: thay đoạn `from` bằng `to` một lần (nhớ ở settings.tplUpdated); mẫu bác sĩ đã sửa đoạn đó thì giữ nguyên
 const TPL_UPDATES = [{ver: 'psych-mang-thai-2026-10-28', id: 'adv_psych', from: 'không tự ý ngừng thuốc. Báo bác sĩ', to: 'không tự ý ngừng thuốc. Tránh mang thai trong thời gian sử dụng thuốc. Báo bác sĩ'},
-  {ver: 'tre-em-theo-doi-2026-11-05', id: 'adv_child_psy', from: 'hỗ trợ trẻ.', to: 'hỗ trợ trẻ.\nTheo dõi phát triển: cân nặng, chiều cao, kỹ năng ngôn ngữ, xã hội, học tập. Theo dõi đáp ứng của giáo viên, người xung quanh. Tái khám sau 2 tuần.'}];
+  {ver: 'tre-em-theo-doi-2026-11-05', id: 'adv_child_psy', from: 'hỗ trợ trẻ.', to: 'hỗ trợ trẻ.\nTheo dõi phát triển: cân nặng, chiều cao, kỹ năng ngôn ngữ, xã hội, học tập. Theo dõi đáp ứng của giáo viên, người xung quanh. Tái khám sau 2 tuần.'},
+  {ver: 'soi-mat-mieng-2026-12-06', id: 'adv_measles', from: 'tránh uống nước lạnh, ăn đồ chua cay, nhiều mỡ.', to: 'tránh uống nước lạnh, ăn đồ chua cay, nhiều mỡ. Nếu mắt chảy mủ → lau sạch bằng bông/vải sạch nhúng nước đun sôi, tra mỡ tetracyclin 3 lần/ngày × 7 ngày, che bảo vệ mắt. Rửa miệng nước muối loãng ≥ 4 lần/ngày.'}];   // bác sĩ bổ sung chăm sóc mắt, miệng
 async function updateSeedTpls(){
   const done = S.settings.tplUpdated || [], todo = TPL_UPDATES.filter(u => !done.includes(u.ver));
   if(!todo.length) return;
@@ -1241,7 +1242,7 @@ const SEED_ADDED = ['gavis10',
   // Risperdal 1 mg — 2026-11-07
   'risperdal1',
   // alprazolam 0,25 mg thay 0,5 mg — 2026-11-09
-  'alpra025n', 'alpra025f', 'prozac10', 'bupro150', 'seduxen5', 'buspi5', 'stresam50', 'eszopi2', 'doxep3', 'diphen25', 'moda200', 'flib100', 'milna25', 'naltrex25', 'varen05', 'osel75', 'molnu400', 'acic800'];
+  'alpra025n', 'alpra025f', 'prozac10', 'bupro150', 'seduxen5', 'buspi5', 'stresam50', 'eszopi2', 'doxep3', 'diphen25', 'moda200', 'flib100', 'milna25', 'naltrex25', 'varen05', 'osel75', 'molnu400', 'acic800', 'vita5000'];
 async function addNewSeedDrugs(){
   const done = S.settings.seedAdded || [], todo = SEED_ADDED.filter(id => !done.includes(id));
   if(!todo.length) return;
@@ -1292,7 +1293,8 @@ const SEED_UPDATES = [{ver: 'stahl-2026-10', ids: SEED_ADDED.slice(1)},   // 44 
   {ver: 'oseltamivir-2026-11-29', ids: ['osel75'], only: ['dnote', 'preg']},
   {ver: 'molnupiravir-2026-11-30', ids: ['molnu400'], only: ['howOpts', 'dnote']},   // cách dùng, lưu ý do bác sĩ soạn
   {ver: 'molnupiravir-2026-11-30b', ids: ['molnu400'], only: ['howOpts']},   // bác sĩ sửa cách dùng: uống 2 viên
-  {ver: 'aciclovir-2026-11-30', ids: ['acic800'], only: ['dnote']},   // thêm bảng hiệu chỉnh liều theo ClCr do bác sĩ gửi
+  {ver: 'aciclovir-2026-11-30', ids: ['acic800'], only: ['dnote']},
+  {ver: 'vitamin-a-2026-12-06', ids: ['vita5000'], only: ['con', 'preg', 'lact']},   // chống chỉ định, thai, cho bú theo DTQG 3   // thêm bảng hiệu chỉnh liều theo ClCr do bác sĩ gửi
   {ver: 'tuong-tac-tam-than-2026-11-09', ids: DRUGS_SEED.filter(d => PSY_EXTRA_TAGS[d.hc]).map(d => d.id), only: ['tags']}];                          // ưu tiên khuyến cáo mới hơn Stahl 2004 (LactMed, FDA/EMA, SmPC)
 const SEED_CLIN = ['tags', 'how', 'howOpts', 'dnote', 'ae', 'warn', 'pro', 'con', 'renal', 'hep', 'old', 'preg', 'lact', 'cond'];
 async function updateSeedDrugs(){

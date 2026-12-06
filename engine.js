@@ -1185,6 +1185,32 @@ function drugBlockReasons(p, v, d, ctx, line){
     if(['than nhan tao', 'chay than', 'loc mau', 'loc mau chu ky', 'tham phan'].some(k => mentionsSymptom(p.condNote || '', k))) r.push('tiền sử thận nhân tạo');
     if(r.length) out.push('oseltamivir: ' + r.join('; '));
   }
+  // Vitamin A / retinol (bác sĩ đặt 2026-12-06; DTQG 3 – Retinol, tr. 1412–1414): chống chỉ định — mẫn cảm, đã quá liều vitamin A, hội chứng kém hấp thu
+  // (chế phẩm uống liều cao), mang thai; tương tác nghiêm trọng (chặn hai chiều) — retinoid (isotretinoin, tretinoin, acitretin, etretinat: tăng ADR, nguy cơ quá liều),
+  // cyclin đường toàn thân (tetracyclin, doxycyclin, minocyclin: vitamin A ≥ 10 000 IU/ngày tăng áp lực nội sọ)
+  {
+    const txt = x => norm((x.hc || '') + ' ' + (x.n || '')), isVA = t => /\b(vitamin a|retinol)\b/.test(t) && !/\b(tra mat|nho mat|boi)\b/.test(t);
+    const VAPART = [['retinoid (tăng ADR, nguy cơ quá liều vitamin A)', ['isotretinoin', 'tretinoin', 'acitretin', 'etretinat']], ['cyclin (tăng áp lực nội sọ)', ['tetracyclin', 'doxycyclin', 'minocyclin']]];
+    const partOf = t => !/\b(tra mat|nho mat|boi)\b/.test(t) && VAPART.find(([, k]) => k.some(x => t.includes(x)));
+    const dt = txt(d);
+    if(isVA(dt) || partOf(dt)){
+      const oth = (v ? (v.rx || []) : []).filter(l => !line || l.id !== line.id).map(l => drugById(l.drugId)).filter(x => x && x.id !== d.id).map(x => ({name: x.n, t: txt(x)}))
+        .concat((ctx || ctxOf(p, v)).longMeds.map(m => ({name: (m.short || m.name) + ' (dài hạn)', t: norm(m.name || '') + ' ' + (m.drug ? txt(m.drug) : '')})));
+      if(isVA(dt)){
+        const r = [], note = p.condNote || '', alg = norm(p.allergyText || '');
+        if(/\b(vitamin a|retinol)\b/.test(alg)) r.push('dị ứng vitamin A');
+        if(/(qua lieu|ngo doc) (vitamin a|retinol)/.test(norm(note))) r.push('tiền sử quá liều vitamin A');
+        if(saysNotNeg(note, 'kem hap thu')) r.push('hội chứng kém hấp thu');
+        const pr = pregnancyReason(p, v, ctx); if(pr) r.push('đang mang thai: ' + pr);
+        const h = oth.map(o => { const q = partOf(o.t); return q ? `${o.name} — ${q[0]}` : null; }).filter(Boolean);
+        if(h.length) r.push('không kê cùng: ' + h.join('; '));
+        if(r.length) out.push('vitamin A (DTQG 3): ' + r.join('; '));
+      } else {
+        const q = partOf(dt), f = oth.filter(o => isVA(o.t)).map(o => o.name);
+        if(f.length) out.push(`đang dùng vitamin A (${f.join(', ')}) — không kê cùng ${q[0]} (DTQG 3)`);
+      }
+    }
+  }
   // Sốt xuất huyết Dengue (A90, A91, A97.x — chính / phụ) → không kê aspirin, ibuprofen (bác sĩ đặt 2026-11-30)
   if(v && dxCodes(v).some(c => /^(A90|A91|A97)/i.test(c))){
     const t = norm((d.hc || '') + ' ' + (d.n || ''));
