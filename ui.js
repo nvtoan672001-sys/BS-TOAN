@@ -348,12 +348,16 @@ const AUTO_AD = [
   {dx: /^J(09|1[01])/i, test: (p, v) => (ageOf(p, v.date) ?? 0) > 18, why: 'Chẩn đoán cúm, > 18 tuổi', full: true, drugs: [['osel75', 'oseltamivir']]},
   // Rối loạn hỗn hợp lo âu và trầm cảm F41.2 → sertralin (bác sĩ đặt 2026-11-16)
   {dx: /^F41\.2/i, test: () => true, why: 'Rối loạn hỗn hợp lo âu và trầm cảm', drugs: [['sert50', 'sertralin']]},
-  // Mọi giai đoạn trầm cảm / trầm cảm tái diễn (F32.x, F33.x) → sertralin + olanzapin (bác sĩ đặt 2026-11-15, theo đúng yêu cầu: không giới hạn ở thể có loạn thần)
+  // Mọi giai đoạn trầm cảm / trầm cảm tái diễn (F32.x, F33.x) → sertralin + olanzapin (bác sĩ đặt 2026-11-15: không giới hạn ở thể có loạn thần; từ 2026-12-07 trừ olanzapin ở thể nhẹ không loạn thần — AUTO_AD_NOT)
   {test: () => true, why: 'Giai đoạn trầm cảm', drugs: [['sert50', 'sertralin'], ['olan10n', 'olanzapin']]},
   // F32 / F33 + khám tâm thần có ≥ 4/8 triệu chứng cơ thể (nhóm dep_som) → sertralin + sulpirid (bác sĩ đặt 2026-11-15)
   {test: (p, v) => { const sx = new Set(((v.mental || {}).sx) || []), g = MENTAL_SX.find(x => x.g === 'dep_som'); return !!g && g.items.filter(([k]) => sx.has(k)).length >= 4; }, why: 'Trầm cảm có ≥ 4/8 triệu chứng cơ thể', drugs: [['sert50', 'sertralin'], ['sulpi50', 'sulpirid']]}];
 // Không tự chọn (bác sĩ đặt 2026-11-15): F32 / F33 + bệnh sử lo âu / lo lắng → không tự thêm bupropion (bác sĩ vẫn kê tay được)
-const AUTO_AD_NOT = [{hc: 'bupropion', dx: /^F3[23]/i, test: hpiSays(['lo au', 'lo lang'])}];
+const AUTO_AD_NOT = [{hc: 'bupropion', dx: /^F3[23]/i, test: hpiSays(['lo au', 'lo lang'])},
+  // Trầm cảm nhẹ (F32.0, F33.0), khám tâm thần không tích triệu chứng loạn thần → không tự thêm olanzapin (bác sĩ đặt 2026-12-07; vẫn kê tay được)
+  {hc: 'olanzapin', dx: /^F3[23]\.0/i, test: (p, v) => !(((v.mental || {}).sx) || []).some(k => /^psy_/.test(k))},
+  // Trầm cảm có loạn thần (F32.3, F33.3, hoặc F32 / F33 + khám tâm thần tích triệu chứng loạn thần) → không tự thêm bupropion (bác sĩ đặt 2026-12-07; vẫn kê tay được)
+  {hc: 'bupropion', dx: /^F3[23]/i, test: (p, v) => dxCodes(v).some(c => /^F3[23]\.3/i.test(c)) || (((v.mental || {}).sx) || []).some(k => /^psy_/.test(k))}];
 function autoSertraline(p, v){
   if(!v || v.kind === 'old') return false;
   const codes = dxCodes(v); if(!codes.length) return false;
@@ -1186,7 +1190,7 @@ async function loadAll(){
   await purgeDemo();
 }
 // Mẫu lời dặn bổ sung sau khi phát hành: chỉ thêm id chưa có, mỗi id đúng một lần (BS đã xoá thì không thêm lại)
-const TPL_ADDED = ['adv_psych', 'adv_viagra', 'adv_ed', 'adv_pe', 'adv_sex_f', 'adv_relax', 'adv_trazo', 'adv_sleep', 'adv_child_psy', 'adv_asd', 'adv_stutter', 'adv_cog', 'adv_behav', 'adv_flu', 'adv_dengue', 'adv_measles', 'adv_varicella'];
+const TPL_ADDED = ['adv_psych', 'adv_viagra', 'adv_ed', 'adv_pe', 'adv_sex_f', 'adv_relax', 'adv_trazo', 'adv_sleep', 'adv_child_psy', 'adv_asd', 'adv_stutter', 'adv_cog', 'adv_behav', 'adv_flu', 'adv_dengue', 'adv_measles', 'adv_varicella', 'adv_mumps'];
 // Sửa nội dung mẫu đã phát hành: thay đoạn `from` bằng `to` một lần (nhớ ở settings.tplUpdated); mẫu bác sĩ đã sửa đoạn đó thì giữ nguyên
 const TPL_UPDATES = [{ver: 'psych-mang-thai-2026-10-28', id: 'adv_psych', from: 'không tự ý ngừng thuốc. Báo bác sĩ', to: 'không tự ý ngừng thuốc. Tránh mang thai trong thời gian sử dụng thuốc. Báo bác sĩ'},
   {ver: 'tre-em-theo-doi-2026-11-05', id: 'adv_child_psy', from: 'hỗ trợ trẻ.', to: 'hỗ trợ trẻ.\nTheo dõi phát triển: cân nặng, chiều cao, kỹ năng ngôn ngữ, xã hội, học tập. Theo dõi đáp ứng của giáo viên, người xung quanh. Tái khám sau 2 tuần.'},
@@ -1298,7 +1302,8 @@ const SEED_UPDATES = [{ver: 'stahl-2026-10', ids: SEED_ADDED.slice(1)},   // 44 
   {ver: 'aciclovir-2026-11-30', ids: ['acic800'], only: ['dnote']},
   {ver: 'vitamin-a-2026-12-06', ids: ['vita5000'], only: ['con', 'preg', 'lact']},
   {ver: 'aciclovir-2026-12-06', ids: ['acic800'], only: ['howOpts', 'dose', 'defDays']},   // cách dùng 5 lần/ngày, kê sẵn 5 viên × 7 ngày   // chống chỉ định, thai, cho bú theo DTQG 3   // thêm bảng hiệu chỉnh liều theo ClCr do bác sĩ gửi
-  {ver: 'tuong-tac-tam-than-2026-11-09', ids: DRUGS_SEED.filter(d => PSY_EXTRA_TAGS[d.hc]).map(d => d.id), only: ['tags']}];                          // ưu tiên khuyến cáo mới hơn Stahl 2004 (LactMed, FDA/EMA, SmPC)
+  {ver: 'tuong-tac-tam-than-2026-11-09', ids: DRUGS_SEED.filter(d => PSY_EXTRA_TAGS[d.hc]).map(d => d.id), only: ['tags']},
+  {ver: 'lercanidipin-cyp3a4-2026-12-07', ids: ['lerca10'], only: ['tags']}];                          // ưu tiên khuyến cáo mới hơn Stahl 2004 (LactMed, FDA/EMA, SmPC)
 const SEED_CLIN = ['tags', 'how', 'howOpts', 'dnote', 'ae', 'warn', 'pro', 'con', 'renal', 'hep', 'old', 'preg', 'lact', 'cond'];
 async function updateSeedDrugs(){
   const done = S.settings.seedUpdated || [], todo = SEED_UPDATES.filter(u => !done.includes(u.ver));

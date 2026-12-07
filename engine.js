@@ -1877,7 +1877,9 @@ function screenCtx(p){
   const memory = ['giam tri nho', 'suy giam tri nho', 'hay quen', 'mau quen', 'kem tri nho', 'quen nhieu', 'quen truoc quen sau'].some(say);
   const stroke = ['dot quy', 'tai bien mach mau nao', 'nhoi mau nao', 'xuat huyet nao', 'chay mau nao'].some(say)
     || (p.visits || []).some(v => { try { return dxCodes(v).some(c => /^I6[0-4]|^I69/.test(c)); } catch(e){ return false; } });
-  return {memory, stroke, age: ctx.age ?? 0, sex: p.sex, bmi: ctx.bmi ?? 0, has: k => ctx.conds.has(k), fam: k => (p.fam || []).includes(k), smoke: r.smoke || 'never', packYears: num(r.packYears) || 0, quitYears: num(r.quitYear) ? (new Date().getFullYear() - num(r.quitYear)) : 0, menopause: !!r.menopause, longTag: t => ctx.longTags.has(t)};
+  // Trầm cảm: ô bệnh nền hoặc mã ICD trầm cảm (DEP_ICD) ở bất kỳ lượt khám nào — nhắc vắc xin COVID-19 (bác sĩ đặt 2026-12-07)
+  const dep = ctx.conds.has('depression') || (p.visits || []).some(v => { try { return dxCodes(v).some(c => DEP_ICD.test(c)); } catch(e){ return false; } });
+  return {memory, stroke, dep, age: ctx.age ?? 0, sex: p.sex, bmi: ctx.bmi ?? 0, has: k => ctx.conds.has(k), fam: k => (p.fam || []).includes(k), smoke: r.smoke || 'never', packYears: num(r.packYears) || 0, quitYears: num(r.quitYear) ? (new Date().getFullYear() - num(r.quitYear)) : 0, menopause: !!r.menopause, longTag: t => ctx.longTags.has(t)};
 }
 function autoScreenDates(p){
   const out = {};
@@ -2662,6 +2664,26 @@ function psyDx(p, v){
     if(!tsh) todo.push('Xét nghiệm hormon tuyến giáp (TSH, FT4) để loại trừ suy giáp / cường giáp.');
     else if((tv != null && (tv < 0.4 || tv > 4)) || ['Cao', 'Thấp', 'BTh'].includes(tsh.flag)) alerts.push({lv: 2, t: 'TSH bất thường', m: 'Cần loại trừ rối loạn khí sắc / lo âu do bệnh tuyến giáp trước khi kết luận.'});
     if(manSx || c.psy) todo.push('Xét nghiệm nước tiểu tìm ma túy (loại trừ rối loạn do chất).');
+  }
+  // Việc BYT 2020 liệt kê mà lượt khám chưa có — chỉ nhắc, không tự chọn (ca giả lập tuần 1 ngày 1, 2026-12-07; Antigravity soạn, Claude duyệt)
+  if(mood){
+    const ordKeys = new Set((v.orders || []).map(x => x.key));
+    const d = v.date || todayISO();
+    const recent = k => ((p && p.visits) || []).some(x => x !== v && x.date && x.date <= d && daysBetween(x.date, d) < 90 && (x.orders || []).some(o => o.key === k && o.value != null && String(o.value).trim()));
+    const missingLab = [
+      ['ctm', 'công thức máu'],
+      ['glu', 'glucose'],
+      ['chol', 'mỡ máu'],
+      ['ast', 'men gan'],
+      ['creat', 'creatinin'],
+      ['ecg', 'điện tim'],
+      ['hbsag', 'viêm gan B']
+    ].filter(([k]) => !ordKeys.has(k) && !recent(k)).map(([, lbl]) => lbl);
+    if(missingLab.length) todo.push(`Xét nghiệm thường quy còn thiếu: ${missingLab.join(', ')} (BYT 2020, Bài 18–21).`);
+    const depScales = ['phq9', 'hamd', 'madrs', 'bdi', 'zung_d', 'dass_d', 'hads_d', 'gds', 'epds'];
+    if(depLv && !depScales.some(k => ordKeys.has(k))) todo.push('Làm một thang đánh giá trầm cảm (Beck, PHQ-9, HAM-D) (BYT 2020, Bài 19–21).');
+    if(manSx && !ordKeys.has('ymrs')) todo.push('Làm thang đánh giá hưng cảm Young (YMRS) (BYT 2020, Bài 18–19).');
+    if(depLv && !ordKeys.has('cssrs') && !sx.has('dep_suicide')) todo.push('Đánh giá nguy cơ tự sát (hỏi trực tiếp, C-SSRS) (BYT 2020, Bài 19–21).');
   }
   // --- Đối chiếu ICD-11 (ICD11_MAP + ghi chú tính từ bảng kiểm) ---
   const vw2 = num(((v.vitals || {}).weight)) ?? num(p.weight), vh2 = num(((v.vitals || {}).height)) ?? num(p.height), bmi2 = bmiOf(vw2, vh2);

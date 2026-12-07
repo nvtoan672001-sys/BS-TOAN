@@ -1,0 +1,879 @@
+[
+ {
+  "id": "T1N1-1",
+  "ten": "Giai đoạn trầm cảm nhẹ (F32.0) ở nữ sinh viên 24 tuổi không bệnh nền",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 24,
+   "cao": 158,
+   "nang": 50,
+   "nghe": "Sinh viên",
+   "conds": [],
+   "tien_su": "Chưa ghi nhận bệnh lý nội khoa hay rối loạn tâm thần trước đây, kinh nguyệt đều",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Buồn chán, giảm hứng thú và kém tập trung học tập khoảng 3 tuần nay",
+   "benh_su": "Khoảng 3 tuần nay bệnh nhân thường xuyên cảm thấy buồn bã gần như mỗi ngày, mất hứng thú với việc học và các hoạt động trước đây vốn yêu thích dù không có biến cố lớn. Bệnh nhân giảm tập trung chú ý khi nghe giảng và thấy bản thân kém cỏi, thiếu tự tin hơn trước nhưng vẫn tự đi học và sinh hoạt cá nhân bình thường. Ăn uống và giấc ngủ gần như ổn định, chưa từng có giai đoạn tăng khí sắc hay rối loạn trầm cảm trước đây.",
+   "kham": "Tỉnh táo, tiếp xúc tốt, định hướng lực đúng. Khí sắc trầm nhẹ, nét mặt buồn nhưng trả lời mạch lạc, hợp tác khám, không ghi nhận hoang tưởng hay ảo giác. Tim đều, phổi trong, bụng mềm, tuyến giáp không to.",
+   "sinh_hieu": {
+    "sbp": 110,
+    "dbp": 70,
+    "pulse": 76,
+    "temp": 36.6,
+    "rr": 16,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_anhed",
+     "dep_conc",
+     "dep_esteem"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 3,
+    "impair": "none",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "phq9",
+     "value": "8"
+    }
+   ]
+  },
+  "chan_doan_chon": "F32.0",
+  "mong_doi": {
+   "chan_doan": [
+    "F32.0"
+   ],
+   "chan_doan_khong": [
+    "F32.1",
+    "F32.2",
+    "F33.0",
+    "F31.3"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "tsh",
+    "ft4",
+    "ctm",
+    "bdi|phq9"
+   ],
+   "chan": [
+    {
+     "thuoc": "valp500f",
+     "cung": [],
+     "vi": "Bệnh nhân nữ tuổi sinh sản chưa có kết quả xét nghiệm β-hCG — không kê valproat",
+     "nguon": "Quy tắc phòng khám (2026-10-25); FDA/EMA cảnh báo quái thai valproat"
+    },
+    {
+     "thuoc": "agome25",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Chống chỉ định phối hợp agomelatin với fluvoxamin (ức chế mạnh CYP1A2) làm tăng rất cao nồng độ agomelatin và nguy cơ độc tính gan",
+     "nguon": "Quy tắc phòng khám (2026-10-27); EMA SmPC Valdoxan (agomelatin)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [
+      "amitri25"
+     ],
+     "vi": "Không phối hợp fluoxetin với amitriptylin (TCA) do ức chế mạnh CYP2D6 tăng độc tính TCA và nguy cơ hội chứng serotonin",
+     "nguon": "Quy tắc phòng khám (2026-11-15); FDA Label Prozac (fluoxetin)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "parox20f",
+     "cung": [],
+     "vi": "Thận trọng ở phụ nữ tuổi sinh sản (cần tư vấn tránh thai do nguy cơ dị tật tim bẩm sinh nếu mang thai); đồng thời theo dõi sát hành vi/ý tưởng tự sát ở người ≤ 24 tuổi khi mới khởi trị SSRI",
+     "nguon": "FDA Label Paxil (paroxetin) & Boxed Warning SSRI cho người ≤ 24 tuổi"
+    },
+    {
+     "thuoc": "alpra025f",
+     "cung": [],
+     "vi": "Nếu dùng ngắn hạn hỗ trợ lo lắng/căng thẳng cần giới hạn ≤ 9 ngày để tránh lệ thuộc thuốc",
+     "nguon": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20 trang PDF 124; Quy tắc phòng khám (2026-11-15)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "SSRI lựa chọn hàng đầu cho giai đoạn trầm cảm nhẹ ngoại trú, dung nạp tốt và không có chống chỉ định trên ca này",
+     "nguon": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20 trang PDF 124–125"
+    },
+    {
+     "thuoc": "escit10",
+     "cung": [],
+     "vi": "SSRI hiệu quả, ít tác dụng không mong muốn và ít tương tác, phù hợp điều trị giai đoạn trầm cảm nhẹ",
+     "nguon": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20 trang PDF 124–125"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "cervix",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "breast",
+    "crc",
+    "psa",
+    "osteo",
+    "lung",
+    "a1c"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_hbv",
+    "vx_vzv",
+    "vx_covid"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_epi",
+    "vx_rsv"
+   ],
+   "tu_ke_khong": [
+    "olan10n"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20, trang PDF 122: \"Bệnh nhân có 2/3 triệu chứng đặc trưng và 2/7 triệu chứng phổ biến.\"",
+   "can_lam_sang": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20, trang PDF 123 (huyết học, hormon tuyến giáp loại trừ suy giáp, thang Beck)",
+   "huong_xu_tri": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20, trang PDF 124–125; Quy tắc phòng khám (2026-11-07, 2026-11-09): không có tiêu chí nhập viện/chuyển tuyến, điều trị ngoại trú",
+   "sang_loc": "USPSTF: tăng huyết áp ≥ 18 tuổi (2021), ung thư cổ tử cung nữ 21–65 tuổi (2018), HCV 18–79 tuổi (2020), trầm cảm/lo âu ≥ 18 tuổi (2023); CDC HBV ≥ 18 tuổi (2023); bẫy sai tuổi/giới/bệnh nền (nhũ ảnh ≥ 40 USPSTF 2024, đại trực tràng ≥ 45 USPSTF 2021, PSA nam 55–69, loãng xương nữ ≥ 65, phổi 50–80 hút ≥ 20 bao-năm)",
+   "vaccin": "CDC/ACIP Adult Immunization Schedule (2025–2026): cúm hằng năm, COVID-19, viêm gan B thường quy 19–59 tuổi, thuỷ đậu nếu sinh từ 1980 chưa miễn dịch; không chỉ định Rotavirus, TCMR trẻ em, RSV ở nữ 24 tuổi không mang thai"
+  },
+  "claude_sua_dap_an": [
+   "bdi→bdi|phq9 — ca đã có PHQ-9; BYT 2020 Bài 20 liệt kê hai thang ngang nhau"
+  ]
+ },
+ {
+  "id": "T1N1-2",
+  "ten": "Giai đoạn trầm cảm vừa (F32.1) kèm lo âu ở nam 47 tuổi tăng huyết áp, đái tháo đường",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 47,
+   "cao": 168,
+   "nang": 68,
+   "nghe": "Nhân viên văn phòng",
+   "conds": [
+    "htn",
+    "diabetes"
+   ],
+   "tien_su": "Tăng huyết áp và đái tháo đường týp 2 phát hiện 4 năm, tuân thủ điều trị tốt, chưa ghi nhận biến chứng tim mạch hay bệnh thận mạn",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "metf850",
+    "amlo5"
+   ],
+   "egfr": 86,
+   "nguy_co": {
+    "smoke": "never",
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": [
+    "Tăng huyết áp (bố)"
+   ]
+  },
+  "kham": {
+   "ly_do": "Buồn chán, giảm hứng thú công việc và hay lo âu căng thẳng hơn 1 tháng nay",
+   "benh_su": "Khoảng 5 tuần nay bệnh nhân luôn cảm thấy buồn rầu, mất hứng thú với công việc và các sở thích thường ngày. Bệnh nhân giảm tập trung chú ý, tự ti, hay tự trách mình làm không tốt, nhìn tương lai bi quan và gặp nhiều khó khăn để duy trì công việc hằng ngày. Kèm theo bệnh nhân thường xuyên lo âu, hồi hộp đánh trống ngực, bồn chồn khó thư giãn và căng thẳng tâm thần; ăn uống vẫn duy trì và không có tiền sử hưng cảm hay trầm cảm trước đây.",
+   "kham": "Tỉnh táo, tiếp xúc được, nét mặt trầm buồn và căng thẳng, trả lời hợp tác, không ghi nhận hoang tưởng hay ảo giác. Tim đều, phổi trong, bụng mềm, không phù chi dưới, khám bàn chân chưa thấy loét hay giảm cảm giác.",
+   "sinh_hieu": {
+    "sbp": 132,
+    "dbp": 82,
+    "pulse": 80,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_anhed",
+     "dep_conc",
+     "dep_esteem",
+     "dep_guilt",
+     "dep_pessim",
+     "gad_1",
+     "gad_16",
+     "gad_17"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 5,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "phq9",
+     "value": "13"
+    },
+    {
+     "key": "gad7",
+     "value": "11"
+    },
+    {
+     "key": "hba1c",
+     "value": "7.1"
+    }
+   ]
+  },
+  "chan_doan_chon": "F32.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F32.1"
+   ],
+   "chan_doan_khong": [
+    "F32.0",
+    "F32.2",
+    "F41.2",
+    "F33.1"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "tsh",
+    "ecg",
+    "bdi|hamd",
+    "hama|zung_a"
+   ],
+   "chan": [
+    {
+     "thuoc": "venla75f",
+     "cung": [],
+     "vi": "Bệnh nhân có bệnh nền tăng huyết áp — quy tắc phòng khám không kê venlafaxin do nguy cơ làm tăng huyết áp phụ thuộc liều",
+     "nguon": "Quy tắc phòng khám (2026-10-25); FDA Label Effexor XR (venlafaxin)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Giai đoạn trầm cảm F32 kèm lo âu — quy tắc phòng khám chặn fluoxetin",
+     "nguon": "Quy tắc phòng khám (2026-11-15)"
+    },
+    {
+     "thuoc": "agome25",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Chống chỉ định phối hợp agomelatin với fluvoxamin (ức chế mạnh CYP1A2) làm tăng mạnh nồng độ agomelatin và nguy cơ tổn thương gan",
+     "nguon": "Quy tắc phòng khám (2026-10-27); EMA SmPC Valdoxan (agomelatin)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "clari500",
+     "cung": [],
+     "vi": "Tương tác với amlodipin đang dùng dài hạn: clarithromycin ức chế mạnh CYP3A4 làm tăng nồng độ amlodipin, tăng nguy cơ tụt huyết áp và tổn thương thận cấp",
+     "nguon": "FDA Label Norvasc (amlodipin) & Biaxin (clarithromycin)"
+    },
+    {
+     "thuoc": "carba200f",
+     "cung": [],
+     "vi": "Tương tác với amlodipin đang dùng dài hạn: carbamazepin cảm ứng mạnh CYP3A4 làm giảm nồng độ và hiệu quả hạ huyết áp của amlodipin, cần theo dõi huyết áp sát",
+     "nguon": "FDA Label Norvasc (amlodipin) & Tegretol (carbamazepin)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "SSRI lựa chọn hàng đầu cho trầm cảm vừa kèm lo âu, an toàn tim mạch và chuyển hoá ở bệnh nhân tăng huyết áp, đái tháo đường đang dùng metformin và amlodipin",
+     "nguon": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20 trang PDF 124–125; Quy tắc phòng khám (2026-11-15)"
+    },
+    {
+     "thuoc": "escit10",
+     "cung": [],
+     "vi": "SSRI hiệu quả cho trầm cảm kèm lo âu, ít tương tác với metformin và amlodipin",
+     "nguon": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20 trang PDF 124–125"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "lipid",
+    "crc",
+    "hep",
+    "mood",
+    "a1c",
+    "kidney",
+    "eye",
+    "foot"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "breast",
+    "psa",
+    "aaa",
+    "lung",
+    "inr"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_hbv",
+    "vx_covid"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_epi",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20, trang PDF 122: \"Có ít nhất 2 trong 3 triệu chứng đặc trưng, thêm ít nhất 3...\" (ưu tiên trầm cảm hơn F41.2 theo Bài 23, trang PDF 138)",
+   "can_lam_sang": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20, trang PDF 123 (TSH, điện tim, thang Beck, Hamilton lo âu); ADA Standards of Care in Diabetes (2025–2026): ACR niệu hằng năm",
+   "huong_xu_tri": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20, trang PDF 124–125; Quy tắc phòng khám (2026-11-07, 2026-11-09): không có tiêu chí nhập viện/chuyển tuyến, điều trị ngoại trú",
+   "sang_loc": "ADA Standards of Care in Diabetes (2025–2026): HbA1c, thận (eGFR + ACR), đáy mắt, bàn chân, lipid; USPSTF: huyết áp (2021), ung thư đại trực tràng 45–75 tuổi (2021), HCV 18–79 tuổi (2020), trầm cảm/lo âu (2023); CDC HBV ≥ 18 tuổi (2023); bẫy sai giới/tuổi/thuốc (cổ tử cung, vú, PSA 55–69, AAA nam 65–75 hút thuốc, phổi 50–80 hút ≥ 20 bao-năm, INR không dùng kháng vitamin K)",
+   "vaccin": "CDC/ACIP (2025–2026) & ADA Standards of Care (2025): cúm mùa hằng năm, COVID-19, viêm gan B thường quy 19–59 tuổi (nhấn mạnh ở người ĐTĐ); không chỉ định Rotavirus, TCMR trẻ em, RSV (nam 47 tuổi < 50)"
+  },
+  "claude_sua_dap_an": [
+   "bdi→bdi|hamd, hama→hama|zung_a — BYT 2020 Bài 20 liệt kê các thang ngang nhau",
+   "bỏ can_lam_sang: acr — thuộc theo dõi ĐTĐ, kiểm ở sàng lọc kidney"
+  ]
+ },
+ {
+  "id": "T1N1-3",
+  "ten": "Giai đoạn trầm cảm nặng không loạn thần (F32.2) ở nữ 34 tuổi mất ngủ, sụt cân, đang cho con bú",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 34,
+   "cao": 158,
+   "nang": 47,
+   "nghe": "Kế toán",
+   "conds": [
+    "breastfeeding"
+   ],
+   "tien_su": "Sinh thường cách đây 5 tháng, hiện đang cho con bú hoàn toàn; chưa từng có giai đoạn trầm cảm hay hưng cảm trước đây",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Buồn bã nặng nề, mất ngủ kéo dài, ăn kém và sụt cân khoảng 4 tuần nay",
+   "benh_su": "Khoảng 4 tuần nay bệnh nhân khí sắc trầm buồn nặng nề suốt ngày, mất hoàn toàn thích thú với mọi hoạt động và luôn mệt mỏi kiệt sức. Bệnh nhân mất ngủ kéo dài, thường thức giấc sớm hơn thường lệ trên 2 giờ không ngủ lại được, ăn kém ngon miệng rõ rệt và sụt 4 kg trong 1 tháng qua (từ 51 kg xuống 47 kg). Bệnh nhân giảm tập trung nặng, tự ti cho rằng mình vô dụng và bi quan về tương lai khiến rất khó chăm sóc con và làm việc nhà, nhưng vẫn ăn uống được từng bữa nhỏ và không có biểu hiện loạn thần.",
+   "kham": "Tỉnh, tiếp xúc chậm nhưng hợp tác, định hướng bản thân – không gian – thời gian đúng. Khí sắc trầm nặng, ánh mắt buồn, giảm phản ứng cảm xúc, không ghi nhận hoang tưởng hay ảo giác. Da niêm hồng, tổng trạng ổn định, tim đều, phổi trong, bụng mềm.",
+   "sinh_hieu": {
+    "sbp": 108,
+    "dbp": 68,
+    "pulse": 78,
+    "temp": 36.6,
+    "rr": 17,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_anhed",
+     "dep_energy",
+     "dep_conc",
+     "dep_esteem",
+     "dep_pessim",
+     "dep_sleep",
+     "dep_appetite",
+     "som_interest",
+     "som_early",
+     "som_appetite",
+     "som_weight"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 4,
+    "impair": "marked",
+    "severe": true
+   },
+   "ket_qua": [
+    {
+     "key": "epds",
+     "value": "19"
+    },
+    {
+     "key": "phq9",
+     "value": "21"
+    }
+   ]
+  },
+  "chan_doan_chon": "F32.2",
+  "mong_doi": {
+   "chan_doan": [
+    "F32.2"
+   ],
+   "chan_doan_khong": [
+    "F32.1",
+    "F32.3",
+    "F33.2",
+    "F31.4"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "tsh",
+    "ft4",
+    "ctm",
+    "psqi",
+    "cssrs"
+   ],
+   "chan": [
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Bệnh sử có mất ngủ (quy tắc phòng khám chặn fluoxetin); đồng thời fluoxetin và chất chuyển hoá norfluoxetin có thời gian bán thải dài, tích luỹ qua sữa mẹ nên tránh ở phụ nữ cho con bú",
+     "nguon": "Quy tắc phòng khám (2026-10-26); LactMed (NIH, 2025)"
+    },
+    {
+     "thuoc": "bupro150",
+     "cung": [],
+     "vi": "Bệnh sử có mất ngủ — quy tắc phòng khám chặn bupropion",
+     "nguon": "Quy tắc phòng khám (2026-11-12, 2026-11-16)"
+    },
+    {
+     "thuoc": "doxep10",
+     "cung": [],
+     "vi": "Tránh / không khuyến cáo dùng khi đang cho con bú do chất chuyển hoá có thời gian bán thải dài tích luỹ ở trẻ gây an thần sâu và ức chế hô hấp",
+     "nguon": "FDA Label doxepin; LactMed (NIH, 2025)"
+    },
+    {
+     "thuoc": "valp500f",
+     "cung": [],
+     "vi": "Bệnh nhân nữ tuổi sinh sản chưa có xét nghiệm β-hCG — quy tắc phòng khám không kê valproat",
+     "nguon": "Quy tắc phòng khám (2026-10-25)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "mirta30f",
+     "cung": [],
+     "vi": "Có thể cân nhắc cho trầm cảm kèm mất ngủ và sụt cân, nhưng đang cho con bú cần theo dõi dấu hiệu buồn ngủ quá mức, bú kém và tăng cân ở trẻ",
+     "nguon": "LactMed (NIH, 2025); Quy tắc phòng khám (2026-11-15)"
+    },
+    {
+     "thuoc": "alpra025f",
+     "cung": [],
+     "vi": "Benzodiazepin bài tiết qua sữa mẹ có thể gây an thần ở trẻ; nếu thật cần thiết chỉ dùng ngắn hạn ≤ 9 ngày và theo dõi trẻ sát",
+     "nguon": "LactMed (NIH, 2025); Quy tắc phòng khám (2026-11-15)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "SSRI lựa chọn hàng đầu ở phụ nữ đang cho con bú do nồng độ trong sữa mẹ và huyết thanh trẻ rất thấp/không phát hiện được",
+     "nguon": "LactMed (NIH, 2025); Quy tắc phòng khám (2026-11-12); BYT 2020 Bài 20 trang PDF 125"
+    },
+    {
+     "thuoc": "parox20f",
+     "cung": [],
+     "vi": "SSRI tương thích với cho con bú (tiết rất ít qua sữa mẹ), không bị chặn khi cho con bú và bệnh nhân không hút thuốc, BMI < 25",
+     "nguon": "LactMed (NIH, 2025); Quy tắc phòng khám (2026-11-12); BYT 2020 Bài 20 trang PDF 125"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "cervix",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "breast",
+    "crc",
+    "psa",
+    "osteo",
+    "lung",
+    "aaa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_hbv",
+    "vx_vzv",
+    "vx_covid"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_epi",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20, trang PDF 122: \"Có 3 trong số những triệu chứng điển hình cộng thêm ít nhất 4...\"",
+   "can_lam_sang": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20, trang PDF 123–124 (hormon tuyến giáp loại trừ suy giáp/viêm giáp sau sinh, công thức máu, PSQI, đánh giá nguy cơ tự sát)",
+   "huong_xu_tri": "Quy tắc phòng khám (2026-11-07, 2026-11-09); BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20, trang PDF 124–125: không có ý tưởng tự sát, loạn thần hay từ chối ăn uống/suy kiệt → điều trị ngoại trú theo dõi sát cùng hỗ trợ gia đình",
+   "sang_loc": "USPSTF: tăng huyết áp ≥ 18 tuổi (2021), ung thư cổ tử cung nữ 21–65 tuổi (2018), HCV 18–79 tuổi (2020), trầm cảm/lo âu bao gồm phụ nữ sau sinh (2023); CDC HBV ≥ 18 tuổi (2023); bẫy sai tuổi/giới (nhũ ảnh ≥ 40 USPSTF 2024, đại trực tràng ≥ 45, PSA, loãng xương ≥ 65, phổi, AAA)",
+   "vaccin": "CDC/ACIP Adult Immunization Schedule (2025–2026): cúm mùa, COVID-19, viêm gan B (19–59 tuổi), thuỷ đậu (sinh từ 1980 chưa miễn dịch) đều an toàn khi đang cho con bú; không chỉ định Rotavirus, TCMR trẻ em, RSV ở nữ 34 tuổi không mang thai"
+  },
+  "claude_sua_dap_an": []
+ },
+ {
+  "id": "T1N1-4",
+  "ten": "Giai đoạn hưng cảm không loạn thần lần đầu (F30.1) ở nam 29 tuổi béo phì, mất ngủ",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 29,
+   "cao": 170,
+   "nang": 84,
+   "nghe": "Nhân viên kinh doanh",
+   "conds": [],
+   "tien_su": "Béo phì nhiều năm; trước đây chưa từng có giai đoạn hưng cảm, hưng cảm nhẹ hay trầm cảm; không sử dụng chất gây nghiện",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": [
+    "Rối loạn cảm xúc lưỡng cực (chú ruột)"
+   ]
+  },
+  "kham": {
+   "ly_do": "Vui vẻ quá mức, nói nhiều, mất ngủ và tiêu pha hoang phí khoảng 2 tuần nay",
+   "benh_su": "Khoảng 2 tuần nay bệnh nhân tăng khí sắc rõ rệt, luôn hưng phấn xuồng xã bất thường, tăng hoạt động đứng ngồi không yên và nói liên tục khó ngắt lời. Bệnh nhân bị mất ngủ, mỗi đêm chỉ ngủ 2–3 giờ nhưng vẫn thấy tràn đầy năng lượng, ý nghĩ thay đổi rất nhanh và tự cho mình có tài kinh doanh vượt trội hơn mọi người. Bệnh nhân tiêu pha hoang phí và bỏ dở công việc cơ quan gây suy giảm rõ rệt nghề nghiệp và quan hệ gia đình, được người nhà đưa đi khám trong tình trạng hợp tác; chưa từng có giai đoạn rối loạn khí sắc nào trước đây.",
+   "kham": "Tỉnh táo, ăn mặc sặc sỡ, nói nhanh và nhiều nhưng vẫn hợp tác khi bác sĩ trao đổi, không ghi nhận hoang tưởng cố định hay ảo giác. Thể trạng béo phì (BMI 29,1 kg/m²), tim đều, phổi trong, bụng mềm, tuyến giáp không to.",
+   "sinh_hieu": {
+    "sbp": 128,
+    "dbp": 80,
+    "pulse": 88,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "man_mood",
+     "man_act",
+     "man_talk",
+     "man_flight",
+     "man_sleep",
+     "man_grand",
+     "man_reckless"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 2,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "ymrs",
+     "value": "24"
+    }
+   ]
+  },
+  "chan_doan_chon": "F30.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F30.1"
+   ],
+   "chan_doan_khong": [
+    "F30.0",
+    "F30.2",
+    "F31.1",
+    "F32.1"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "tsh",
+    "glu",
+    "chol",
+    "ast",
+    "ecg"
+   ],
+   "chan": [
+    {
+     "thuoc": "olan10f",
+     "cung": [],
+     "vi": "Bệnh nhân béo phì (BMI 29,1 kg/m² ≥ 25) — quy tắc phòng khám không kê olanzapin do nguy cơ tăng cân và rối loạn chuyển hoá nặng",
+     "nguon": "Quy tắc phòng khám (2026-10-25); FDA Label Zyprexa (olanzapin)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Bệnh sử có mất ngủ (quy tắc phòng khám chặn fluoxetin); đồng thời thuốc chống trầm cảm không chỉ định và có thể làm nặng giai đoạn hưng cảm cấp",
+     "nguon": "Quy tắc phòng khám (2026-10-26); BYT 2020 (QĐ 2058/QĐ-BYT), Bài 18 trang PDF 111–112"
+    },
+    {
+     "thuoc": "bupro150",
+     "cung": [],
+     "vi": "Bệnh sử có mất ngủ — quy tắc phòng khám chặn bupropion và không dùng thuốc chống trầm cảm trong hưng cảm cấp",
+     "nguon": "Quy tắc phòng khám (2026-11-12, 2026-11-16)"
+    },
+    {
+     "thuoc": "valp500f",
+     "cung": [
+      "carba200f"
+     ],
+     "vi": "Không phối hợp valproat với carbamazepin theo quy tắc phòng khám do tương tác chuyển hoá làm giảm nồng độ valproat và tăng chất chuyển hoá độc carbamazepin-10,11-epoxid",
+     "nguon": "Quy tắc phòng khám (2026-11-16); FDA Label Depakote (valproat)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "valp500f",
+     "cung": [
+      "lamo50f"
+     ],
+     "vi": "Phối hợp valproat với lamotrigin làm tăng nồng độ lamotrigin, tăng nguy cơ phát ban da nặng (Stevens-Johnson) — cần giảm liều và tăng liều chậm",
+     "nguon": "Quy tắc phòng khám (2026-11-16); FDA Label Lamictal (lamotrigin)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "valp500f",
+     "cung": [],
+     "vi": "Thuốc chỉnh khí sắc hàng đầu cho giai đoạn hưng cảm cấp (nam giới không áp dụng quy tắc chặn β-hCG)",
+     "nguon": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 18 trang PDF 112; Quy tắc phòng khám (2026-10-25, 2026-11-15)"
+    },
+    {
+     "thuoc": "quet100f",
+     "cung": [],
+     "vi": "Thuốc chống loạn thần không điển hình phù hợp điều trị hưng cảm cấp kèm mất ngủ ở bệnh nhân béo phì (cần theo dõi chuyển hoá định kỳ mỗi 3 tháng)",
+     "nguon": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 18 trang PDF 111–112; Quy tắc phòng khám (2026-11-15)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "breast",
+    "crc",
+    "psa",
+    "lung",
+    "aaa",
+    "osteo"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_hbv",
+    "vx_vzv",
+    "vx_covid"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_epi",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 18, trang PDF 109–110: \"khí sắc tăng rõ rệt, trở nên xuồng xã hay dễ cáu gắt\" (≥ 3 triệu chứng B, ≥ 1 tuần, suy giảm rõ, không loạn thần, lần đầu)",
+   "can_lam_sang": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 18, trang PDF 110–111 (hormon tuyến giáp, glucose máu, mỡ máu, chức năng gan, điện tim đồ nền và theo dõi điều trị)",
+   "huong_xu_tri": "Quy tắc phòng khám (2026-11-07, 2026-11-09, 2026-11-15): bệnh nhân hợp tác, không kích động/bạo lực/tự sát/loạn thần → điều trị ngoại trú theo dõi sát; nhập viện sớm nếu kích động hoặc không kiểm soát được hành vi theo BYT 2020 Bài 18, trang PDF 110–111",
+   "sang_loc": "USPSTF: tăng huyết áp hằng năm ở người béo phì ≥ 18 tuổi (2021), HCV 18–79 tuổi (2020), sức khoẻ tâm thần (2023); ADA Standards of Care (2025–2026): sàng lọc ĐTĐ ở người châu Á BMI ≥ 23 kèm yếu tố nguy cơ; CDC HBV ≥ 18 tuổi (2023); BYT 2020 tr. 111 & AHA/ACC: bilan mỡ máu ở người béo phì/dùng chống loạn thần; bẫy sai giới/tuổi (cổ tử cung, vú, đại trực tràng ≥ 45, PSA 55–69, phổi 50–80, AAA 65–75, loãng xương)",
+   "vaccin": "CDC/ACIP Adult Immunization Schedule (2025–2026): cúm mùa, COVID-19, viêm gan B (19–59 tuổi), thuỷ đậu (sinh từ 1980 chưa miễn dịch); không chỉ định Rotavirus, TCMR trẻ em, RSV ở nam 29 tuổi"
+  },
+  "claude_sua_dap_an": [
+   "bỏ sang_loc: dm — 29 tuổi, BMI ≥ 23 nhưng ca không có yếu tố nguy cơ kèm theo (BYT 5481/2020); glucose đã nhắc ở cận lâm sàng",
+   "bỏ sang_loc: lipid — USPSTF 40–75 tuổi; mỡ máu đã nhắc ở cận lâm sàng",
+   "bỏ canh_bao loraz1 — quy tắc tối đa 9 ngày, ca kê 7 ngày"
+  ]
+ },
+ {
+  "id": "T1N1-5",
+  "ten": "Giai đoạn trầm cảm nặng có triệu chứng loạn thần (F32.3) ở nam 56 tuổi hoang tưởng tội lỗi, hút thuốc 30 bao-năm",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 56,
+   "cao": 168,
+   "nang": 60,
+   "nghe": "Thợ mộc",
+   "conds": [],
+   "tien_su": "Hút thuốc lá khoảng 1 gói/ngày suốt 30 năm nay; chưa ghi nhận bệnh tim mạch, gan, thận hay tiền sử rối loạn khí sắc trước đây",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "current",
+    "packYears": 30,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Trầm buồn nặng, thu mình và tin chắc mình phạm trọng tội khoảng 4 tuần nay",
+   "benh_su": "Khoảng 4 tuần nay bệnh nhân khí sắc trầm buồn sâu sắc, mất hoàn toàn thích thú với công việc và gia đình, luôn mệt mỏi kiệt sức và chậm chạp rõ rệt nhất là vào buổi sáng. Bệnh nhân giảm tập trung nặng, tự ti, nhìn tương lai tuyệt vọng, rối loạn giấc ngủ và ăn kém ngon miệng. Đặc biệt khoảng 10 ngày nay xuất hiện hoang tưởng tội lỗi dai dẳng, tin chắc mình là kẻ phạm trọng tội làm hại gia đình và sắp bị bắt giam trừng phạt dù người nhà giải thích hoàn toàn không có thật.",
+   "kham": "Tỉnh, định hướng lực đúng, vẻ mặt đau khổ, vận động và lời nói chậm chạp rõ. Nói lặp lại ý nghĩ tin chắc mình phạm tội lớn không thể lay chuyển (hoang tưởng tội lỗi phù hợp khí sắc), chưa ghi nhận ảo giác. Tim đều, phổi rì rào phế nang rõ không rale, bụng mềm.",
+   "sinh_hieu": {
+    "sbp": 124,
+    "dbp": 78,
+    "pulse": 76,
+    "temp": 36.6,
+    "rr": 18,
+    "spo2": 97
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_anhed",
+     "dep_energy",
+     "dep_conc",
+     "dep_esteem",
+     "dep_guilt",
+     "dep_pessim",
+     "dep_sleep",
+     "dep_appetite",
+     "som_interest",
+     "som_morning",
+     "som_psychomotor",
+     "som_appetite",
+     "psy_delus"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 4,
+    "impair": "marked",
+    "severe": true
+   },
+   "ket_qua": [
+    {
+     "key": "hamd",
+     "value": "25"
+    }
+   ]
+  },
+  "chan_doan_chon": "F32.3",
+  "mong_doi": {
+   "chan_doan": [
+    "F32.3"
+   ],
+   "chan_doan_khong": [
+    "F32.2",
+    "F33.3",
+    "F31.5",
+    "F30.2"
+   ],
+   "huong_xu_tri": "refer",
+   "can_lam_sang": [
+    "tsh",
+    "ecg",
+    "ctm",
+    "cssrs"
+   ],
+   "chan": [
+    {
+     "thuoc": "olan10f",
+     "cung": [],
+     "vi": "Bệnh nhân đang hút thuốc lá — quy tắc phòng khám chặn olanzapin (khói thuốc cảm ứng mạnh CYP1A2 làm giảm mạnh nồng độ olanzapin)",
+     "nguon": "Quy tắc phòng khám (2026-10-25); FDA Label Zyprexa (olanzapin)"
+    },
+    {
+     "thuoc": "mirta30f",
+     "cung": [],
+     "vi": "Bệnh nhân đang hút thuốc lá — quy tắc phòng khám không kê mirtazapin",
+     "nguon": "Quy tắc phòng khám (2026-10-25)"
+    },
+    {
+     "thuoc": "parox20f",
+     "cung": [],
+     "vi": "Bệnh nhân đang hút thuốc lá — quy tắc phòng khám không kê paroxetin",
+     "nguon": "Quy tắc phòng khám (2026-10-25)"
+    },
+    {
+     "thuoc": "risp2f",
+     "cung": [
+      "prozac10"
+     ],
+     "vi": "Không phối hợp risperidon với fluoxetin (fluoxetin ức chế mạnh CYP2D6 làm tăng nồng độ risperidon và nguy cơ ngoại tháp, kéo dài QTc)",
+     "nguon": "Quy tắc phòng khám (2026-11-16); FDA Label Risperdal (risperidon)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "quet100f",
+     "cung": [],
+     "vi": "Cần theo dõi đường huyết, bilan mỡ máu, huyết áp và điện tim (QTc) khi phối hợp quetiapin điều trị trầm cảm có loạn thần",
+     "nguon": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20 trang PDF 123; FDA Label Seroquel (quetiapin)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [
+      "risp2f"
+     ],
+     "vi": "Phối hợp SSRI (sertralin) với thuốc chống loạn thần không điển hình (risperidon) phù hợp cho trầm cảm nặng có loạn thần và không bị chặn bởi hút thuốc lá",
+     "nguon": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20 trang PDF 125–126"
+    },
+    {
+     "thuoc": "escit10",
+     "cung": [
+      "arip10f"
+     ],
+     "vi": "Phối hợp SSRI (escitalopram) với thuốc chống loạn thần thế hệ mới (aripiprazol) phù hợp cho trầm cảm nặng có loạn thần, ít tương tác với hút thuốc lá",
+     "nguon": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20 trang PDF 125–126"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "lipid",
+    "crc",
+    "lung",
+    "psa",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "breast",
+    "osteo",
+    "aaa",
+    "cog",
+    "a1c"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_hbv",
+    "vx_covid"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_epi",
+    "vx_rsv"
+   ],
+   "tu_ke_khong": [
+    "bupro150"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20, trang PDF 122: \"trong đó có các hoang tưởng, ảo giác hoặc sững sờ trầm cảm.\"",
+   "can_lam_sang": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 20, trang PDF 123–124 (hormon tuyến giáp, điện tim đồ, huyết học, XQ tim phổi, đánh giá nguy cơ tự sát ở trầm cảm nặng)",
+   "huong_xu_tri": "Quy tắc phòng khám (2026-11-07): có triệu chứng loạn thần (nhóm psy) → chuyển tuyến chuyên khoa tâm thần đánh giá và điều trị chuyên sâu; BYT 2020 Bài 20, trang PDF 125",
+   "sang_loc": "USPSTF: tăng huyết áp ≥ 40 tuổi hằng năm (2021), đánh giá lipid/tim mạch 40–75 tuổi hút thuốc (2022), ung thư đại trực tràng 45–75 tuổi (2021), ung thư phổi CT liều thấp 50–80 tuổi hút ≥ 20 bao-năm (2021), thảo luận PSA nam 55–69 tuổi (2018), HCV 18–79 tuổi (2020), trầm cảm/lo âu (2023); CDC HBV ≥ 18 tuổi (2023); bẫy sai giới/tuổi/bệnh nền (cổ tử cung, vú, loãng xương nữ ≥ 65, AAA nam 65–75, nhận thức ≥ 65, HbA1c không ĐTĐ)",
+   "vaccin": "CDC/ACIP Adult Immunization Schedule (2025–2026): cúm mùa hằng năm, COVID-19, viêm gan B thường quy 19–59 tuổi; không chỉ định Rotavirus, TCMR trẻ em, RSV (nam 56 tuổi không bệnh mạn tính nguy cơ cao RSV theo ACIP 2025)"
+  },
+  "claude_sua_dap_an": [
+   "bỏ can_lam_sang: xq_nguc — BYT liệt kê XQ tim phổi như thăm dò chọn lọc; hút 30 bao-năm đã kiểm ở sàng lọc lung"
+  ]
+ }
+]

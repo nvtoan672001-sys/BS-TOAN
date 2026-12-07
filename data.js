@@ -35,7 +35,7 @@ const CONDS = [
   {k:'vestibular', t:'Rối loạn tiền đình'},
   {k:'erectile_dysf', t:'Rối loạn cương dương'},
 ];
-const COND_EXTRA = {flu:'Cúm (J09–J11)', varicella:'Thuỷ đậu (B01)', measles:'Sởi (B05)', dengue:'Sốt xuất huyết Dengue (A90, A91, A97)', behav_dis:'Rối loạn hành vi (F91, F92, F63.8)', cog_dis:'Rối loạn nhận thức (F00–F05, F06.7)', stutter:'Nói lắp (F98.5)', asd:'Tự kỷ / rối loạn phát triển lan toả (F84)', child_psy:'Rối loạn tâm thần trẻ em (F70–F98)', elderly:'Người cao tuổi (≥ 65)', alcohol:'Có uống rượu bia', alcohol_heavy:'Uống rượu nhiều', obese:'Thừa cân / béo phì', sedentary:'Ít vận động', child:'Dưới 18 tuổi', anorexia:'Chán ăn tâm thần (F50.0 / F50.1)', bulimia:'Ăn vô độ tâm thần (F50.2 / F50.3)', erectile_dysf:'Rối loạn cương dương (F52.2 / N48.4)', premature_ejac:'Xuất tinh sớm (F52.4)', sexual_dysf_f:'Nữ có rối loạn chức năng tình dục', insomnia:'Mất ngủ (G47.0 / F51.0)', sleep_dis:'Rối loạn giấc ngủ (F51.x / G47.x)', orthostatic:'Hạ huyết áp tư thế (I95.1)', 'tag:anticoag':'Đang dùng thuốc chống đông'};
+const COND_EXTRA = {flu:'Cúm (J09–J11)', varicella:'Thuỷ đậu (B01)', measles:'Sởi (B05)', mumps:'Quai bị (B26)', dengue:'Sốt xuất huyết Dengue (A90, A91, A97)', behav_dis:'Rối loạn hành vi (F91, F92, F63.8)', cog_dis:'Rối loạn nhận thức (F00–F05, F06.7)', stutter:'Nói lắp (F98.5)', asd:'Tự kỷ / rối loạn phát triển lan toả (F84)', child_psy:'Rối loạn tâm thần trẻ em (F70–F98)', elderly:'Người cao tuổi (≥ 65)', alcohol:'Có uống rượu bia', alcohol_heavy:'Uống rượu nhiều', obese:'Thừa cân / béo phì', sedentary:'Ít vận động', child:'Dưới 18 tuổi', anorexia:'Chán ăn tâm thần (F50.0 / F50.1)', bulimia:'Ăn vô độ tâm thần (F50.2 / F50.3)', erectile_dysf:'Rối loạn cương dương (F52.2 / N48.4)', premature_ejac:'Xuất tinh sớm (F52.4)', sexual_dysf_f:'Nữ có rối loạn chức năng tình dục', insomnia:'Mất ngủ (G47.0 / F51.0)', sleep_dis:'Rối loạn giấc ngủ (F51.x / G47.x)', orthostatic:'Hạ huyết áp tư thế (I95.1)', 'tag:anticoag':'Đang dùng thuốc chống đông'};
 
 const ALLERGY = [
   {k:'penicillin', t:'Penicillin / Amoxicilin', hit:{penicillin:3, cephalosporin:1}},
@@ -54,7 +54,7 @@ const TAGS = {
   ssri:'SSRI', serotonergic:'Tăng serotonin', corticoid:'Corticoid', raas:'Ức chế hệ RAA', acei:'Ức chế men chuyển', arb:'Chẹn thụ thể angiotensin',
   k_sparing:'Lợi tiểu giữ kali', potassium:'Kali', diuretic:'Lợi tiểu thải kali (quai / thiazid)', metformin:'Metformin',
   sulfonylurea:'Sulfonylurea', antidiabetic:'Thuốc hạ đường huyết', statin:'Statin', statin_3a4:'Statin chuyển hoá qua CYP3A4', simvastatin:'Simvastatin',
-  amlodipine:'Amlodipin', strong_3a4_inh:'Ức chế mạnh CYP3A4', macrolide:'Macrolid', qt:'Kéo dài khoảng QT', domperidone:'Domperidon',
+  amlodipine:'Amlodipin', lercanidipine:'Lercanidipin', strong_3a4_inh:'Ức chế mạnh CYP3A4', macrolide:'Macrolid', qt:'Kéo dài khoảng QT', domperidone:'Domperidon',
   quinolone:'Quinolon', metronidazole:'Metronidazol', cotrimoxazole:'Cotrimoxazol', fluconazole:'Fluconazol', colchicine:'Colchicin',
   digoxin:'Digoxin', amiodarone:'Amiodaron', beta_blocker:'Chẹn beta', nitrate:'Nitrat (nitroglycerin, isosorbid)', pde5:'Ức chế PDE5 (sildenafil)', trazodone:'Trazodon', ccb:'Chẹn kênh canxi', thiazide:'Lợi tiểu thiazid / giống thiazid', levothyroxine:'Levothyroxin', paracetamol:'Paracetamol',
   tramadol:'Tramadol', bzd:'Benzodiazepin', allopurinol:'Allopurinol', glucosamine:'Glucosamin', penicillin:'Penicillin',
@@ -168,6 +168,10 @@ const RULES = [
   {a:'valproate', b:'lorazepam', lv:2, m:'Valproat làm tăng nồng độ lorazepam: tăng nguy cơ lơ mơ, mất tập trung (DTQG 2022).'},
   {a:'valproate', b:'clonazepam', lv:2, m:'Valproat + clonazepam có thể gây trạng thái vắng ý thức (Stahl).'},
   {a:'clonidine', b:'beta_blocker', lv:2, m:'Tăng nguy cơ chậm nhịp và tăng huyết áp hồi ứng nặng khi ngừng clonidin: ngừng chẹn beta 7–10 ngày trước khi bắt đầu clonidin (DTQG 2022).'},
+  // Chẹn kênh calci × CYP3A4 (ca giả lập tuần 1 ngày 1, 2026-12-07): SmPC Zanidip mục 4.3, 4.5; nhãn FDA amlodipin, felodipin, diltiazem. DTQG 2022 không đề cập
+  {a:'lercanidipine', b:'strong_3a4_inh', lv:3, m:'Chống chỉ định: thuốc ức chế mạnh CYP3A4 (clarithromycin, itraconazol…) làm tăng mạnh nồng độ lercanidipin → tụt huyết áp (SmPC lercanidipin).'},
+  {a:'ccb', b:'strong_3a4_inh', lv:2, m:'Thuốc ức chế mạnh CYP3A4 làm tăng nồng độ chẹn kênh calci → tụt huyết áp, phù; diltiazem thêm chậm nhịp, block nhĩ thất. Theo dõi huyết áp, mạch; cân nhắc giảm liều hoặc đổi thuốc (nhãn FDA).'},
+  {a:'ccb', b:'carbamazepine', lv:2, m:'Carbamazepin có thể làm giảm nồng độ amlodipin, nifedipin, felodipin, lercanidipin → giảm tác dụng hạ áp. Riêng diltiazem làm tăng nồng độ carbamazepin → ngộ độc. Theo dõi huyết áp, dấu hiệu ngộ độc; cân nhắc đổi thuốc (nhãn FDA, SmPC).'},
   {a:'clonidine', b:'ccb', lv:2, m:'Clonidin + chẹn kênh calci: chậm nhịp, block nhĩ thất, hết sức thận trọng (DTQG 2022).'},
   {a:'clonidine', b:'digoxin', lv:2, m:'Clonidin + glycosid tim: chậm nhịp, block nhĩ thất, hết sức thận trọng (DTQG 2022).'},
   {a:'clonidine', b:'clon_antag', lv:2, m:'Mirtazapin có thể loại bỏ tác dụng của clonidin (DTQG 2022).'},
@@ -410,7 +414,7 @@ const DRUGS_SEED = [
 {id:'nife30', n:'Nifedipin LP 30 mg', hc:'nifedipin', o:'Nội', u:'viên', p:1500, cls:'Chẹn kênh calci', g:'cv', tags:['ccb'], dose:[1,0,0,0], how:'Uống nguyên viên 1 lần/ngày (dạng phóng thích kéo dài). VNHA 2026 Bảng PL5: 30–60 mg/ngày, tối đa 120 mg/ngày',
  ae:'Phù cổ chân, nhức đầu, bốc hoả mặt, hồi hộp.', warn:'Phù chân nhiều, choáng váng, hồi hộp nhiều → báo bác sĩ.',
  pro:'Ưu tiên ở người Việt Nam; dùng được khi mang thai (VNHA 2026).', con:'Phù cổ chân; không nhai, không bẻ viên.'},
-{id:'lerca10', n:'Lercanidipin 10 mg', hc:'lercanidipin', o:'Ngoại', u:'viên', p:5000, cls:'Chẹn kênh calci', g:'cv', tags:['ccb'], dose:[1,0,0,0], how:'Uống trước ăn 15 phút, 1 lần/ngày. VNHA 2026 Bảng PL5: khởi đầu / chuẩn 10 mg, tối đa 20 mg/ngày',
+{id:'lerca10', n:'Lercanidipin 10 mg', hc:'lercanidipin', o:'Ngoại', u:'viên', p:5000, cls:'Chẹn kênh calci', g:'cv', tags:['lercanidipine','ccb'], dose:[1,0,0,0], how:'Uống trước ăn 15 phút, 1 lần/ngày. VNHA 2026 Bảng PL5: khởi đầu / chuẩn 10 mg, tối đa 20 mg/ngày',
  ae:'Phù cổ chân, nhức đầu, bốc hoả mặt, hồi hộp.', warn:'Phù chân nhiều, choáng váng, hồi hộp nhiều → báo bác sĩ.',
  pro:'Ít phù cổ chân hơn amlodipin.', con:'Giá cao.'},
 {id:'felo5', n:'Felodipin ER 5 mg', hc:'felodipin', o:'Ngoại', u:'viên', p:4000, cls:'Chẹn kênh calci', g:'cv', tags:['ccb'], dose:[1,0,0,0], how:'Uống nguyên viên 1 lần/ngày. VNHA 2026 Bảng PL5: khởi đầu 2,5–5 mg, chuẩn 2,5–10 mg, tối đa 20 mg/ngày',
@@ -1162,6 +1166,17 @@ const ICD = [
   ['P35.0','Hội chứng rubella bẩm sinh',[]],
   ['Z24.4','Cần tiêm chủng phòng sởi đơn thuần',[]],
   ['Z27.4','Cần tiêm chủng phối hợp sởi – quai bị – rubella (MMR)',[]],
+  // Quai bị B26 và mã liên quan — ICD-10 WHO 2019 (bác sĩ yêu cầu 2026-12-07); Z27.4 (MMR) ở trên, Z20.8 (tiếp xúc) ở dưới
+  ['B26.0','Quai bị biến chứng viêm tinh hoàn',['mumps']],
+  ['B26.1','Quai bị biến chứng viêm màng não',['mumps']],
+  ['B26.2','Quai bị biến chứng viêm não',['mumps']],
+  ['B26.3','Quai bị biến chứng viêm tuỵ',['mumps']],
+  ['B26.8','Quai bị có biến chứng khác (viêm khớp, viêm cơ tim, viêm thận, viêm đa dây thần kinh)',['mumps']],
+  ['B26.9','Quai bị không biến chứng (viêm tuyến mang tai do quai bị)',['mumps']],
+  ['K11.2','Viêm tuyến nước bọt (viêm tuyến mang tai không do quai bị)',[]],
+  ['N45.9','Viêm tinh hoàn, mào tinh hoàn không áp xe (không do quai bị)',[]],
+  ['N44','Xoắn tinh hoàn',[]],
+  ['Z25.0','Cần tiêm chủng phòng quai bị đơn thuần',[]],
   // Thuỷ đậu B01 — ICD-10 WHO (bác sĩ yêu cầu 2026-11-30)
   ['B01.0','Thuỷ đậu biến chứng viêm màng não',['varicella']],
   ['B01.1','Thuỷ đậu biến chứng viêm não',['varicella']],
@@ -1172,7 +1187,7 @@ const ICD = [
   ['P35.8','Nhiễm virus bẩm sinh khác (hội chứng thuỷ đậu bẩm sinh, thuỷ đậu sơ sinh)',[]],
   ['L08.9','Nhiễm khuẩn da tại chỗ, không đặc hiệu (bội nhiễm nốt thuỷ đậu)',[]],
   ['G93.7','Hội chứng Reye',[]],
-  ['Z20.8','Tiếp xúc hoặc phơi nhiễm bệnh truyền nhiễm khác (tiếp xúc thuỷ đậu)',[]],
+  ['Z20.8','Tiếp xúc hoặc phơi nhiễm bệnh truyền nhiễm khác (tiếp xúc thuỷ đậu, quai bị)',[]],
   ['Z25.8','Cần tiêm chủng phòng bệnh virus đơn thuần khác (thuỷ đậu)',[]],
   // Zona (herpes zoster) B02 — ICD-10 WHO (bác sĩ yêu cầu 2026-11-30)
   ['B02.0','Zona biến chứng viêm não',[]],
@@ -1557,6 +1572,7 @@ const LABS = [
   ['Test nhanh','dengue_ns1','Dengue NS1Ag','','Âm tính','r'],
   ['Test nhanh','dengue_ab','Dengue IgM / IgG','','Âm tính','r'],
   ['Test nhanh','measles_igm','Measles IgM (sởi)','','Âm tính. Lưu ý: âm tính mà vẫn còn LS → test lại sau 72h','r'],   // bác sĩ yêu cầu 2026-11-30
+  ['Test nhanh','mumps_igm','Mumps IgM (quai bị)','','Âm tính','r'],   // bác sĩ yêu cầu 2026-12-07
   ['Sinh học phân tử','pcr','PCR','','','t'],   // bác sĩ đặt 2026-11-29: ô kết quả trống, ghi tác nhân + kết quả
   ['H. pylori','hp_ubt','Test thở H. pylori (UBT)','','Âm tính','t'],
   ['H. pylori','hp_stool','Kháng nguyên H. pylori trong phân','','Âm tính','t'],
@@ -2703,7 +2719,7 @@ const SCREEN = [
   {id:'vx_rota', grp:'vx', t:'Rotavirus (uống)', every:0, when:c=>c.age<1, how:'Uống từ 6 tuần tuổi: 2 liều (Rotarix, Rotavin — lúc 2 và 3–4 tháng) hoặc 3 liều (RotaTeq — 2, 4, 6 tháng); hoàn thành trước 6–8 tháng tuổi tuỳ loại. Đã có trong TCMR tại nhiều tỉnh từ 2024.'},
   {id:'vx_rsv', grp:'vx', t:'RSV (virus hợp bào hô hấp)', every:0, when:c=>c.age>=75 || (c.age>=50 && ['diabetes','ckd','cvd','heart_failure','asthma','copd','liver'].some(c.has)) || c.has('pregnant'), how:'Một liều duy nhất (Arexvy, Abrysvo): mọi người ≥ 75 tuổi; 50–74 tuổi có bệnh mạn tính (tim, phổi, thận, gan, đái tháo đường), suy giảm miễn dịch, sống ở cơ sở chăm sóc dài hạn (ACIP 2025). Phụ nữ mang thai 32–36 tuần (Abrysvo) để bảo vệ trẻ sơ sinh.'},
   {id:'vx_flu', grp:'vx', t:'Cúm mùa', every:12, when:c=>true, how:'Mọi người từ 6 tháng tuổi: mỗi năm 1 mũi (trẻ < 9 tuổi tiêm lần đầu: 2 mũi cách 4 tuần). Ưu tiên ≥ 65 tuổi, bệnh mạn tính, mang thai, nhân viên y tế, trẻ 6 tháng – 5 tuổi.'},
-  {id:'vx_covid', grp:'vx', t:'COVID-19', every:12, when:c=>c.age>=65 || ['diabetes','ckd','cvd','heart_failure','asthma','copd','liver'].some(c.has) || c.has('pregnant'), how:'Nhóm nguy cơ cao (≥ 65 tuổi, bệnh mạn tính, suy giảm miễn dịch, mang thai): tiêm liều cập nhật theo hướng dẫn hiện hành, thường mỗi năm. Lưu ý: Pfizer dùng cho trẻ ≥ 5 tuổi.'},   // lưu ý bác sĩ thêm 2026-11-30
+  {id:'vx_covid', grp:'vx', t:'COVID-19', every:12, when:c=>c.age>=18 || ['diabetes','ckd','cvd','heart_failure','asthma','copd','liver'].some(c.has) || c.has('pregnant') || c.dep || c.smoke!=='never', how:'Mọi người ≥ 18 tuổi (CDC 2026–2027); dưới 18 tuổi khi có nguy cơ cao. Ưu tiên nhóm nguy cơ cao (≥ 65 tuổi, bệnh mạn tính, suy giảm miễn dịch, mang thai, trầm cảm, đang hoặc từng hút thuốc lá): tiêm liều cập nhật theo hướng dẫn hiện hành, thường mỗi năm. Lưu ý: Pfizer dùng cho trẻ ≥ 5 tuổi.'},   // lưu ý bác sĩ thêm 2026-11-30; trầm cảm, hút thuốc: bác sĩ thêm 2026-12-07 (danh sách bệnh nền nguy cơ cao của CDC, bản 08/10/2026); mọi người ≥ 18 tuổi: bác sĩ đặt 2026-12-07 (CDC 2026–2027)
   {id:'vx_vzv', grp:'vx', t:'Thuỷ đậu (varicella)', every:0, when:c=>c.age>=1 && !c.has('pregnant'), how:'Lịch tiêm: + BYT: trẻ > 1 tuổi (đến 12 tuổi) chưa mắc: 1 liều; người lớn chưa có kháng thể: 2 liều (BYT 5642/2015, tr. 25). + NHP: trẻ 12–18 tháng tiêm 1 lần; 19 tháng – 13 tuổi chưa mắc: 1 lần; > 13 tuổi và người lớn: 2 lần cách nhau 4–8 tuần.'},   // bác sĩ soạn 2026-11-30; vắc xin sống — không hiện khi đang mang thai
   {id:'vx_dengue', grp:'vx', t:'Sốt xuất huyết (Qdenga)', every:0, when:c=>c.age>=4, how:'Từ 4 tuổi trở lên: 2 liều 0,5 ml cách nhau 3 tháng, không cần xét nghiệm trước tiêm; chưa khuyến cáo liều nhắc. Chống chỉ định: mang thai, cho con bú, suy giảm miễn dịch; phụ nữ nên tránh có thai ≥ 1 tháng sau tiêm.'},
 ];
@@ -2739,6 +2755,7 @@ const TEMPLATES_SEED = [
  {id:'adv_trazo', cat:'advice', title:'Dùng trazodon', tags:['tag:trazodone'], text:'Tái khám ngay lập tức khi: hồi hộp, đánh trống ngực, hụt hơi, khó thở, đau ngực, ngất, rối loạn cương dương.'},
  {id:'adv_dengue', cat:'advice', title:'Sốt xuất huyết Dengue', tags:['dengue'], text:'Uống thuốc theo đơn. Đảm bảo bổ sung dinh dưỡng, tăng tỷ lệ đạm trong thức ăn, chia nhiều bữa ăn, thức ăn lỏng dễ tiêu, uống đủ nước. Không kiêng ăn uống. Tránh thức ăn đồ uống màu sẫm, đen, nâu. Theo dõi nhiệt độ mỗi 6-8h. Lau mát bằng nước ấm khi sốt cao chưa hạ bằng thuốc, không dùng nước đá. Tái khám hằng ngày đến khi hết sốt 2 ngày hoặc ít nhất đến ngày 7 để xét nghiệm máu. Tái khám ngay lập tức khi: không ăn uống được; nôn nhiều; đau bụng nhiều; tay chân lạnh, ẩm; chảy máu mũi, miệng, âm đạo; không tiểu >4 giờ; thay đổi hành vi'},   // bác sĩ soạn 2026-11-30
  {id:'adv_measles', cat:'advice', title:'Sởi', tags:['measles'], text:'Uống thuốc đúng giờ, đủ liều; không tự ý ngừng thuốc. Cách ly tại nhà: phòng riêng, không đến nơi công cộng, nghỉ học 4 ngày sau phát ban, hạn chế tiếp xúc, đeo khẩu trang, vệ sinh tay, hô hấp khi ho. Chườm ấm khi sốt. Tái khám mỗi 2-3 ngày. Báo bác sĩ ngay lập tức khi xuất hiện triệu chứng bất thường (không ăn được, tím tái, nôn, tiêu chảy, đau bụng, vàng da, rối loạn ý thức, co giật, sốt cao, mẩn ngứa, đau ngực, khó thở, thở nhanh, đau đầu, chóng mặt, đổi màu đờm, yếu liệt, tê bì tay chân…) hoặc tác dụng phụ khi sử dụng thuốc khác. Mang theo phiếu này và các kết quả xét nghiệm khi tái khám. Bổ sung dinh dưỡng, giữ ấm cơ thể, tránh uống nước lạnh, ăn đồ chua cay, nhiều mỡ. Nếu mắt chảy mủ → lau sạch bằng bông/vải sạch nhúng nước đun sôi, tra mỡ tetracyclin 3 lần/ngày × 7 ngày, che bảo vệ mắt. Rửa miệng nước muối loãng ≥ 4 lần/ngày.'},   // bác sĩ soạn 2026-12-06
+ {id:'adv_mumps', cat:'advice', title:'Quai bị', tags:['mumps'], text:'Ăn lỏng/thức ăn mềm, dễ nuốt. Nghỉ ngơi, hạn chế đi lại (nhất là khi còn sốt); chườm nóng vùng sưng; giữ vệ sinh răng miệng. Cách ly trẻ bệnh ít nhất 2 tuần, tiếp xúc đeo khẩu trang. Tái khám lại ngay lập tức khi: sốt lại, đau tinh hoàn, đau bụng, đau đầu, nôn, táo bón, nhìn mờ, đau ngực, khó thở, đau khớp, chảy máu chân răng, chảy máu mũi, rong kinh, nghe kém. Tái khám sau 1 tuần. Tái khám chuyên khoa nam học sau 2 tháng.'},   // bác sĩ soạn 2026-12-07
  {id:'adv_varicella', cat:'advice', title:'Thuỷ đậu', tags:['varicella'], text:'Uống thuốc đúng giờ, đủ liều; không tự ý ngừng thuốc. Cách ly tại nhà: phòng riêng, không đến nơi công cộng, nghỉ học đến khi khỏi, hạn chế tiếp xúc, đeo khẩu trang, vệ sinh tay, hô hấp khi ho. Chườm ấm khi sốt. Báo bác sĩ ngay lập tức khi xuất hiện triệu chứng bất thường (không ăn được, tím tái, nôn, tiêu chảy, đau bụng, vàng da, rối loạn ý thức, co giật, sốt cao, mẩn ngứa, đau ngực, khó thở, thở nhanh, đau đầu, chóng mặt, đổi màu đờm, yếu liệt, tê bì tay chân…) hoặc tác dụng phụ khi sử dụng thuốc khác. Mang theo phiếu này và các kết quả xét nghiệm khi tái khám. Bổ sung dinh dưỡng, giữ ấm cơ thể, tránh uống nước lạnh, ăn đồ chua cay, nhiều mỡ. Rửa miệng, vệ sinh mũi nước muối loãng ≥ 4 lần/ngày. Tắm hằng ngày bằng nước ấm, sạch.'},   // bác sĩ soạn 2026-12-06
  {id:'adv_flu', cat:'advice', title:'Cúm', tags:['flu'], text:'Uống thuốc theo đơn, không tự ý bỏ thuốc. Quên thuốc: uống ngay khi nhớ; nếu gần liều kế tiếp trong 2 giờ thì bỏ liều đã quên, không uống gấp đôi; giữ khoảng cách 12 giờ. Bổ sung dinh dưỡng, giữ ấm cơ thể, tránh uống nước lạnh, ăn đồ chua cay, nhiều mỡ. Tái khám sau 1 tuần. Khám lại ngay lập tức khi: Đau ngực, khó thở nhiều, li bì, nôn, đờm đổi màu. Đeo khẩu trang, vệ sinh tay, hô hấp khi ho'},   // bác sĩ soạn 2026-11-29
  {id:'adv_sleep', cat:'advice', title:'Rối loạn giấc ngủ', tags:['sleep_dis','insomnia'], text:'Bổ sung dinh dưỡng, vitamin nhóm B và khoáng chất. Chế độ ăn dễ tiêu hóa (mềm, nhiều xơ), đủ vitamin và khoáng chất (hoa quả…). Tránh chất kích thích như cà phê, rượu, trà, nước tăng lực, thuốc lá, uống đủ nước.\nChỉ đi ngủ khi buồn ngủ. Tập thức ngủ đúng giờ; hằng sáng thức dậy vào một giờ nhất định, không phụ thuộc thời lượng ngủ đêm trước. Ngày ngủ đủ 7–8 giờ.\nThiết lập chế độ tập luyện thể dục thể thao hằng ngày (không tập gắng sức sát giờ ngủ). Sử dụng kỹ thuật thư giãn như: giãn cơ tiến triển, hít thở sâu, thiền, nghe nhạc nhẹ trước ngủ.\nChỉ dùng giường để ngủ và sinh hoạt tình dục; không đọc, xem ti vi, dùng điện thoại, ăn trên giường. Nếu không ngủ được sau khoảng 20 phút, rời giường, sang phòng khác làm việc nhẹ nhàng, chỉ quay lại khi buồn ngủ; lặp lại nếu cần.\nTiếp xúc ánh nắng vào buổi sáng. Tránh các căng thẳng tâm lý mạnh trong cuộc sống. Thiết lập chế độ làm việc hợp lý.'},
