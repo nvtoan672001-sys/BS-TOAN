@@ -1185,6 +1185,29 @@ function drugBlockReasons(p, v, d, ctx, line){
     if(['than nhan tao', 'chay than', 'loc mau', 'loc mau chu ky', 'tham phan'].some(k => mentionsSymptom(p.condNote || '', k))) r.push('tiền sử thận nhân tạo');
     if(r.length) out.push('oseltamivir: ' + r.join('; '));
   }
+  // Aciclovir 800 mg (bác sĩ đặt 2026-12-06): < 2 tuổi, mang thai, bệnh thận mạn (ô / chữ tiền sử), eGFR < 60, động kinh (ô / chữ), xơ gan (ô bệnh gan mạn / chữ)
+  if(/aciclovir|acyclovir/.test(norm(d.hc || '')) && /800/.test(d.n || '')){
+    const r = [], age = ageOf(p, v && v.date), note = p.condNote || '', cs = p.conds || [], say = k => saysNotNeg(note, k), rn = renalOf(p);
+    if(age != null && age < 2) r.push(`${age} tuổi (< 2)`);
+    const pr = pregnancyReason(p, v, ctx); if(pr) r.push('đang mang thai: ' + pr);
+    if(cs.includes('ckd') || say('benh than man') || say('suy than man')) r.push('tiền sử bệnh thận mạn');
+    if(rn && rn.egfr != null && rn.egfr < 60) r.push(`eGFR ≈ ${fmtN(rn.egfr)} (< 60)`);
+    if(cs.includes('epilepsy') || say('dong kinh')) r.push('tiền sử động kinh');
+    if(cs.includes('liver') || say('xo gan')) r.push('tiền sử xơ gan / bệnh gan mạn');
+    if(r.length) out.push('aciclovir 800 mg: ' + r.join('; '));
+  }
+  // Aciclovir không kê cùng zidovudin, theophylin, methotrexat — chặn hai chiều (bác sĩ đặt 2026-12-06; DTQG 3 tr. 133: tăng độc tính thần kinh / tăng AUC theophylin / độc thận)
+  {
+    const txt = x => norm((x.hc || '') + ' ' + (x.n || '')), isAc = t => /aciclovir|acyclovir/.test(t);
+    const ACPART = [['zidovudin', ['zidovudin', 'azt']], ['theophylin', ['theophylin', 'aminophylin']], ['methotrexat', ['methotrexat']]];
+    const partOf = t => ACPART.find(([, k]) => k.some(x => (' ' + t).includes(' ' + x))), dt = txt(d);
+    if(isAc(dt) || partOf(dt)){
+      const oth = (v ? (v.rx || []) : []).filter(l => !line || l.id !== line.id).map(l => drugById(l.drugId)).filter(x => x && x.id !== d.id).map(x => ({name: x.n, t: txt(x)}))
+        .concat((ctx || ctxOf(p, v)).longMeds.map(m => ({name: (m.short || m.name) + ' (dài hạn)', t: norm(m.name || '') + ' ' + (m.drug ? txt(m.drug) : '')})));
+      if(isAc(dt)){ const h = oth.map(o => { const q = partOf(o.t); return q ? `${o.name} — ${q[0]}` : null; }).filter(Boolean); if(h.length) out.push('aciclovir không kê cùng: ' + h.join('; ')); }
+      else { const q = partOf(dt), f = oth.filter(o => isAc(o.t)).map(o => o.name); if(f.length) out.push(`đang dùng aciclovir (${f.join(', ')}) — không kê cùng ${q[0]}`); }
+    }
+  }
   // Vitamin A / retinol (bác sĩ đặt 2026-12-06; DTQG 3 – Retinol, tr. 1412–1414): chống chỉ định — mẫn cảm, đã quá liều vitamin A, hội chứng kém hấp thu
   // (chế phẩm uống liều cao), mang thai; tương tác nghiêm trọng (chặn hai chiều) — retinoid (isotretinoin, tretinoin, acitretin, etretinat: tăng ADR, nguy cơ quá liều),
   // cyclin đường toàn thân (tetracyclin, doxycyclin, minocyclin: vitamin A ≥ 10 000 IU/ngày tăng áp lực nội sọ)

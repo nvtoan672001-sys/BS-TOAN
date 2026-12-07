@@ -343,6 +343,8 @@ const AUTO_AD = [
   // Rối loạn lo âu khác F41.x (chẩn đoán chính / phụ) + bệnh sử ăn kém (không phủ định) → mirtazapin (bác sĩ đặt 2026-11-17)
   {dx: /^F41/i, test: hpiSays(['an kem', 'an uong kem']), why: 'Rối loạn lo âu kèm ăn kém', drugs: [['mirta30n', 'mirtazapin']]},
   // Cúm (J09, J10.x, J11.x — chính hoặc phụ) + > 18 tuổi → tự kê Oseltamivir 75 mg đủ liều mặc định 1-0-0-1 × 5 ngày (bác sĩ đặt 2026-11-29); bị quy tắc chặn thì không kê
+  // Thuỷ đậu (B01.x) hoặc zona (B02.x) — chính hoặc phụ + ≥ 12 tuổi → tự kê Aciclovir 800 mg 5 viên/ngày × 7 ngày, cách dùng soạn sẵn (bác sĩ đặt 2026-12-06); bị quy tắc chặn thì không kê
+  {dx: /^B0[12]/i, test: (p, v) => (ageOf(p, v.date) ?? 0) >= 12, why: 'Chẩn đoán thuỷ đậu / zona, ≥ 12 tuổi', full: true, drugs: [['acic800', 'aciclovir']]},
   {dx: /^J(09|1[01])/i, test: (p, v) => (ageOf(p, v.date) ?? 0) > 18, why: 'Chẩn đoán cúm, > 18 tuổi', full: true, drugs: [['osel75', 'oseltamivir']]},
   // Rối loạn hỗn hợp lo âu và trầm cảm F41.2 → sertralin (bác sĩ đặt 2026-11-16)
   {dx: /^F41\.2/i, test: () => true, why: 'Rối loạn hỗn hợp lo âu và trầm cảm', drugs: [['sert50', 'sertralin']]},
@@ -1184,7 +1186,7 @@ async function loadAll(){
   await purgeDemo();
 }
 // Mẫu lời dặn bổ sung sau khi phát hành: chỉ thêm id chưa có, mỗi id đúng một lần (BS đã xoá thì không thêm lại)
-const TPL_ADDED = ['adv_psych', 'adv_viagra', 'adv_ed', 'adv_pe', 'adv_sex_f', 'adv_relax', 'adv_trazo', 'adv_sleep', 'adv_child_psy', 'adv_asd', 'adv_stutter', 'adv_cog', 'adv_behav', 'adv_flu', 'adv_dengue', 'adv_measles'];
+const TPL_ADDED = ['adv_psych', 'adv_viagra', 'adv_ed', 'adv_pe', 'adv_sex_f', 'adv_relax', 'adv_trazo', 'adv_sleep', 'adv_child_psy', 'adv_asd', 'adv_stutter', 'adv_cog', 'adv_behav', 'adv_flu', 'adv_dengue', 'adv_measles', 'adv_varicella'];
 // Sửa nội dung mẫu đã phát hành: thay đoạn `from` bằng `to` một lần (nhớ ở settings.tplUpdated); mẫu bác sĩ đã sửa đoạn đó thì giữ nguyên
 const TPL_UPDATES = [{ver: 'psych-mang-thai-2026-10-28', id: 'adv_psych', from: 'không tự ý ngừng thuốc. Báo bác sĩ', to: 'không tự ý ngừng thuốc. Tránh mang thai trong thời gian sử dụng thuốc. Báo bác sĩ'},
   {ver: 'tre-em-theo-doi-2026-11-05', id: 'adv_child_psy', from: 'hỗ trợ trẻ.', to: 'hỗ trợ trẻ.\nTheo dõi phát triển: cân nặng, chiều cao, kỹ năng ngôn ngữ, xã hội, học tập. Theo dõi đáp ứng của giáo viên, người xung quanh. Tái khám sau 2 tuần.'},
@@ -1294,7 +1296,8 @@ const SEED_UPDATES = [{ver: 'stahl-2026-10', ids: SEED_ADDED.slice(1)},   // 44 
   {ver: 'molnupiravir-2026-11-30', ids: ['molnu400'], only: ['howOpts', 'dnote']},   // cách dùng, lưu ý do bác sĩ soạn
   {ver: 'molnupiravir-2026-11-30b', ids: ['molnu400'], only: ['howOpts']},   // bác sĩ sửa cách dùng: uống 2 viên
   {ver: 'aciclovir-2026-11-30', ids: ['acic800'], only: ['dnote']},
-  {ver: 'vitamin-a-2026-12-06', ids: ['vita5000'], only: ['con', 'preg', 'lact']},   // chống chỉ định, thai, cho bú theo DTQG 3   // thêm bảng hiệu chỉnh liều theo ClCr do bác sĩ gửi
+  {ver: 'vitamin-a-2026-12-06', ids: ['vita5000'], only: ['con', 'preg', 'lact']},
+  {ver: 'aciclovir-2026-12-06', ids: ['acic800'], only: ['howOpts', 'dose', 'defDays']},   // cách dùng 5 lần/ngày, kê sẵn 5 viên × 7 ngày   // chống chỉ định, thai, cho bú theo DTQG 3   // thêm bảng hiệu chỉnh liều theo ClCr do bác sĩ gửi
   {ver: 'tuong-tac-tam-than-2026-11-09', ids: DRUGS_SEED.filter(d => PSY_EXTRA_TAGS[d.hc]).map(d => d.id), only: ['tags']}];                          // ưu tiên khuyến cáo mới hơn Stahl 2004 (LactMed, FDA/EMA, SmPC)
 const SEED_CLIN = ['tags', 'how', 'howOpts', 'dnote', 'ae', 'warn', 'pro', 'con', 'renal', 'hep', 'old', 'preg', 'lact', 'cond'];
 async function updateSeedDrugs(){
