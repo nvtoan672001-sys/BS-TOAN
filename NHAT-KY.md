@@ -321,3 +321,4 @@ Mỗi lần làm xong, thêm một mục ở **cuối file**: ngày · agent · 
 - Tự chọn thuốc: đơn có duloxetin thì bỏ venlafaxin app tự thêm (chỉ dòng chưa điền), không kê hai SNRI cùng lúc; duloxetin + mirtazapin trong trường hợp này vẫn không tự thêm olanzapin như quy tắc venlafaxin + mirtazapin 2026-11-17 (bác sĩ đặt 2026-12-09; `autoSertraline`, ui.js). Smoke test đạt, 15/15 ca đạt. Chưa commit, chưa đẩy GitHub.
 - Tự chọn trắc nghiệm: tuổi > 65 có trầm cảm (bệnh sử hoặc khám tâm thần) → thêm GDS-15, thay quy tắc 2026-11-17 cần đủ HCL-32, HAM-D, PSQI, DASS-21 (bác sĩ đặt 2026-12-09; `psyAutoPlan`). Chưa commit, chưa đẩy GitHub.
 - Methylprednisolon 16 mg: cảnh báo bệnh nền loãng xương mức 1 → 2 (bác sĩ đặt 2026-12-09); `SEED_UPDATES` `methylpred-loang-xuong-2026-12-09` (trường `cond`). Chưa commit, chưa đẩy GitHub.
+- Đã đẩy tất cả thay đổi trên lên GitHub (bác sĩ yêu cầu 2026-12-09, commit 396ca72).
