@@ -48,7 +48,7 @@ RUN = """async (c) => {
 
 
 NHAC = {'tsh': 'tsh', 'ft4': 'ft4', 'ctm': 'công thức máu', 'glu': 'glucose', 'chol': 'mỡ máu', 'ldl': 'mỡ máu', 'ast': 'men gan', 'alt': 'men gan', 'creat': 'creatinin', 'ecg': 'điện tim', 'hbsag': 'viêm gan b',
-        'bdi': 'beck', 'phq9': 'phq-9', 'hamd': 'ham-d', 'ymrs': 'ymrs', 'cssrs': 'c-ssrs', 'mdq': 'mdq', 'hcl32': 'hcl-32'}
+        'bdi': 'beck', 'phq9': 'phq-9', 'hamd': 'ham-d', 'ymrs': 'ymrs', 'cssrs': 'c-ssrs', 'mdq': 'mdq', 'hcl32': 'hcl-32', 'bhcg': 'β-hcg'}
 
 
 def so_sanh(c, r):

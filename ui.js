@@ -101,6 +101,7 @@ const LIVE = {
   rxqty: el => { const l = curV().rx.find(x => x.id === el.dataset.id); if(!l) return ''; const d = drugById(l.drugId), q = rxQty(l); return `<b>${fmtN(q.give)}</b> ${esc(d ? d.u : '')}`; },
   rxcost: el => { const l = curV().rx.find(x => x.id === el.dataset.id); return l ? money(rxCost(l)) : ''; },
   rxtotal: () => { const v = curV(); const t = (v.rx || []).reduce((a, l) => a + rxCost(l), 0); return `Tổng tiền thuốc (giá mẫu): <b>${money(t)}</b>`; },
+  rubellaNote: () => { const t = rubellaPregNote(curP(), curV()); return t ? `<div class="banner info small" style="margin-top:4px">${esc(t)}</div>` : ''; },
   dengueNote: el => { const o = curV().orders.find(x => x.id === el.dataset.id); return o && o.value === 'Dương tính' ? `<div class="banner info small" style="margin-top:4px">${esc(DENGUE_POS_NOTE)}</div>` : ''; },   // bác sĩ soạn 2026-11-30
   scale: el => { const o = curV().orders.find(x => x.id === el.dataset.id); if(!o) return ''; const r = scaleResult(o.key, o.value, curP(), curV()); return r ? chip(r.t, ['ok', 'r1', 'r2', 'r3'][r.lv]) : '<span class="small muted">Nhập tổng điểm để có kết luận.</span>'; },
   cvrisk: () => { const p = curP(), v = curV(), r = cvRisk(p, v);
@@ -387,7 +388,9 @@ function autoSertraline(p, v){
       if(noSert && (hc === 'sertralin' || hc === 'bupropion')) return;
       if(AUTO_AD_NOT.some(x => x.hc === hc && codes.some(c => x.dx.test(c)) && x.test(p, v))) return;
       // Bác sĩ đặt 2026-11-17: đã tự chọn venlafaxin VÀ mirtazapin → không tự chọn olanzapin (chưa đánh dấu đã xét, để xét lại nếu bác sĩ bỏ một trong hai)
-      if(hc === 'olanzapin' && ['venlafaxin', 'mirtazapin'].every(h => v.rx.some(l => lines.includes(l.id) && isHc(l, h)))) return;
+      // Bác sĩ đặt 2026-12-09: duloxetin thay venlafaxin (xem cuối hàm) → vẫn coi như cặp venlafaxin + mirtazapin
+      const autoHas = h => v.rx.some(l => lines.includes(l.id) && isHc(l, h));
+      if(hc === 'olanzapin' && autoHas('mirtazapin') && (autoHas('venlafaxin') || (noSert && autoHas('duloxetin')))) return;
       if(done.includes(hc)) return; done.push(hc);
       if(v.rx.some(l => isHc(l, hc))) return;
       const d = pick(id, hc); if(!d) return;
@@ -398,6 +401,12 @@ function autoSertraline(p, v){
       toast(r.full ? `${r.why}: đã tự kê ${d.n} (${[l.s, l.tr, l.c, l.t].join('-')} × ${l.days} ngày) — anh kiểm tra lại` : `${r.why}: đã tự chọn ${d.n} — anh điền liều, số ngày, cách dùng`); added = true;
     });
   });
+  // Bác sĩ đặt 2026-12-09 (ca giả lập T1N3-3): đơn có duloxetin thì bỏ venlafaxin app tự thêm (hai SNRI) — chỉ bỏ dòng bác sĩ chưa điền gì
+  if(v.rx.some(l => isHc(l, 'duloxetin'))){
+    const n0 = v.rx.length;
+    v.rx = v.rx.filter(l => !(lines.includes(l.id) && isHc(l, 'venlafaxin') && !(num(l.s) || num(l.tr) || num(l.c) || num(l.t)) && !l.how && !l.days));
+    if(v.rx.length < n0){ toast('Đã có duloxetin: bỏ venlafaxin app tự chọn (không dùng hai SNRI cùng lúc)'); added = true; }
+  }
   return added;
 }
 function nextCode(){ const n = S.patients.map(p => parseInt(String(p.code || '').replace(/\D/g, '')) || 0); return 'BN' + String(Math.max(0, ...n) + 1).padStart(4, '0'); }
@@ -674,6 +683,7 @@ function step3(p, v){
   return `<div class="card"><h3>3. Chẩn đoán</h3><div class="g2">
     <div class="dxcol">${F('Mã ICD-10 chẩn đoán chính (gõ để chọn nhanh)', I('v.dx.icd', v.dx.icd, {list: 'dlIcd', ph: 'vd. K29.7 hoặc "viêm dạ dày"'}))}${F('Chẩn đoán chính', T('v.dx.main', v.dx.main, {rows: 2}))}</div>
     <div class="dxcol">${F('Mã ICD-10 chẩn đoán phụ', I('v.dx.icd2', v.dx.icd2, {list: 'dlIcd', ph: 'vd. I10 hoặc "tăng huyết áp"'}))}${F('Chẩn đoán phụ', T('v.dx.secondary', v.dx.secondary, {rows: 2}))}</div>
+    <div class="spanall" data-live="rubellaNote"></div>
     <div class="field spanall"><label>Hướng xử trí</label><div class="row">${RAD('v.dx.disp', v.dx.disp, 'outpatient', 'Điều trị ngoại trú')}${RAD('v.dx.disp', v.dx.disp, 'admit', 'Nhập viện')}${RAD('v.dx.disp', v.dx.disp, 'refer', 'Chuyển tuyến')}</div><div data-live="referWhy"></div></div>
   </div></div>
   ${hasMental(v) ? '<div class="card"><h3>Gợi ý chẩn đoán tâm thần</h3><div data-live="dxsug"></div></div>' : ''}
@@ -1190,11 +1200,12 @@ async function loadAll(){
   await purgeDemo();
 }
 // Mẫu lời dặn bổ sung sau khi phát hành: chỉ thêm id chưa có, mỗi id đúng một lần (BS đã xoá thì không thêm lại)
-const TPL_ADDED = ['adv_psych', 'adv_viagra', 'adv_ed', 'adv_pe', 'adv_sex_f', 'adv_relax', 'adv_trazo', 'adv_sleep', 'adv_child_psy', 'adv_asd', 'adv_stutter', 'adv_cog', 'adv_behav', 'adv_flu', 'adv_dengue', 'adv_measles', 'adv_varicella', 'adv_mumps'];
+const TPL_ADDED = ['adv_psych', 'adv_viagra', 'adv_ed', 'adv_pe', 'adv_sex_f', 'adv_relax', 'adv_trazo', 'adv_sleep', 'adv_child_psy', 'adv_asd', 'adv_stutter', 'adv_cog', 'adv_behav', 'adv_flu', 'adv_dengue', 'adv_measles', 'adv_varicella', 'adv_mumps', 'adv_rubella'];
 // Sửa nội dung mẫu đã phát hành: thay đoạn `from` bằng `to` một lần (nhớ ở settings.tplUpdated); mẫu bác sĩ đã sửa đoạn đó thì giữ nguyên
 const TPL_UPDATES = [{ver: 'psych-mang-thai-2026-10-28', id: 'adv_psych', from: 'không tự ý ngừng thuốc. Báo bác sĩ', to: 'không tự ý ngừng thuốc. Tránh mang thai trong thời gian sử dụng thuốc. Báo bác sĩ'},
   {ver: 'tre-em-theo-doi-2026-11-05', id: 'adv_child_psy', from: 'hỗ trợ trẻ.', to: 'hỗ trợ trẻ.\nTheo dõi phát triển: cân nặng, chiều cao, kỹ năng ngôn ngữ, xã hội, học tập. Theo dõi đáp ứng của giáo viên, người xung quanh. Tái khám sau 2 tuần.'},
-  {ver: 'soi-mat-mieng-2026-12-06', id: 'adv_measles', from: 'tránh uống nước lạnh, ăn đồ chua cay, nhiều mỡ.', to: 'tránh uống nước lạnh, ăn đồ chua cay, nhiều mỡ. Nếu mắt chảy mủ → lau sạch bằng bông/vải sạch nhúng nước đun sôi, tra mỡ tetracyclin 3 lần/ngày × 7 ngày, che bảo vệ mắt. Rửa miệng nước muối loãng ≥ 4 lần/ngày.'}];   // bác sĩ bổ sung chăm sóc mắt, miệng
+  {ver: 'soi-mat-mieng-2026-12-06', id: 'adv_measles', from: 'tránh uống nước lạnh, ăn đồ chua cay, nhiều mỡ.', to: 'tránh uống nước lạnh, ăn đồ chua cay, nhiều mỡ. Nếu mắt chảy mủ → lau sạch bằng bông/vải sạch nhúng nước đun sôi, tra mỡ tetracyclin 3 lần/ngày × 7 ngày, che bảo vệ mắt. Rửa miệng nước muối loãng ≥ 4 lần/ngày.'},
+  {ver: 'rubella-tach-thai-2026-12-08', id: 'adv_rubella', from: 'Lưu ý: 3 tháng đầu đình chỉ thai khi đã chẩn đoán xác định; 13–18 tuần nguy cơ cao, chọc ối xét nghiệm, dương tính thì đình chỉ, âm tính tiếp tục theo dõi; > 18 tuần – nguy cơ thấp, theo dõi thai kỳ bình thường.', to: 'Nếu đang mang thai hoặc nghi có thai: khám chuyên khoa sản ngay để được xét nghiệm và tư vấn.'}];   // bác sĩ bổ sung chăm sóc mắt, miệng
 async function updateSeedTpls(){
   const done = S.settings.tplUpdated || [], todo = TPL_UPDATES.filter(u => !done.includes(u.ver));
   if(!todo.length) return;
@@ -1248,7 +1259,7 @@ const SEED_ADDED = ['gavis10',
   // Risperdal 1 mg — 2026-11-07
   'risperdal1',
   // alprazolam 0,25 mg thay 0,5 mg — 2026-11-09
-  'alpra025n', 'alpra025f', 'prozac10', 'bupro150', 'seduxen5', 'buspi5', 'stresam50', 'eszopi2', 'doxep3', 'diphen25', 'moda200', 'flib100', 'milna25', 'naltrex25', 'varen05', 'osel75', 'molnu400', 'acic800', 'vita5000'];
+  'alpra025n', 'alpra025f', 'prozac10', 'bupro150', 'seduxen5', 'buspi5', 'stresam50', 'eszopi2', 'doxep3', 'diphen25', 'moda200', 'flib100', 'milna25', 'naltrex25', 'varen05', 'osel75', 'molnu400', 'acic800', 'vita5000', 'riba200'];
 async function addNewSeedDrugs(){
   const done = S.settings.seedAdded || [], todo = SEED_ADDED.filter(id => !done.includes(id));
   if(!todo.length) return;
@@ -1303,7 +1314,8 @@ const SEED_UPDATES = [{ver: 'stahl-2026-10', ids: SEED_ADDED.slice(1)},   // 44 
   {ver: 'vitamin-a-2026-12-06', ids: ['vita5000'], only: ['con', 'preg', 'lact']},
   {ver: 'aciclovir-2026-12-06', ids: ['acic800'], only: ['howOpts', 'dose', 'defDays']},   // cách dùng 5 lần/ngày, kê sẵn 5 viên × 7 ngày   // chống chỉ định, thai, cho bú theo DTQG 3   // thêm bảng hiệu chỉnh liều theo ClCr do bác sĩ gửi
   {ver: 'tuong-tac-tam-than-2026-11-09', ids: DRUGS_SEED.filter(d => PSY_EXTRA_TAGS[d.hc]).map(d => d.id), only: ['tags']},
-  {ver: 'lercanidipin-cyp3a4-2026-12-07', ids: ['lerca10'], only: ['tags']}];                          // ưu tiên khuyến cáo mới hơn Stahl 2004 (LactMed, FDA/EMA, SmPC)
+  {ver: 'lercanidipin-cyp3a4-2026-12-07', ids: ['lerca10'], only: ['tags']},
+  {ver: 'methylpred-loang-xuong-2026-12-09', ids: ['methyl16'], only: ['cond']}];   // loãng xương: mức 1 → 2 (bác sĩ đặt 2026-12-09)                          // ưu tiên khuyến cáo mới hơn Stahl 2004 (LactMed, FDA/EMA, SmPC)
 const SEED_CLIN = ['tags', 'how', 'howOpts', 'dnote', 'ae', 'warn', 'pro', 'con', 'renal', 'hep', 'old', 'preg', 'lact', 'cond'];
 async function updateSeedDrugs(){
   const done = S.settings.seedUpdated || [], todo = SEED_UPDATES.filter(u => !done.includes(u.ver));

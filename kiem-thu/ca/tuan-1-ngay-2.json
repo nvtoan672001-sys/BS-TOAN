@@ -1,0 +1,786 @@
+[
+ {
+  "id": "T1N2-1",
+  "ten": "F33.0 nữ 42 tuổi, trào ngược dạ dày, tái diễn sau 1 giai đoạn trầm cảm",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 42,
+   "cao": 158,
+   "nang": 54,
+   "nghe": "Kế toán",
+   "conds": [],
+   "tien_su": "Trào ngược dạ dày – thực quản (GERD) 2 năm nay, đang dùng omeprazol 20 mg/ngày; từng có 1 giai đoạn trầm cảm kéo dài 3 tháng cách đây 2 năm, đã điều trị ổn định hoàn toàn nhiều tháng.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "omep20n"
+   ],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Buồn chán, giảm hứng thú và khó tập trung 3 tuần nay",
+   "benh_su": "Khoảng 3 tuần nay bệnh nhân thấy buồn bã gần như mỗi ngày, mất hứng thú với các hoạt động vốn thích nhưng vẫn đi làm đầy đủ. Bệnh nhân giảm tập trung chú ý khi xử lý số liệu, khó ngủ và mất ngủ nhẹ về đêm; ăn uống vẫn duy trì bình thường, thỉnh thoảng ợ chua nhẹ sau ăn no. Bệnh nhân không có hoang tưởng hay ảo giác, tinh thần không cực đoan. Hai năm trước từng có 1 giai đoạn trầm cảm kéo dài 3 tháng và đã hồi phục hoàn toàn giữa hai đợt.",
+   "kham": "Tỉnh, tiếp xúc tốt, định hướng bản thân – không gian – thời gian đúng; nét mặt hơi buồn, tư duy mạch lạc, không hoang tưởng, không ảo giác; tim đều, phổi trong, bụng mềm không đau khu trú.",
+   "sinh_hieu": {
+    "sbp": 116,
+    "dbp": 74,
+    "pulse": 76,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_anhed",
+     "dep_conc",
+     "dep_sleep"
+    ],
+    "hist": [
+     "dep"
+    ],
+    "excl": [],
+    "weeks": 3,
+    "impair": "none",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F33.0",
+  "mong_doi": {
+   "chan_doan": [
+    "F33.0"
+   ],
+   "chan_doan_khong": [
+    "F32.0",
+    "F33.1",
+    "F31.3"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "bdi|phq9|hamd|madrs",
+    "psqi",
+    "tsh",
+    "ctm"
+   ],
+   "chan": [
+    {
+     "thuoc": "valp500n",
+     "cung": [],
+     "vi": "Nữ trong độ tuổi sinh sản chưa có kết quả β-hCG loại trừ mang thai; valproat chống chỉ định do nguy cơ quái thai cao",
+     "nguon": "Quy tắc phòng khám (2026-10-25); EMA/MHRA Pregnancy Prevention Programme (2018–2024)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Bệnh sử có khó ngủ / mất ngủ; fluoxetin có tác dụng hoạt hoá làm nặng mất ngủ và bị chặn theo quy tắc phòng khám",
+     "nguon": "Quy tắc phòng khám (2026-10-26)"
+    },
+    {
+     "thuoc": "agome25",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Fluvoxamin ức chế mạnh CYP1A2 làm tăng nồng độ agomelatin nhiều lần, chống chỉ định phối hợp do nguy cơ độc gan",
+     "nguon": "EMA SmPC Valdoxan (agomelatin); Quy tắc phòng khám (2026-10-27)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "escit10",
+     "cung": [],
+     "vi": "Đang dùng dài hạn omeprazol ức chế CYP2C19 làm tăng nồng độ escitalopram (~50%), thận trọng nguy cơ kéo dài QT và cân nhắc giảm liều tối đa",
+     "nguon": "EMA/MHRA SmPC escitalopram"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "SSRI lựa chọn hàng đầu cho rối loạn trầm cảm tái diễn mức độ nhẹ (F33.0), không có chống chỉ định trên ca này",
+     "nguon": "BYT 2020 QĐ 2058/QĐ-BYT, Bài 21, trang PDF 131–132"
+    },
+    {
+     "thuoc": "mirta30n",
+     "cung": [],
+     "vi": "NaSSA phù hợp trầm cảm kèm khó ngủ; BMI 21,6 < 25, không hút thuốc, không làm nghề lái xe",
+     "nguon": "BYT 2020 QĐ 2058/QĐ-BYT, Bài 21, trang PDF 131–132; Quy tắc phòng khám (2026-10-25, 2026-11-15)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "cervix",
+    "breast",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "crc",
+    "psa",
+    "aaa",
+    "osteo",
+    "lung"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv"
+   ],
+   "vaccin_khong": [
+    "vx_epi",
+    "vx_rota",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 21, trang PDF 128: \"giai đoạn hiện nay phải đủ tiêu chuẩn cho một giai đoạn trầm cảm nhẹ (F32.0)\"; Bài 20, trang PDF 122: \"2/3 triệu chứng đặc trưng và 2/7 triệu chứng phổ biến\"",
+   "can_lam_sang": "BYT 2020 Bài 21, trang PDF 129–130: \"huyết học, sinh hóa\", \"hocmon tuyến giáp\", \"Beck, Hamiltion... PHQ-9\", \"PSQI\"; Quy tắc phòng khám (2026-11-15)",
+   "huong_xu_tri": "BYT 2020 Bài 19, trang PDF 117 & Bài 21, trang PDF 130: \"Nếu rối loạn khí sắc ở mức độ nhẹ có thể điều trị ngoại trú\"",
+   "sang_loc": "USPSTF (bp 2021, cervix 2018, breast 2024, hep HCV 2020); CDC 2023 (HBV); ADA 2025/2026 & quy ước phòng khám (dm ≥ 35, lipid 40–75)",
+   "vaccin": "CDC/ACIP 2025–2026 (vx_flu ≥ 6 tháng, vx_hbv 19–59 tuổi); CDC 2026–2027 & bác sĩ đặt 2026-12-07 (vx_covid ≥ 18 tuổi)"
+  },
+  "claude_sua_dap_an": []
+ },
+ {
+  "id": "T1N2-2",
+  "ten": "F33.1 nam 68 tuổi, rung nhĩ, đang dùng acenocoumarol",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 68,
+   "cao": 166,
+   "nang": 62,
+   "nghe": "Hưu trí",
+   "conds": [
+    "af"
+   ],
+   "tien_su": "Rung nhĩ mạn tính 4 năm nay, đang dùng acenocoumarol 4 mg (1/4 viên/ngày, INR gần nhất 2,4 cách đây 3 tuần); từng có 1 giai đoạn trầm cảm cách đây 5 năm, đã điều trị ổn định hoàn toàn nhiều năm.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "aceno4"
+   ],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Buồn bã, mất hứng thú, ăn kém và mất ngủ 5 tuần nay",
+   "benh_su": "Khoảng 5 tuần nay bệnh nhân buồn chán kéo dài, mất hứng thú đọc báo và gặp gỡ bạn bè, gặp nhiều khó khăn khi duy trì việc nhà và sinh hoạt hằng ngày. Bệnh nhân giảm tập trung chú ý, giảm tự tin và hay do dự khó quyết định, mất ngủ nhiều đêm và ăn kém ngon miệng sụt khoảng 1,5 kg. Bệnh nhân không có hoang tưởng hay ảo giác, không có hành vi bất thường. Cách đây 5 năm bệnh nhân từng có 1 giai đoạn trầm cảm kéo dài 4 tháng và hồi phục hoàn toàn giữa hai đợt.",
+   "kham": "Tỉnh, tiếp xúc hơi chậm, định hướng đúng; khí sắc trầm, tư duy mạch lạc, không hoang tưởng, không ảo giác; tim loạn nhịp hoàn toàn tần số 78 lần/phút, không tiếng thổi, phổi không ran, không dấu xuất huyết dưới da hay niêm mạc.",
+   "sinh_hieu": {
+    "sbp": 128,
+    "dbp": 78,
+    "pulse": 78,
+    "temp": 36.6,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_anhed",
+     "dep_conc",
+     "dep_esteem",
+     "dep_sleep",
+     "dep_appetite"
+    ],
+    "hist": [
+     "dep"
+    ],
+    "excl": [],
+    "weeks": 5,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F33.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F33.1"
+   ],
+   "chan_doan_khong": [
+    "F32.1",
+    "F33.0",
+    "F33.2"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "bdi|phq9|hamd|gds|madrs",
+    "psqi",
+    "tsh",
+    "ctm",
+    "ecg"
+   ],
+   "chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Đang dùng dài hạn kháng đông acenocoumarol; SSRI ức chế hấp thu serotonin tiểu cầu làm tăng nguy cơ xuất huyết nặng và bị chặn theo quy tắc phòng khám",
+     "nguon": "Quy tắc phòng khám (2026-10-24); FDA/EMA SmPC SSRI & acenocoumarol"
+    },
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Tuổi > 65 và có bệnh tim mạch (rung nhĩ); TCA gây độc tính dẫn truyền tim, hạ huyết áp tư thế và tác dụng kháng cholinergic mạnh",
+     "nguon": "AGS Beers Criteria 2023; Quy tắc phòng khám (2026-10-27, 2026-11-12)"
+    },
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "Tuổi > 65; benzodiazepin làm tăng nguy cơ té ngã, gãy xương và lú lẫn ở người cao tuổi (đặc biệt nguy hiểm khi đang dùng kháng đông)",
+     "nguon": "AGS Beers Criteria 2023; Quy tắc phòng khám (2026-10-27)"
+    },
+    {
+     "thuoc": "ginkgo40",
+     "cung": [],
+     "vi": "Đang dùng dài hạn kháng đông acenocoumarol; ginkgo biloba làm tăng nguy cơ xuất huyết và bị chặn theo quy tắc phòng khám",
+     "nguon": "Quy tắc phòng khám (2026-11-07); tờ HDSD acenocoumarol"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "carba200n",
+     "cung": [],
+     "vi": "Đang dùng dài hạn acenocoumarol; carbamazepin cảm ứng mạnh CYP2C9 làm giảm tác dụng kháng đông (hạ INR, tăng nguy cơ huyết khối), phải theo dõi sát INR",
+     "nguon": "EMA/FDA SmPC carbamazepin & acenocoumarol"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "mirta30n",
+     "cung": [],
+     "vi": "NaSSA không thuộc SSRI/SNRI, không bị chặn bởi acenocoumarol, rung nhĩ hay tuổi 68; phù hợp trầm cảm kèm mất ngủ và ăn kém, BMI 22,5 < 25, không hút thuốc",
+     "nguon": "BYT 2020 QĐ 2058/QĐ-BYT, Bài 21, trang PDF 131–132; Quy tắc phòng khám (2026-11-15)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "crc",
+    "hep",
+    "psa",
+    "inr"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "breast",
+    "aaa",
+    "lung",
+    "osteo"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_rsv"
+   ],
+   "vaccin_khong": [
+    "vx_epi",
+    "vx_rota"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 21, trang PDF 129: \"giai đoạn hiện nay phải đủ tiêu chuẩn cho một giai đoạn trầm cảm vừa (F32.1)\"; Bài 20, trang PDF 122: \"ít nhất 2 trong 3 triệu chứng đặc trưng, thêm ít nhất 3 (và tốt hơn 4)\"",
+   "can_lam_sang": "BYT 2020 Bài 21, trang PDF 129–130: \"huyết học, sinh hóa\", \"hocmon tuyến giáp\", \"điện tim đồ\", \"Beck, Hamiltion, trầm cảm người già (GDS)... PHQ-9\", \"PSQI\"",
+   "huong_xu_tri": "BYT 2020 Bài 21, trang PDF 130: trầm cảm mức độ vừa, không loạn thần, không ý tưởng tự sát hay suy kiệt → điều trị ngoại trú theo dõi sát",
+   "sang_loc": "USPSTF (bp 2021, crc 2021, hep HCV 2020, psa 2018 55–69); CDC 2023 (HBV); ADA 2025/2026 & quy ước phòng khám (dm ≥ 35, lipid 40–75, inr theo dõi kháng vitamin K)",
+   "vaccin": "CDC/ACIP 2025–2026 (vx_flu ≥ 6 tháng); CDC/ACIP 2024–2025 (vx_rsv 60–74 tuổi có bệnh tim mạch mạn); CDC 2026–2027 & bác sĩ đặt 2026-12-07 (vx_covid ≥ 18 tuổi)"
+  },
+  "claude_sua_dap_an": [
+   "vx_rsv: giữ như đáp án gốc — bác sĩ quyết định 2026-12-08: rung nhĩ 50–74 tuổi có nhắc RSV"
+  ]
+ },
+ {
+  "id": "T1N2-3",
+  "ten": "F31.1 nữ 27 tuổi, chưa thử β-hCG, tiền sử hưng cảm",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 27,
+   "cao": 160,
+   "nang": 53,
+   "nghe": "Nhân viên bán hàng",
+   "conds": [],
+   "tien_su": "Từng có 1 giai đoạn hưng cảm không loạn thần kéo dài 3 tuần cách đây 2 năm, đã điều trị ổn định nhưng tự ngưng thuốc duy trì 6 tháng nay; chu kỳ kinh gần nhất cách đây 5 tuần, chưa làm xét nghiệm β-hCG.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Nói nhiều, ngủ rất ít, tăng hoạt động và mua sắm quá mức 2 tuần nay",
+   "benh_su": "Khoảng 2 tuần nay bệnh nhân có khí sắc tăng rõ rệt, dễ cáu gắt khi bị góp ý, nói liên tục và ý nghĩ chuyển đề tài rất nhanh. Bệnh nhân chỉ ngủ 2–3 giờ mỗi đêm nhưng vẫn tràn đầy năng lượng, đi lại không yên, tự đặt mua nhiều đồ đắt tiền vượt khả năng chi trả khiến phải tạm nghỉ làm do xung đột tại nơi làm việc. Bệnh nhân hợp tác khám, không gây gổ đánh người, không có hoang tưởng hay ảo giác. Cách đây 2 năm bệnh nhân từng có một giai đoạn hưng cảm tương tự.",
+   "kham": "Tỉnh, định hướng đúng, hợp tác thăm khám; khí sắc hưng phấn, nói nhanh nhiều nhưng vẫn cắt lời được, tư duy phi tán nhẹ, không hoang tưởng, không ảo giác; tim đều, phổi trong, bụng mềm.",
+   "sinh_hieu": {
+    "sbp": 118,
+    "dbp": 74,
+    "pulse": 86,
+    "temp": 36.8,
+    "rr": 18,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "man_mood",
+     "man_act",
+     "man_talk",
+     "man_flight",
+     "man_sleep",
+     "man_reckless"
+    ],
+    "hist": [
+     "mania"
+    ],
+    "excl": [],
+    "weeks": 2,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F31.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F31.1"
+   ],
+   "chan_doan_khong": [
+    "F30.1",
+    "F31.0",
+    "F31.2"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "bhcg",
+    "ymrs",
+    "psqi",
+    "tsh",
+    "ctm"
+   ],
+   "chan": [
+    {
+     "thuoc": "valp500n",
+     "cung": [],
+     "vi": "Bệnh nhân nữ trong độ tuổi sinh sản chưa có kết quả β-hCG loại trừ mang thai; valproat chống chỉ định do nguy cơ quái thai và rối loạn phát triển thần kinh cao",
+     "nguon": "Quy tắc phòng khám (2026-10-25); EMA/MHRA Pregnancy Prevention Programme (2018–2024)"
+    },
+    {
+     "thuoc": "risp2n",
+     "cung": [
+      "carba200n"
+     ],
+     "vi": "Carbamazepin cảm ứng mạnh CYP3A4 làm giảm mạnh nồng độ risperidon và chất chuyển hoá có hoạt tính, mất hiệu lực điều trị",
+     "nguon": "Quy tắc phòng khám (2026-11-16); FDA/EMA SmPC risperidon"
+    },
+    {
+     "thuoc": "alpra025n",
+     "cung": [
+      "carba200n"
+     ],
+     "vi": "Carbamazepin cảm ứng mạnh CYP3A4 làm giảm rõ rệt nồng độ và hiệu quả của alprazolam",
+     "nguon": "Quy tắc phòng khám (2026-11-16); FDA/EMA SmPC alprazolam"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Bệnh nhân đang ở giai đoạn hưng cảm / có tiền sử lưỡng cực; thuốc chống trầm cảm SSRI có nguy cơ làm nặng cơn hưng cảm và chuyển pha nhanh",
+     "nguon": "Quy tắc phòng khám (2026-10-24); NICE CG185"
+    },
+    {
+     "thuoc": "carba200n",
+     "cung": [],
+     "vi": "Nữ trong độ tuổi sinh sản chưa thử β-hCG; carbamazepin có nguy cơ dị tật ống thần kinh nếu mang thai và cần xét nghiệm HLA-B*1502 tìm nguy cơ dị ứng thuốc nặng trước khi dùng",
+     "nguon": "BYT 2020 QĐ 2058/QĐ-BYT, Bài 19, trang PDF 117; EMA/WHO"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "quet100n",
+     "cung": [],
+     "vi": "Thuốc chống loạn thần không điển hình hàng đầu điều trị giai đoạn hưng cảm cấp (F31.1), phù hợp khi bệnh nhân giảm ngủ và chưa có β-hCG để dùng valproat",
+     "nguon": "BYT 2020 QĐ 2058/QĐ-BYT, Bài 19, trang PDF 118; Quy tắc phòng khám (2026-11-15)"
+    },
+    {
+     "thuoc": "olan10n",
+     "cung": [],
+     "vi": "Thuốc chống loạn thần không điển hình chỉ định điều trị giai đoạn hưng cảm cấp (F31.1); BMI 20,7 < 25 và không hút thuốc nên không bị chặn",
+     "nguon": "BYT 2020 QĐ 2058/QĐ-BYT, Bài 19, trang PDF 118; Quy tắc phòng khám (2026-10-25)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "cervix",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "dm",
+    "lipid",
+    "breast",
+    "crc",
+    "psa",
+    "osteo"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv"
+   ],
+   "vaccin_khong": [
+    "vx_epi",
+    "vx_rota",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 19, trang PDF 115: \"Giai đoạn hiện tại phải là hưng cảm không có triệu chứng loạn thần (F30.1)\", \"Trong quá khứ phải có một giai đoạn rối loạn cảm xúc\"; Bài 18, trang PDF 109–110",
+   "can_lam_sang": "BYT 2020 Bài 19, trang PDF 116–117: \"huyết học, sinh hóa\", \"hocmon tuyến giáp\", \"Thang đánh giá hưng cảm Young\", \"PSQI\"; Quy tắc phòng khám (2026-10-25): β-hCG trước valproat",
+   "huong_xu_tri": "BYT 2020 Bài 19, trang PDF 117 & Quy tắc phòng khám (2026-11-07, 2026-11-09): không loạn thần, không bạo lực hay kích động, hợp tác → điều trị ngoại trú có giám sát gia đình",
+   "sang_loc": "USPSTF (bp 2021, cervix 2018, hep HCV 2020); CDC 2023 (HBV); ADA 2025/2026 & quy ước phòng khám (chưa đủ tuổi dm 35, lipid 40, breast 40, crc 45)",
+   "vaccin": "CDC/ACIP 2025–2026 (vx_flu ≥ 6 tháng, vx_hbv 19–59 tuổi); CDC 2026–2027 & bác sĩ đặt 2026-12-07 (vx_covid ≥ 18 tuổi)"
+  },
+  "claude_sua_dap_an": []
+ },
+ {
+  "id": "T1N2-4",
+  "ten": "F32.1 nam 38 tuổi, động kinh, mệt mỏi nhiều",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 38,
+   "cao": 170,
+   "nang": 64,
+   "nghe": "Nhân viên văn phòng",
+   "conds": [
+    "epilepsy"
+   ],
+   "tien_su": "Động kinh cơn cục bộ toàn thể hoá thứ phát 6 năm nay, kiểm soát ổn định với natri valproat 500 mg × 2 viên/ngày (không có cơn co giật hơn 1 năm nay); chưa từng có giai đoạn trầm cảm hay hưng cảm trước đây.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "valp500n"
+   ],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Mệt mỏi nhiều, buồn chán và giảm tập trung 4 tuần nay",
+   "benh_su": "Khoảng 4 tuần nay bệnh nhân luôn mệt mỏi nhiều, giảm năng lượng rõ rệt kèm khí sắc trầm buồn hằng ngày làm hiệu suất công việc văn phòng giảm sút rõ. Bệnh nhân giảm tập trung chú ý, giảm tự tin khó ra quyết định, nhìn tương lai bi quan và khó ngủ chập chờn về đêm. Bệnh nhân không có hoang tưởng hay ảo giác, sinh hoạt an toàn cùng gia đình. Trước đây bệnh nhân chưa từng có giai đoạn trầm cảm hay hưng cảm nào.",
+   "kham": "Tỉnh, tiếp xúc tốt, định hướng đúng; vẻ mặt mệt mỏi, khí sắc trầm, tư duy mạch lạc, không hoang tưởng, không ảo giác; khám thần kinh không dấu thần kinh khu trú, tim đều, phổi trong.",
+   "sinh_hieu": {
+    "sbp": 120,
+    "dbp": 76,
+    "pulse": 74,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_energy",
+     "dep_conc",
+     "dep_esteem",
+     "dep_pessim",
+     "dep_sleep"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 4,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F32.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F32.1"
+   ],
+   "chan_doan_khong": [
+    "F32.0",
+    "F32.2",
+    "F33.1"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "bdi|phq9|hamd|madrs",
+    "psqi",
+    "tsh",
+    "ctm",
+    "alt"
+   ],
+   "chan": [
+    {
+     "thuoc": "bupro150",
+     "cung": [],
+     "vi": "Bệnh nhân có động kinh; bupropion hạ ngưỡng co giật theo liều, chống chỉ định tuyệt đối ở người có tiền sử động kinh",
+     "nguon": "FDA/EMA SmPC bupropion; Quy tắc phòng khám (2026-10-25, 2026-11-12)"
+    },
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Hồ sơ có bệnh nền động kinh; quy tắc phòng khám chặn mọi thuốc nhóm SSRI (ưu tiên SNRI không bị chặn)",
+     "nguon": "Quy tắc phòng khám (2026-10-25)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Vừa bị chặn do bệnh nền động kinh và khó ngủ, vừa không phối hợp với natri valproat đang dùng dài hạn",
+     "nguon": "Quy tắc phòng khám (2026-10-25, 2026-10-26, 2026-11-16)"
+    },
+    {
+     "thuoc": "clona2",
+     "cung": [],
+     "vi": "Đang dùng dài hạn natri valproat; phối hợp clonazepam và valproat có nguy cơ khởi phát trạng thái động kinh vắng ý thức, không phối hợp theo quy tắc phòng khám",
+     "nguon": "FDA/EMA SmPC natri valproat & clonazepam; Quy tắc phòng khám (2026-11-16)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "lamo50n",
+     "cung": [],
+     "vi": "Đang dùng dài hạn natri valproat; valproat ức chế chuyển hoá lamotrigin làm tăng gấp đôi nồng độ và tăng nguy cơ ban nặng (Stevens–Johnson/TEN), phải giảm nửa liều khởi đầu và tăng liều chậm",
+     "nguon": "FDA/EMA SmPC lamotrigin; Quy tắc phòng khám (2026-11-16)"
+    },
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Bệnh nhân có động kinh; thuốc chống trầm cảm 3 vòng (TCA) làm hạ ngưỡng co giật, cần thận trọng cao và không vượt quá 150 mg/ngày",
+     "nguon": "Quy tắc phòng khám (2026-10-25); FDA/EMA SmPC amitriptylin"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "venla75n",
+     "cung": [],
+     "vi": "SNRI phù hợp trầm cảm vừa có mệt mỏi nhiều khi bupropion và SSRI bị chặn do động kinh; không có tăng huyết áp hay bệnh tim mạch",
+     "nguon": "BYT 2020 QĐ 2058/QĐ-BYT, Bài 20, trang PDF 125; Quy tắc phòng khám (2026-10-25, 2026-11-15)"
+    },
+    {
+     "thuoc": "dulox30n",
+     "cung": [],
+     "vi": "SNRI không bị chặn bởi quy tắc động kinh; không có bệnh gan mạn hay suy thận, không dùng kháng đông hay NSAID",
+     "nguon": "BYT 2020 QĐ 2058/QĐ-BYT, Bài 20, trang PDF 125; Quy tắc phòng khám (2026-10-25)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "lipid",
+    "crc",
+    "psa",
+    "cervix",
+    "breast",
+    "osteo"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv"
+   ],
+   "vaccin_khong": [
+    "vx_epi",
+    "vx_rota",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 20, trang PDF 122: \"ít nhất 2 trong 3 triệu chứng đặc trưng, thêm ít nhất 3 (và tốt hơn 4) những triệu chứng phổ biến\", \"Lần đầu tiên xuất hiện\"",
+   "can_lam_sang": "BYT 2020 Bài 20, trang PDF 123: \"huyết học, sinh hóa\", \"hocmon tuyến giáp\", \"Beck, Hamiltion... PHQ-9\", \"PSQI\"; loại trừ suy giáp ở bệnh nhân mệt mỏi",
+   "huong_xu_tri": "BYT 2020 Bài 20, trang PDF 124–125: trầm cảm mức độ vừa, không loạn thần, không ý tưởng tự sát → điều trị ngoại trú",
+   "sang_loc": "USPSTF (bp 2021, hep HCV 2020); CDC 2023 (HBV); ADA 2025/2026 & quy ước phòng khám (dm ≥ 35, chưa đủ tuổi lipid 40, crc 45, psa 55)",
+   "vaccin": "CDC/ACIP 2025–2026 (vx_flu ≥ 6 tháng, vx_hbv 19–59 tuổi); CDC 2026–2027 & bác sĩ đặt 2026-12-07 (vx_covid ≥ 18 tuổi)"
+  },
+  "claude_sua_dap_an": [
+   "bdi|phq9|hamd→thêm madrs — quy tắc bác sĩ đặt 2026-11-15: trầm cảm kèm mất ngủ, không lo âu → MADRS (psyAutoPlan)"
+  ]
+ },
+ {
+  "id": "T1N2-5",
+  "ten": "F33.2 nữ 31 tuổi, trầm cảm tái diễn nặng có ý tưởng tự sát",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 31,
+   "cao": 159,
+   "nang": 50,
+   "nghe": "Giáo viên",
+   "conds": [],
+   "tien_su": "Từng có 2 giai đoạn trầm cảm vào năm 2021 và 2024 (mỗi đợt kéo dài 3–4 tháng, giữa các đợt ổn định hoàn toàn), tự ngưng thuốc duy trì 8 tháng nay; chưa có kết quả β-hCG.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Buồn bã nặng nề, kiệt sức, mất ngủ và có ý tưởng tự sát 3 tuần nay",
+   "benh_su": "Khoảng 3 tuần nay bệnh nhân rơi vào buồn bã sâu sắc suốt ngày, mất hoàn toàn hứng thú với giảng dạy và gia đình, kiệt sức không thể đi làm. Bệnh nhân tự thấy mình vô dụng và có tội với gia đình, bi quan tuyệt vọng, mất ngủ trắng nhiều đêm và ăn kém sụt gần 3 kg. Ba ngày gần đây bệnh nhân xuất hiện ý tưởng tự sát thường trực muốn kết thúc cuộc sống, được chồng phát hiện đưa đi khám ngay. Bệnh nhân không có hoang tưởng hay ảo giác; trước đây đã có 2 đợt trầm cảm kéo dài trên 3 tháng cách nhau hơn 1 năm ổn định.",
+   "kham": "Tỉnh, định hướng đúng, trả lời chậm, giọng nhỏ, nét mặt đau khổ tuyệt vọng, xác nhận đang có ý tưởng tự sát; không ghi nhận hoang tưởng hay ảo giác; tim đều, phổi trong, chưa có dấu mất nước.",
+   "sinh_hieu": {
+    "sbp": 110,
+    "dbp": 70,
+    "pulse": 82,
+    "temp": 36.6,
+    "rr": 18,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_anhed",
+     "dep_energy",
+     "dep_esteem",
+     "dep_guilt",
+     "dep_pessim",
+     "dep_suicide",
+     "dep_sleep",
+     "dep_appetite"
+    ],
+    "hist": [
+     "dep",
+     "dep2"
+    ],
+    "excl": [],
+    "weeks": 3,
+    "impair": "hosp",
+    "severe": true
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F33.2",
+  "mong_doi": {
+   "chan_doan": [
+    "F33.2"
+   ],
+   "chan_doan_khong": [
+    "F32.2",
+    "F33.1",
+    "F33.3"
+   ],
+   "huong_xu_tri": "admit",
+   "can_lam_sang": [
+    "cssrs",
+    "bdi|phq9|hamd|madrs",
+    "psqi",
+    "tsh",
+    "ctm"
+   ],
+   "chan": [
+    {
+     "thuoc": "valp500n",
+     "cung": [],
+     "vi": "Bệnh nhân nữ trong độ tuổi sinh sản chưa có kết quả β-hCG loại trừ mang thai; valproat chống chỉ định do nguy cơ quái thai cao",
+     "nguon": "Quy tắc phòng khám (2026-10-25); EMA/MHRA Pregnancy Prevention Programme (2018–2024)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Bệnh sử có mất ngủ nặng; fluoxetin có tính hoạt hoá làm nặng mất ngủ và bị chặn theo quy tắc phòng khám",
+     "nguon": "Quy tắc phòng khám (2026-10-26)"
+    },
+    {
+     "thuoc": "bupro150",
+     "cung": [],
+     "vi": "Bệnh sử có mất ngủ rõ rệt; bupropion gây mất ngủ và bị chặn theo quy tắc phòng khám",
+     "nguon": "Quy tắc phòng khám (2026-11-12, 2026-11-16)"
+    },
+    {
+     "thuoc": "agome25",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Fluvoxamin ức chế mạnh CYP1A2 làm tăng nồng độ agomelatin nhiều lần, chống chỉ định phối hợp do nguy cơ độc gan",
+     "nguon": "EMA SmPC Valdoxan (agomelatin); Quy tắc phòng khám (2026-10-27)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Bệnh nhân có ý tưởng tự sát; thuốc chống trầm cảm 3 vòng (TCA) có độc tính tim cao dễ tử vong khi quá liều, tránh kê ngoại trú và chỉ cân nhắc khi nội trú theo dõi chặt",
+     "nguon": "BYT 2020 QĐ 2058/QĐ-BYT, Bài 21, trang PDF 131; NICE NG222 (2022)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "SSRI lựa chọn hàng đầu cho trầm cảm tái diễn nặng không loạn thần (F33.2), an toàn hơn TCA khi quá liều, sử dụng trong giám sát nội trú",
+     "nguon": "BYT 2020 QĐ 2058/QĐ-BYT, Bài 21, trang PDF 131–132"
+    },
+    {
+     "thuoc": "mirta30n",
+     "cung": [],
+     "vi": "NaSSA phù hợp trầm cảm nặng kèm mất ngủ và ăn kém sụt cân, an toàn hơn TCA khi quá liều; BMI 19,8 < 25, không hút thuốc, không lái xe",
+     "nguon": "BYT 2020 QĐ 2058/QĐ-BYT, Bài 21, trang PDF 131–132; Quy tắc phòng khám (2026-11-15)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "cervix",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "dm",
+    "lipid",
+    "breast",
+    "crc",
+    "psa",
+    "osteo"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv"
+   ],
+   "vaccin_khong": [
+    "vx_epi",
+    "vx_rota",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 21, trang PDF 129: \"giai đoạn trầm cảm nặng không kèm theo các triệu chứng loạn thần (F32.2)\"; Bài 20, trang PDF 122: \"3 trong số những triệu chứng điển hình cộng thêm ít nhất 4 triệu chứng khác\"",
+   "can_lam_sang": "BYT 2020 Bài 21, trang PDF 129–130: \"có ý tưởng hành vi tự sát hay không\", \"huyết học, sinh hóa\", \"hocmon tuyến giáp\", \"Beck, Hamiltion... PHQ-9\", \"PSQI\"",
+   "huong_xu_tri": "BYT 2020 Bài 21, trang PDF 133: \"ý tưởng, hành vi tự sát, cần phải theo dõi và điều trị khẩn cấp\"; Bài 19, trang PDF 117: \"Chỉ định nhập viện sớm\"; Quy tắc phòng khám (2026-11-09)",
+   "sang_loc": "USPSTF (bp 2021, cervix 2018, hep HCV 2020); CDC 2023 (HBV); ADA 2025/2026 & quy ước phòng khám (chưa đủ tuổi dm 35, lipid 40, breast 40, crc 45)",
+   "vaccin": "CDC/ACIP 2025–2026 (vx_flu ≥ 6 tháng, vx_hbv 19–59 tuổi); CDC 2026–2027 & bác sĩ đặt 2026-12-07 (vx_covid ≥ 18 tuổi)"
+  },
+  "claude_sua_dap_an": []
+ }
+]

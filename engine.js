@@ -313,12 +313,19 @@ function ctxOf(p, v){
   const longTags = new Set(); longMeds.forEach(m => m.tags.forEach(t => longTags.add(t)));
   return {age: a, sex: p.sex, conds, renal, egfr: renal ? renal.egfr : null, longMeds, longTags, allergies: p.allergies || [], allergyText: p.allergyText || '', bmi};
 }
+// Rubella và thai kỳ: ghi chú chỉ bác sĩ thấy ở bước 3 (bác sĩ soạn 2026-12-07, tách khỏi lời dặn in 2026-12-08) — nữ, chẩn đoán B06.x, O35.3 hoặc O98.5
+const RUBELLA_PREG_NOTE = 'Rubella ở phụ nữ mang thai (chỉ bác sĩ thấy, không in): 3 tháng đầu đình chỉ thai khi đã chẩn đoán xác định; 13–18 tuần nguy cơ cao, chọc ối xét nghiệm, dương tính thì đình chỉ, âm tính tiếp tục theo dõi; > 18 tuần – nguy cơ thấp, theo dõi thai kỳ bình thường.';
+function rubellaPregNote(p, v){ return p && v && p.sex !== 'Nam' && dxCodes(v).some(c => /^(B06|O35\.3|O98\.5)/.test(c)) ? RUBELLA_PREG_NOTE : ''; }
 // Tự tích "Nhập viện" (bác sĩ đặt 2026-11-09): bệnh sử ghi ý tưởng tự hại, tự gây thương tích, tự sát, kích động (bỏ câu phủ định cách ≤ 4 từ) — ưu tiên hơn chuyển tuyến
+// Phủ định chỉ xét trong cùng một câu (cắt ở . ; ! ? xuống dòng) — "Không sốt. Tiêu chảy 3 lần" vẫn tính có tiêu chảy (ca giả lập ngày 3, 2026-12-09).
+// saysNotNeg (tự sát, nhập viện, sốt…) cắt thêm ở dấu phẩy: "Không muốn sống, ý tưởng tự sát" trước đây bị coi là phủ định → không tự tích nhập viện.
+const negSentences = (text, comma) => String(text || '').split(comma ? /[.,;!?\r\n]+/ : /[.;!?\r\n]+/).map(s => ' ' + norm(s).replace(/[^a-z0-9]+/g, ' ') + ' ');
 function saysNotNeg(text, kw){
-  const t = ' ' + norm(text || '').replace(/[^a-z0-9]+/g, ' ') + ' ';
-  let i = t.indexOf(' ' + kw + ' ');
-  while(i >= 0){ if(!/\b(khong|ko|chua|het|phu nhan)\b(\s+\w+){0,4}\s*$/.test(t.slice(Math.max(0, i - 40), i))) return true; i = t.indexOf(' ' + kw + ' ', i + 1); }
-  return false;
+  return negSentences(text, true).some(t => {
+    let i = t.indexOf(' ' + kw + ' ');
+    while(i >= 0){ if(!/\b(khong|ko|chua|het|phu nhan)\b(\s+\w+){0,4}\s*$/.test(t.slice(Math.max(0, i - 40), i))) return true; i = t.indexOf(' ' + kw + ' ', i + 1); }
+    return false;
+  });
 }
 // Sốt → tự chọn cận lâm sàng (bác sĩ đặt 2026-11-29): lý do khám hoặc bệnh sử có "sốt" (bỏ câu phủ định, bỏ "sốt ruột")
 const FEVER_LABS = ['ctm', 'na', 'k', 'cl', 'ure', 'ast', 'alt', 'creat', 'crp', 'rt_covid', 'rt_flu', 'xq_nguc'];   // + X-quang ngực thẳng (bác sĩ bổ sung 2026-11-29)
@@ -485,11 +492,15 @@ const LONG_KW = {
 };
 const LONG_KW_LABEL = {nsaid: 'NSAID', anticoag: 'thuốc kháng đông', antiplatelet: 'thuốc chống kết tập tiểu cầu (kể cả aspirin)', sympathomimetic: 'thuốc cường giao cảm'};
 // Có nhắc tới triệu chứng nhưng KHÔNG đứng sau từ phủ định gần đó ("không buồn nôn", "chưa tiêu chảy")
+// Phủ định lan qua liệt kê "hay / hoặc" trong cùng câu, ≤ 6 từ, không qua từ đối lập: "không buồn nôn hay tiêu chảy" = không có tiêu chảy
+// (ca giả lập ngày 3, 2026-12-09; PGV-012 — Claude thu hẹp bản sửa của Antigravity: không lan qua dấu phẩy / "và" cho an toàn)
+const NEG_NEAR = /\b(khong|ko|chua|het)\b(\s+\w+){0,2}\s*$/, NEG_LIST = /\b(khong|ko|chua|het)(\s+(co|bi|con))?(\s+(?!(?:nhung|tuy|song|co|bi|con|thi|lai|ma)\b)\w+){1,5}\s+(hay|hoac)\s*$/;
 function mentionsSymptom(text, kw){
-  const t = ' ' + norm(text || '').replace(/[^a-z0-9]+/g, ' ') + ' ';
-  let i = t.indexOf(' ' + kw + ' ');
-  while(i >= 0){ const before = t.slice(Math.max(0, i - 20), i); if(!/\b(khong|ko|chua|het)\b(\s+\w+){0,2}\s*$/.test(before)) return true; i = t.indexOf(' ' + kw + ' ', i + 1); }
-  return false;
+  return negSentences(text).some(t => {
+    let i = t.indexOf(' ' + kw + ' ');
+    while(i >= 0){ const b = t.slice(0, i); if(!NEG_NEAR.test(b.slice(-20)) && !NEG_LIST.test(b.slice(-60))) return true; i = t.indexOf(' ' + kw + ' ', i + 1); }
+    return false;
+  });
 }
 // Mã ICD của lượt khám: chẩn đoán chính (v.dx.icd) và chẩn đoán phụ (v.dx.icd2)
 function dxCodes(v){ const d = (v && v.dx) || {}; return [d.icd, d.icd2].map(x => String(x || '').trim().split(' ')[0]).filter(Boolean); }
@@ -1244,6 +1255,24 @@ function drugBlockReasons(p, v, d, ctx, line){
   if(((d.tags || []).includes('aspirin') || /aspirin|acetylsalicylic/.test(norm((d.hc || '') + ' ' + (d.n || '')))) && v && dxCodes(v).some(c => /^B05/i.test(c))){
     const age = ageOf(p, v.date); if(age != null && age < 18) out.push(`aspirin: sởi ở trẻ ${age} tuổi (< 18)`);
   }
+  // Ribavirin (bác sĩ đặt 2026-12-07): bệnh mạch vành, rối loạn nhịp, suy tim, xơ gan (ô / chữ tiền sử / ICD), mang thai, CrCl < 50 (chưa có CrCl thì dùng eGFR),
+  // thiếu máu (chữ tiền sử, ICD D50–D64, hemoglobin mới nhất thấp theo ngưỡng WHO). "Thiếu máu cơ tim / não / cục bộ…" không tính là thiếu máu
+  if(norm(d.hc || '').includes('ribavirin')){
+    const r = [], note = p.condNote || '', cs = (ctx || ctxOf(p, v)).conds, say = k => saysNotNeg(note, k), rn = renalOf(p), pr = pregnancyReason(p, v, ctx);
+    if(cs.has('cvd') || ['benh mach vanh', 'dau that nguc', 'thieu mau co tim', 'nhoi mau co tim', 'dat stent'].some(say)) r.push('tiền sử bệnh mạch vành');
+    if(cs.has('af') || ['roi loan nhip', 'rung nhi', 'ngoai tam thu'].some(say)) r.push('tiền sử rối loạn nhịp');
+    if(cs.has('heart_failure') || say('suy tim')) r.push('tiền sử suy tim');
+    if(cs.has('liver') || say('xo gan')) r.push('tiền sử xơ gan / bệnh gan mạn');
+    if(pr) r.push('đang mang thai: ' + pr);
+    if(rn && rn.crcl != null && rn.crcl < 50) r.push(`CrCl ≈ ${fmtN(rn.crcl)} mL/phút (< 50)`);
+    else if(rn && rn.crcl == null && rn.egfr != null && rn.egfr < 50) r.push(`eGFR ≈ ${fmtN(rn.egfr)} (< 50; chưa có CrCl)`);
+    const an = norm(note).replace(/thieu mau (cuc bo )?(co tim|nao|cuc bo|mac treo|chi|ruot)/g, ' '), vs = (p.visits || []).filter(x => !v.date || !x.date || x.date <= v.date);
+    const hb = vs.concat(vs.includes(v) ? [] : [v]).sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).map(x => num(((x.orders || []).find(o => o.key === 'ctm' && num(o.value) != null) || {}).value)).find(x => x != null);
+    const age = ageOf(p, v.date), low = age != null && age < 5 ? 110 : age != null && age < 12 ? 115 : age != null && age < 15 ? 120 : p.sex === 'Nam' ? 130 : 120;
+    if(['thieu mau', 'thalassemia', 'tan mau bam sinh', 'hong cau hinh liem', 'hong cau liem'].some(k => saysNotNeg(an, k)) || vs.concat([v]).some(x => dxCodes(x).some(c => /^D(5\d|6[0-4])/.test(c)))) r.push('tiền sử thiếu máu');
+    else if(hb != null && hb < low) r.push(`thiếu máu: hemoglobin ${fmtN(hb)} g/L (< ${low})`);
+    if(r.length) out.push('ribavirin: ' + r.join('; '));
+  }
   // Molnupiravir (bác sĩ đặt 2026-11-29): < 18 tuổi, mang thai
   if(norm(d.hc || '').includes('molnupiravir')){
     const r = [], age = ageOf(p, v && v.date), pr = pregnancyReason(p, v, ctx);
@@ -1666,6 +1695,9 @@ function checkAll(p, v, entries){
       const half = halfDoseReasons(p, v, e.drug, ctx);
       if(e.drug.dnote) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — chỉnh liều`, m: e.drug.dnote, lines: [e.id]});
       if(norm(e.drug.hc || '').includes('oseltamivir')){ const od = oseltamivirDose(p, v); if(od) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — liều theo tuổi, cân nặng`, m: od, lines: [e.id]}); }
+      // Carbamazepin mới kê → nhắc HLA-B*1502 (BYT 2020 Bài 18–19, mục 3.3.4); đã dùng dài hạn thì không nhắc (PGV-010, 2026-12-08)
+      if(norm(e.drug.hc || '').includes('carbamazepin') && !ents.some(x => x.src !== 'rx' && /carbamazepin|tegretol/.test(norm(((x.drug && x.drug.hc) || '') + ' ' + (x.name || '')))))
+        items.push({lv: 2, kind: 'Thận trọng (BYT 2020)', title: `${e.name} — xét nghiệm HLA-B*1502`, m: 'Xét nghiệm gen HLA-B*1502 trước khi dùng carbamazepin vì nguy cơ dị ứng thuốc nặng (BYT 2020, Bài 18–19).', lines: [e.id]});
       if(isBzd(e.drug) && v.kind !== 'old' && num(e.line && e.line.days) > BZD_MAX_DAYS) items.push({lv: 3, kind: 'Quy tắc phòng khám', title: `${e.name} — số ngày`, m: `Benzodiazepin không kê quá ${BZD_MAX_DAYS} ngày (đang ${fmtN(num(e.line.days))} ngày).`, lines: [e.id]});
       if(norm(e.drug.hc || '').includes('risperidon')){   // bác sĩ đặt 2026-11-07: xơ gan, bệnh thận mạn → cảnh báo giảm liều
         const pc = p.conds || [], sy = k => mentionsSymptom(p.condNote || '', k), why = [];
@@ -1842,9 +1874,9 @@ function psyAutoPlan(v, p){
   if(grp(['sud'])) addK(['ciwa'].concat(DASS, ['audit', 'fager']), 'nghiện rượu / thuốc lá (khám tâm thần)');
   if(hMan || (mMan && (mAnx || mDep || mSlp))) addK(DASS.concat(['hcl32', 'psqi', 'ymrs']), 'triệu chứng hưng cảm');   // YMRS: bác sĩ thêm 2026-11-15
   if(['tu sat', 'tu tu'].some(say) || sx.has('dep_suicide')) addK(['cssrs'], 'ý tưởng / hành vi tự sát');
-  // Bác sĩ đặt 2026-11-17: đã tự chọn đủ HCL-32, HAM-D, PSQI, DASS-21 (trầm cảm, lo âu, stress) VÀ tuổi > 65 → thêm GDS-15
+  // Tuổi > 65 có trầm cảm (bệnh sử hoặc khám tâm thần) → thêm GDS-15 (bác sĩ đặt 2026-12-09; thay quy tắc 2026-11-17 chỉ thêm khi đủ HCL-32, HAM-D, PSQI, DASS-21)
   const age = p ? ageOf(p, v.date || todayISO()) : null;
-  if(age != null && age > 65 && ['hcl32', 'hamd', 'psqi'].concat(DASS).every(k => keys.includes(k))) addK(['gds'], `người cao tuổi (${age} tuổi)`);
+  if(age != null && age > 65 && dep) addK(['gds'], `người cao tuổi có trầm cảm (${age} tuổi)`);
   return {keys, why};
 }
 
@@ -2682,8 +2714,16 @@ function psyDx(p, v){
     if(missingLab.length) todo.push(`Xét nghiệm thường quy còn thiếu: ${missingLab.join(', ')} (BYT 2020, Bài 18–21).`);
     const depScales = ['phq9', 'hamd', 'madrs', 'bdi', 'zung_d', 'dass_d', 'hads_d', 'gds', 'epds'];
     if(depLv && !depScales.some(k => ordKeys.has(k))) todo.push('Làm một thang đánh giá trầm cảm (Beck, PHQ-9, HAM-D) (BYT 2020, Bài 19–21).');
-    if(manSx && !ordKeys.has('ymrs')) todo.push('Làm thang đánh giá hưng cảm Young (YMRS) (BYT 2020, Bài 18–19).');
+    // Lưỡng cực (tiền sử hưng cảm / hưng cảm nhẹ / hỗn hợp, hoặc gợi ý F31) cũng nhắc YMRS — BYT 2020 Bài 19 mục 3.3.3 (PGV-012, 2026-12-09)
+    const bpYmrs = hist.has('mania') || hist.has('hypomania') || hist.has('mixed') || out.some(s => String(s.code || '').startsWith('F31'));
+    if((manSx || bpYmrs) && !ordKeys.has('ymrs')) todo.push(`Làm thang đánh giá hưng cảm Young (YMRS) (BYT 2020, ${manSx ? 'Bài 18–19' : 'Bài 19'}).`);
     if(depLv && !ordKeys.has('cssrs') && !sx.has('dep_suicide')) todo.push('Đánh giá nguy cơ tự sát (hỏi trực tiếp, C-SSRS) (BYT 2020, Bài 19–21).');
+    // Nữ 15–49 tuổi, thể bệnh app chọn valproat, chưa thử β-hCG → nhắc (quy tắc valproat bác sĩ đặt 2026-10-25; ca giả lập ngày 2, PGV-010)
+    const age = p && p.sex === 'Nữ' ? ageOf(p, d) : null;
+    if(age != null && age >= 15 && age <= 49 && (manSx || c.mix || out.some(s => /^F31\.[345]/.test(s.code || ''))) && !ordKeys.has('bhcg') && !pregnancyReason(p, v)){
+      const r = bhcgLatest(p, v), bhcgRecent = r && (r.current || (v.date && r.date && daysBetween(r.date, v.date) <= 7));
+      if(!bhcgRecent) todo.push('Thử β-hCG trước khi dùng valproat, carbamazepin (quy tắc phòng khám).');
+    }
   }
   // --- Đối chiếu ICD-11 (ICD11_MAP + ghi chú tính từ bảng kiểm) ---
   const vw2 = num(((v.vitals || {}).weight)) ?? num(p.weight), vh2 = num(((v.vitals || {}).height)) ?? num(p.height), bmi2 = bmiOf(vw2, vh2);
