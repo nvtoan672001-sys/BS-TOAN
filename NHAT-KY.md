@@ -324,3 +324,4 @@ Mỗi lần làm xong, thêm một mục ở **cuối file**: ngày · agent · 
 - Đã đẩy tất cả thay đổi trên lên GitHub (bác sĩ yêu cầu 2026-12-09, commit 396ca72).
 - [Claude + Antigravity] Ca giả lập ngày 4 (2026-12-10; PGV-013, PGV-014) 5/5 đạt: `psyDx` nhắc xét nghiệm theo dõi điều trị khi không có giai đoạn hiện tại mà đang dùng thuốc chống trầm cảm / chỉnh khí sắc / chống loạn thần (CTM 1 tháng; men gan, creatinin, điện tim, glucose, mỡ máu 3 tháng — BYT 2020 Bài 19–21); F41.2 nhắc CTM, điện tim (Bài 23); bảng kiểm lo âu `gad_*` cũng nhắc TSH; sàng lọc `mood` từ 12 tuổi (USPSTF 2022). `chay_ca.py` gọi thêm `autoCogOrders`, `autoF33Orders`. 20/20 ca đạt, smoke test đạt. Chưa commit, chưa đẩy GitHub.
 - Tự chọn thuốc (`autoSertraline`, ui.js): hoạt chất đã có trong thuốc dài hạn (danh mục hoặc tên ghi tay) thì không tự thêm vào đơn (bác sĩ đặt 2026-12-10). Chưa commit, chưa đẩy GitHub.
+- Đã đẩy lên GitHub (bác sĩ yêu cầu 2026-12-10, commit 12dd802).
