@@ -2692,7 +2692,7 @@ function psyDx(p, v){
   const mdq = orderNum(v, 'mdq'), hcl = orderNum(v, 'hcl32');
   if((mdq != null && mdq >= 7) || (hcl != null && hcl >= 14)) alerts.push({lv: 2, t: 'Sàng lọc lưỡng cực dương tính', m: `${mdq != null && mdq >= 7 ? `MDQ = ${fmtN(mdq)} ` : ''}${hcl != null && hcl >= 14 ? `HCL-32 = ${fmtN(hcl)}` : ''} — khai thác kỹ tiền sử hưng cảm / hưng cảm nhẹ.`});
   const tsh = (v.orders || []).find(x => x.key === 'tsh'), tv = tsh ? num(tsh.value) : null;
-  if(mood || anxSx.length){
+  if(mood || anxSx.length || gadAny){   // gadAny: bảng kiểm lo âu lan toả ICD-10 (gad_*) — PGV-014
     if(!tsh) todo.push('Xét nghiệm hormon tuyến giáp (TSH, FT4) để loại trừ suy giáp / cường giáp.');
     else if((tv != null && (tv < 0.4 || tv > 4)) || ['Cao', 'Thấp', 'BTh'].includes(tsh.flag)) alerts.push({lv: 2, t: 'TSH bất thường', m: 'Cần loại trừ rối loạn khí sắc / lo âu do bệnh tuyến giáp trước khi kết luận.'});
     if(manSx || c.psy) todo.push('Xét nghiệm nước tiểu tìm ma túy (loại trừ rối loạn do chất).');
@@ -2723,6 +2723,23 @@ function psyDx(p, v){
     if(age != null && age >= 15 && age <= 49 && (manSx || c.mix || out.some(s => /^F31\.[345]/.test(s.code || ''))) && !ordKeys.has('bhcg') && !pregnancyReason(p, v)){
       const r = bhcgLatest(p, v), bhcgRecent = r && (r.current || (v.date && r.date && daysBetween(r.date, v.date) <= 7));
       if(!bhcgRecent) todo.push('Thử β-hCG trước khi dùng valproat, carbamazepin (quy tắc phòng khám).');
+    }
+  }
+  // Không có giai đoạn hiện tại (thuyên giảm) mà đang dùng thuốc chống trầm cảm / chỉnh khí sắc / chống loạn thần → xét nghiệm theo dõi điều trị
+  // (BYT 2020 Bài 19 mục 3.3.4, Bài 20 mục 3.1.6, Bài 21 mục 3.1.5); F41.2 → công thức máu, điện tim (Bài 23 mục 3.1.2). Ca giả lập ngày 4, PGV-014 (2026-12-10)
+  if(!mood){
+    const ordKeys = new Set((v.orders || []).map(x => x.key)), d = v.date || todayISO();
+    const recent = (k, days) => ((p && p.visits) || []).some(x => x !== v && x.date && x.date <= d && daysBetween(x.date, d) < days && (x.orders || []).some(o => o.key === k && o.value != null && String(o.value).trim()));
+    const hasLab = (keys, days) => keys.some(k => ordKeys.has(k) || recent(k, days));
+    const hasPsyMed = ctxOf(p, v).longMeds.some(m => { const cls = String(m.cls || (m.drug && m.drug.cls) || ''); return isAntidep(m.drug) || cls.startsWith('Chỉnh khí sắc') || cls.includes('Chống loạn thần'); });
+    if(hasPsyMed){
+      const miss90 = [[['ast', 'alt'], 'men gan'], [['creat'], 'creatinin'], [['ecg'], 'điện tim'], [['glu'], 'glucose'], [['chol'], 'mỡ máu']].filter(([ks]) => !hasLab(ks, 90)).map(([, l]) => l);
+      const parts = (hasLab(['ctm'], 30) ? [] : ['công thức máu (1 tháng/lần)']).concat(miss90.length ? [`${miss90.join(', ')} (3 tháng/lần)`] : []);
+      if(parts.length) todo.push(`Xét nghiệm theo dõi điều trị còn thiếu: ${parts.join('; ')} (BYT 2020, Bài 19–21, theo dõi điều trị).`);
+    }
+    if(out.some(s => s.code === 'F41.2')){
+      const f412 = [['ctm', 'công thức máu'], ['ecg', 'điện tim']].filter(([k]) => !hasLab([k], 90)).map(([, l]) => l);
+      if(f412.length) todo.push(`Xét nghiệm còn thiếu: ${f412.join(', ')} (BYT 2020, Bài 23).`);
     }
   }
   // --- Đối chiếu ICD-11 (ICD11_MAP + ghi chú tính từ bảng kiểm) ---

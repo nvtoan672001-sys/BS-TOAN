@@ -24,6 +24,7 @@ Không bao giờ: đọc / gửi `du-lieu/`, dùng `--dangerously-skip-permissio
 | 1 | PGV-005 (ca), PGV-006 (sửa app) | 2026-12-07 | Lần đầu 32 điểm lệch → app sửa 2 chỗ (nhắc cận lâm sàng / thang điểm theo BYT 2020; chẹn kênh calci × clarithromycin, carbamazepin), đáp án sửa phần còn lại (lý do ở `claude_sua_dap_an` trong file ca) → 5/5 đạt |
 | 2 | PGV-009 (ca), PGV-010 (sửa app) | 2026-12-08 | Lần đầu 2/5 ca đạt, 4 điểm lệch → app thêm 2 lời nhắc (β-hCG ở nữ 15–49 tuổi hưng cảm / lưỡng cực; HLA-B*1502 khi mới kê carbamazepin), nhắc RSV khi có rung nhĩ (bác sĩ đặt), đáp án sửa 1 chỗ (lý do ở `claude_sua_dap_an`) → 5/5 đạt |
 | 3 | PGV-011 (ca), PGV-012 (sửa app) | 2026-12-09 | Lần đầu 2/5 ca đạt, 13 điểm lệch → app sửa 2 chỗ (phủ định "không buồn nôn hay tiêu chảy" bị hiểu là có tiêu chảy → chặn nhầm SSRI/SNRI, valproat; nhắc YMRS ở lưỡng cực — BYT 2020 Bài 19; smoke test lộ thêm lỗi cũ "Không muốn sống, ý tưởng tự sát" không tự tích nhập viện → sửa), đáp án sửa phần còn lại (lý do ở `claude_sua_dap_an`) → 5/5 đạt; 15/15 ca 3 ngày đạt |
+| 4 | PGV-013 (ca), PGV-014 (sửa app) | 2026-12-10 | Lần đầu 1/5 ca đạt, 15 điểm lệch → bộ chấm gọi thêm `autoF33Orders` (quy tắc tái khám theo tiền sử chưa từng được chấm); app nhắc xét nghiệm theo dõi điều trị khi thuyên giảm đang dùng thuốc tâm thần (BYT 2020 Bài 19–21), F41.2 nhắc TSH / CTM / điện tim (Bài 23), sàng lọc trầm cảm từ 12 tuổi (USPSTF 2022); đáp án sửa 1 chỗ → 5/5 đạt; 20/20 ca 4 ngày đạt |
 
 ## Câu hỏi đang chờ bác sĩ (không tự sửa, không hỏi lại mỗi ngày)
 1. ĐÃ XONG 2026-12-07: bác sĩ chọn ngừng tự kê olanzapin ở trầm cảm nhẹ không loạn thần (F32.0, F33.0).
@@ -34,6 +35,8 @@ Không bao giờ: đọc / gửi `du-lieu/`, dùng `--dangerously-skip-permissio
 6. ĐÃ XONG 2026-12-09: đơn tự chọn có duloxetin → bỏ venlafaxin tự chọn (bác sĩ chọn); vẫn không tự thêm olanzapin như cặp venlafaxin + mirtazapin.
 7. ĐÃ XONG 2026-12-09: người > 65 tuổi có trầm cảm (bệnh sử hoặc khám tâm thần) → tự thêm GDS-15.
 8. ĐÃ XONG 2026-12-09: methylprednisolon ở người loãng xương nâng lên mức 2 "Thận trọng".
+9. ĐÃ XONG 2026-12-10: bác sĩ giữ như hiện tại — Prozac 10 mg vẫn chặn < 18 tuổi, app vẫn tự kê sertralin ở trầm cảm < 18 tuổi.
+10. ĐÃ XONG 2026-12-10: hoạt chất đã có trong thuốc dài hạn → app không tự thêm vào đơn.
 
 ## Bài học chấm ca
 - Thuốc app không được tự kê: ghi `mong_doi.tu_ke_khong: ["id"]` (Claude thêm sau khi bác sĩ quyết định).
@@ -43,3 +46,4 @@ Không bao giờ: đọc / gửi `du-lieu/`, dùng `--dangerously-skip-permissio
 - Thêm lời nhắc mới ở "Nên làm thêm" thì thêm khoá vào bảng `NHAC` trong `chay_ca.py`.
 - Ca có mãn kinh: ghi `nguy_co.menopause: true` (ô "Đã mãn kinh"); app không đọc chữ "mãn kinh" ở tiền sử. Thêm vào phiếu ngày sau.
 - Bản sửa phủ định của Antigravity cần soát an toàn: không để phủ định lan qua dấu phẩy với từ khoá tự sát / nhập viện.
+- Bộ chấm phải gọi đủ các hàm tự chọn chạy lúc tạo lượt khám (`autoCogOrders`, `autoF33Orders`) — thêm hàm tự động mới ở ui.js thì thêm vào `chay_ca.py`.

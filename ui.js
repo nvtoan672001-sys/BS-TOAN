@@ -366,6 +366,8 @@ function autoSertraline(p, v){
   let added = false;
   const isHc = (l, hc) => { const x = drugById(l.drugId); return x && norm(x.hc || '').includes(hc); };
   const pick = (id, hc) => S.drugs.find(x => x.id === id && !x.off) || S.drugs.find(x => !x.off && norm(x.hc || '').includes(hc));
+  // Bác sĩ đặt 2026-12-10: hoạt chất đã có trong thuốc dài hạn (danh mục hoặc tên ghi tay) → không tự thêm vào đơn
+  const longHas = hc => ctxOf(p, v).longMeds.some(m => norm(((m.drug && m.drug.hc) || '') + ' ' + (m.name || '')).includes(hc));
   // Bác sĩ đặt 2026-11-15: F32 / F33 + bệnh sử mệt mỏi / giảm năng lượng mà bupropion bị chống chỉ định (quy tắc chặn kê) → chỉ chọn venlafaxin, không chọn sertralin
   const dep = codes.some(c => /^F3[23]/i.test(c)), fatigue = dep && hpiSays(['met moi', 'giam nang luong'])(p, v);
   const bup = fatigue && pick('bupro150', 'bupropion'), bupBlocked = !!bup && (pairBlockReasons(p, v, bup).length + drugBlockReasons(p, v, bup).length) > 0;
@@ -375,7 +377,7 @@ function autoSertraline(p, v){
     v.rx = v.rx.filter(l => !(lines.includes(l.id) && isHc(l, 'sertralin') && !(num(l.s) || num(l.tr) || num(l.c) || num(l.t)) && !l.how && !l.days));
     if(!done.includes('venlafaxin')){ done.push('venlafaxin');
       const d = pick('venla75n', 'venlafaxin');
-      if(d && !v.rx.some(l => isHc(l, 'venlafaxin'))){
+      if(d && !v.rx.some(l => isHc(l, 'venlafaxin')) && !longHas('venlafaxin')){
         const blk = pairBlockReasons(p, v, d).concat(drugBlockReasons(p, v, d));
         if(blk.length) toast(`Trầm cảm kèm mệt mỏi (bupropion chống chỉ định) — chưa tự chọn ${d.n} vì: ${blk[0]}`);
         else { const l = {id: uid('r'), drugId: d.id, s: 0, tr: 0, c: 0, t: 0, days: null, how: '', note: ''}; v.rx.push(l); lines.push(l.id); toast(`Trầm cảm kèm mệt mỏi, bupropion chống chỉ định: đã tự chọn ${d.n} — anh điền liều, số ngày, cách dùng`); added = true; }
@@ -392,7 +394,7 @@ function autoSertraline(p, v){
       const autoHas = h => v.rx.some(l => lines.includes(l.id) && isHc(l, h));
       if(hc === 'olanzapin' && autoHas('mirtazapin') && (autoHas('venlafaxin') || (noSert && autoHas('duloxetin')))) return;
       if(done.includes(hc)) return; done.push(hc);
-      if(v.rx.some(l => isHc(l, hc))) return;
+      if(v.rx.some(l => isHc(l, hc)) || longHas(hc)) return;
       const d = pick(id, hc); if(!d) return;
       const blk = pairBlockReasons(p, v, d).concat(drugBlockReasons(p, v, d));
       if(blk.length){ toast(`${r.why} — chưa tự chọn ${d.n} vì: ${blk[0]}`); return; }

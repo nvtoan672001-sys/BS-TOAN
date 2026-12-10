@@ -32,6 +32,7 @@ RUN = """async (c) => {
   delete p.renalManual; delete p.bodyFat; if(P.egfr) p.renalManual = {egfr: P.egfr, date: T};
   const v = newVisitObj(p, 'clinic'); p.visits.push(v); S.patients = S.patients.filter(x => x.id !== p.id).concat([p]); S.view = {name: 'visit', pid: p.id, vid: v.id, step: 1};
   v.vitals = {...v.vitals, ...(K.sinh_hieu || {})}; v.orders = (K.ket_qua || []).map((r, i) => { const l = LABS.find(x => x[1] === r.key) || ['', r.key, r.key, '', '', 't']; return {id: 'o' + i, key: r.key, name: l[2], unit: l[3], ref: l[4], type: l[5], value: String(r.value), flag: '', note: ''}; });
+  autoCogOrders(p, v); autoF33Orders(p, v);   // như khi bấm "+ Lượt khám mới" (ui.js): tự chọn theo tiền sử
   v.reason = K.ly_do || ''; afterChange('v.reason'); v.hpi = K.benh_su || ''; afterChange('v.hpi'); v.exam = K.kham || ''; afterChange('v.exam');
   v.mental = {sx: [], hist: [], excl: [], weeks: null, impair: '', ...(K.mental || {})}; afterChange('v.mental.sx');
   const dx = psyDx(p, v), gy = dx.sugs.map(s => ({ma: s.code, du: s.ok, thieu: s.miss, ghi_chu: s.note || ''}));

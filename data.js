@@ -2718,7 +2718,7 @@ const SCREEN = [
   {id:'hcc', t:'Ung thư gan (siêu âm ± AFP)', every:6, when:c=>c.has('hbv') || c.has('liver'), how:'Viêm gan B mạn, xơ gan: mỗi 6 tháng.'},
   {id:'aaa', t:'Phình động mạch chủ bụng (siêu âm)', every:0, when:c=>c.sex==='Nam' && c.age>=65 && c.age<=75 && c.smoke!=='never', how:'Nam 65–75 tuổi từng hút thuốc: siêu âm 1 lần.'},
   {id:'psa', t:'Thảo luận xét nghiệm PSA', every:24, when:c=>c.sex==='Nam' && c.age>=55 && c.age<=69, how:'Nam 55–69 tuổi: quyết định cùng bệnh nhân sau khi tư vấn lợi/hại.'},
-  {id:'mood', t:'Sàng lọc trầm cảm / lo âu (PHQ-9, GAD-7)', every:12, when:c=>c.age>=18, how:'Người trưởng thành: định kỳ, nhất là khi có bệnh mạn tính.'},
+  {id:'mood', t:'Sàng lọc trầm cảm / lo âu (PHQ-9, GAD-7)', every:12, when:c=>c.age>=12, how:'Người trưởng thành: định kỳ, nhất là khi có bệnh mạn tính. 12–17 tuổi: sàng lọc trầm cảm (PHQ-9 bản vị thành niên), lo âu (USPSTF 2022).'},
   // Bác sĩ đặt 2026-11-06
   {id:'cog', t:'Rối loạn nhận thức (Mini-Cog, MMSE, MoCA, test vẽ đồng hồ)', every:6, when:c=>!c.has('dementia') && ((c.age>=65 && c.memory) || c.stroke || c.has('parkinson') || c.has('diabetes') || (c.has('depression') && c.age>=60)), how:'≥ 65 tuổi có than phiền trí nhớ (tự bản thân hoặc người nhà), sau đột quỵ, bệnh Parkinson, đái tháo đường lâu năm, trầm cảm khởi phát muộn.'},
   {id:'kidney', t:'Theo dõi thận (creatinin/eGFR + ACR niệu)', every:12, everyFn:c=>c.has('ckd')?6:12, when:c=>c.has('diabetes')||c.has('htn')||c.has('ckd'), how:'ĐTĐ, THA: mỗi năm; bệnh thận mạn G3: 3–6 tháng/lần.'},

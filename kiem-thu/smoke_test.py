@@ -2058,6 +2058,13 @@ def main():
                 v.orders = []; v.mental = {sx: ['man_mood', 'man_act', 'man_talk', 'man_flight'], hist: [], excl: [], weeks: 2, impair: 'marked'}; return {a, n, b, c: psyDx(p, v).todo.join(' | ')}; }""")
             assert all(x in r['a'] for x in ['công thức máu', 'điện tim', 'Beck', 'C-SSRS']) and 'YMRS' not in r['a'] and r['n'] == 0, r
             assert not any(x in r['b'] for x in ['thường quy', 'Beck', 'C-SSRS']) and 'YMRS' in r['c'] and 'Beck' not in r['c'], r
+            # Ca giả lập tuần 1 ngày 4 (2026-12-10, PGV-014): thuyên giảm + thuốc tâm thần dài hạn → xét nghiệm theo dõi điều trị; F41.2 → CTM, điện tim; gad_* → TSH
+            r = pg.evaluate("""() => { const P = JSON.parse(JSON.stringify(curP())), V = JSON.parse(JSON.stringify(curV()));
+                const t = (meds, sx, orders) => { const p = {...P, conds: [], condNote: '', meds, visits: []}, v = {...V, hpi: '', reason: '', orders: orders || [], mental: {sx, hist: [], excl: [], weeks: 6, impair: 'none'}}; return psyDx(p, v).todo.join(' | '); };
+                const VAL = [{id: 'm1', drugId: 'valp500n'}];
+                return [t(VAL, []), t(VAL, [], [{key: 'ctm', value: ''}]), t([], []), t(VAL, ['dep_mood', 'dep_anhed', 'dep_conc', 'dep_esteem']), t([], ['gad_1', 'gad_3'])]; }""")
+            assert all(x in r[0] for x in ['theo dõi điều trị', 'công thức máu', 'men gan', 'creatinin', 'điện tim', 'glucose', 'mỡ máu']), r[0]
+            assert 'theo dõi điều trị' in r[1] and 'công thức máu' not in r[1] and 'theo dõi điều trị' not in r[2] and 'theo dõi điều trị' not in r[3] and 'TSH' in r[4], r
             # Ca giả lập tuần 1 ngày 3 (2026-12-09, PGV-012): phủ định lan qua "hay / hoặc", không qua câu khác / từ đối lập; saysNotNeg cắt câu; YMRS ở lưỡng cực
             r = pg.evaluate("""() => { const T = ['không buồn nôn hay tiêu chảy', 'Không có triệu chứng loạn thần, không buồn nôn hay tiêu chảy.', 'không sốt, không buồn nôn hoặc tiêu chảy', 'không có buồn nôn hay tiêu chảy', 'không tiêu chảy', 'chưa tiêu chảy', 'hết tiêu chảy',
                 'không buồn nôn nhưng có tiêu chảy', 'không sốt. Tiêu chảy 3 lần/ngày', 'tiêu chảy 2 ngày', 'không đau bụng, bị tiêu chảy'];
