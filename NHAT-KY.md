@@ -338,3 +338,4 @@ Mỗi lần làm xong, thêm một mục ở **cuối file**: ngày · agent · 
 - Người lái xe (ô nghề nghiệp) → chặn thuốc ngủ nhóm Z và mọi benzodiazepin (bác sĩ đặt 2026-12-14; `drugBlockReasons`). Chưa commit, chưa đẩy GitHub.
 - Benzodiazepin × ám ảnh nghi thức (F42 / ocd_*), hoảng sợ (F41.0, F40.01 / pan_*), PTSD (F43.1 / ptsd_*) → `checkAll` cảnh báo mức 2 (bác sĩ đặt 2026-12-14; NICE CG113, VA/DoD 2023). Chưa commit, chưa đẩy GitHub.
 - TCA × ý tưởng / hành vi tự sát, tự hại (ô `dep_suicide` hoặc bệnh sử, `saysNotNeg`) → chặn (bác sĩ đặt 2026-12-14; `drugBlockReasons`). 55/55 ca đạt, smoke test đạt. Chưa commit, chưa đẩy GitHub.
+- Đã đẩy lên GitHub (bác sĩ yêu cầu 2026-12-14, commit d1e2081).
