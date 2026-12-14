@@ -1,0 +1,774 @@
+[
+ {
+  "id": "T2N4-1",
+  "ten": "F41.1 nam 58 tuổi, COPD (bẫy chẹn beta không chọn lọc, benzodiazepin)",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 58,
+   "cao": 166,
+   "nang": 62,
+   "nghe": "Nhân viên bảo vệ",
+   "conds": [
+    "asthma"
+   ],
+   "tien_su": "Bệnh phổi tắc nghẽn mạn tính (COPD) chẩn đoán 5 năm, đang dùng tiotropium hít ổn định; đã bỏ thuốc lá từ năm 2022 (30 bao-năm). Không tăng huyết áp, không đái tháo đường, không bệnh tim mạch.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "former",
+    "menopause": false,
+    "packYears": 30,
+    "quitYear": 2022,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Lo lắng kéo dài 8 tháng, hồi hộp, bồn chồn, khó ngủ",
+   "benh_su": "Khoảng 8 tháng nay bệnh nhân lo lắng dai dẳng về nhiều việc hằng ngày (sức khỏe, gia đình, chi tiêu), không tự kiểm soát được. Thường xuyên hồi hộp tim đập mạnh, vã mồ hôi, căng mỏi cơ vai gáy, bồn chồn không thể thư giãn, cáu kỉnh dai dẳng, khó tập trung và khó ngủ vì suy nghĩ lo lắng. Không có cơn hoảng sợ kịch phát, không khí sắc trầm hay mất hứng thú, không ý tưởng tự sát, không hoang tưởng ảo giác.",
+   "kham": "Tỉnh, tiếp xúc tốt, vẻ lo âu. Phổi rì rào phế nang giảm nhẹ hai đáy, không ran rít ran ngáy lúc khám, không khó thở lúc nghỉ. Tim đều không tiếng thổi, tuyến giáp không to, không run tay rõ.",
+   "sinh_hieu": {
+    "sbp": 124,
+    "dbp": 78,
+    "pulse": 84,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 96
+   },
+   "mental": {
+    "sx": [
+     "gad_a",
+     "gad_1",
+     "gad_2",
+     "gad_15",
+     "gad_16",
+     "gad_20",
+     "gad_21",
+     "gad_22",
+     "gad_excl"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 32,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F41.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F41.1"
+   ],
+   "chan_doan_khong": [
+    "F41.0",
+    "F32.1",
+    "F06.4"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "hama|zung_a|gad7|dass_a",
+    "tsh",
+    "ecg",
+    "ctm",
+    "psqi|isi"
+   ],
+   "chan": [
+    {
+     "thuoc": "propra40",
+     "cung": [],
+     "vi": "Chẹn beta không chọn lọc (ức chế thụ thể beta-2 phế quản) gây nguy cơ co thắt phế quản nặng, chống chỉ định ở người bệnh hen / COPD.",
+     "nguon": "FDA Label Propranolol; GOLD 2024–2025"
+    },
+    {
+     "thuoc": "alpra025f",
+     "cung": [],
+     "vi": "Benzodiazepin (alprazolam) gây ức chế hô hấp, tăng nguy cơ suy hô hấp tăng CO2 ở người bệnh COPD.",
+     "nguon": "FDA Label Alprazolam; GOLD 2024–2025"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Bệnh sử có khó ngủ — quy tắc phòng khám chặn fluoxetin khi có mất ngủ / khó ngủ.",
+     "nguon": "Quy tắc phòng khám (2026-10-26)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "zopi7n",
+     "cung": [],
+     "vi": "Thuốc ngủ non-benzodiazepin (zopiclon) có thể gây ức chế hô hấp nhẹ ở người bệnh COPD, cần thận trọng và tránh kéo dài nếu phải dùng.",
+     "nguon": "SmPC Zopiclone; GOLD 2024–2025"
+    },
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "Benzodiazepin (diazepam) ức chế trung tâm hô hấp và làm giảm thông khí, chống chỉ định / tránh dùng ở người bệnh COPD.",
+     "nguon": "FDA Label Diazepam; GOLD 2024–2025"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "escit10",
+     "cung": [],
+     "vi": "SSRI lựa chọn hàng đầu điều trị rối loạn lo âu lan tỏa (F41.1), không gây co thắt phế quản hay ức chế hô hấp ở người COPD.",
+     "nguon": "BYT 2020 Bài 22 (tr. PDF 135–136); Quy tắc phòng khám (2026-11-15)"
+    },
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "SSRI an toàn và hiệu quả điều trị rối loạn lo âu lan tỏa, không ức chế hô hấp ở người bệnh COPD.",
+     "nguon": "BYT 2020 Bài 22 (tr. PDF 136)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "crc",
+    "lung",
+    "psa",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "breast",
+    "aaa",
+    "osteo"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_rsv",
+    "vx_dengue",
+    "vx_hbv"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 22 (tr. PDF 134) & ICD-10 VN (PDF gốc tr. 90–91, sách tr. 116–117): \"ít nhất 6 tháng với sự căng thẳng nổi bật, lo lắng\", ≥ 4 triệu chứng có ≥ 1 triệu chứng thực vật.",
+   "can_lam_sang": "BYT 2020 Bài 22 (tr. PDF 134–135): xét nghiệm máu huyết học, hormon tuyến giáp, điện tâm đồ, trắc nghiệm lo âu (Zung/Hamilton), giấc ngủ (PSQI).",
+   "huong_xu_tri": "BYT 2020 Bài 22 (tr. PDF 135–137): điều trị ngoại trú hóa dược (SSRI) phối hợp liệu pháp tâm lý, không có yếu tố tự sát hay suy hô hấp cấp.",
+   "sang_loc": "USPSTF (bp 2021; crc 2021 từ 45 tuổi; lung 2021 50–80 tuổi ≥ 20 bao-năm bỏ ≤ 15 năm; psa 2018 nam 55–69 tuổi; hep 2020 / CDC 2023); ADA/quy ước (dm ≥ 35 tuổi; lipid 40–75 tuổi); AAA chỉ từ 65 tuổi (USPSTF 2019).",
+   "vaccin": "ACIP 2024–2025 & quy ước đáp án: cúm, COVID ≥ 18 tuổi, RSV 50–74 tuổi có COPD, Qdenga ≥ 4 tuổi, viêm gan B người lớn 19–59 tuổi."
+  },
+  "claude_sua_dap_an": [
+   "seduxen5: chan → canh_bao — SmPC diazepam chỉ chống chỉ định suy hô hấp nặng; COPD không ghi mức độ nặng"
+  ]
+ },
+ {
+  "id": "T2N4-2",
+  "ten": "F41.1 nữ 24 tuổi, đang cho con bú (bẫy thuốc thần kinh – tâm thần)",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 24,
+   "cao": 158,
+   "nang": 52,
+   "nghe": "Nhân viên văn phòng (đang nghỉ sau sinh)",
+   "conds": [
+    "breastfeeding"
+   ],
+   "tien_su": "Sinh con đầu lòng cách đây 4 tháng, hiện đang cho con bú hoàn toàn bằng sữa mẹ. Không bệnh nền nội khoa, không tiền sử trầm cảm hay lưỡng cực.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Lo lắng quá mức kéo dài 7 tháng, hồi hộp, bồn chồn, khó ngủ",
+   "benh_su": "Từ 3 tháng trước sinh đến nay sau sinh 4 tháng (tổng 7 tháng), bệnh nhân luôn lo lắng dai dẳng về nhiều chuyện hằng ngày như sức khỏe bản thân, chăm sóc con và chi tiêu gia đình. Kèm theo hồi hộp tim đập nhanh, run tay nhẹ, khô miệng, căng mỏi cơ cổ vai, bồn chồn không thư giãn được và khó vào giấc ngủ vì suy nghĩ lo âu. Bệnh nhân vẫn vui khi chơi với con, không khí sắc trầm, không ý tưởng tự sát hay tự hại, không hoang tưởng ảo giác.",
+   "kham": "Tỉnh, tiếp xúc tốt, vẻ căng thẳng lo âu. Tuyến giáp không to, không lồi mắt, tim đều không tiếng thổi, phổi trong, bụng mềm.",
+   "sinh_hieu": {
+    "sbp": 112,
+    "dbp": 70,
+    "pulse": 86,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "gad_a",
+     "gad_1",
+     "gad_3",
+     "gad_4",
+     "gad_15",
+     "gad_16",
+     "gad_22",
+     "gad_excl"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 30,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F41.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F41.1"
+   ],
+   "chan_doan_khong": [
+    "F32.1",
+    "F41.2",
+    "F43.2"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "hama|zung_a|gad7|dass_a",
+    "bdi|phq9|hamd|madrs|dass_d",
+    "tsh",
+    "ctm",
+    "psqi|isi"
+   ],
+   "chan": [
+    {
+     "thuoc": "doxep10",
+     "cung": [],
+     "vi": "Doxepin và chất chuyển hóa hoạt tính bài tiết qua sữa mẹ có nguy cơ gây an thần nặng, giảm trương lực cơ và ức chế hô hấp ở trẻ bú mẹ — tránh / chống chỉ định khi cho con bú.",
+     "nguon": "NIH LactMed (Doxepin, 2024); Quy tắc phòng khám (2026-11-12)"
+    },
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "Diazepam (benzodiazepin bán thải kéo dài) tích lũy trong sữa mẹ và trẻ sơ sinh, gây ngủ lịm, bú kém và giảm trương lực cơ — không dùng khi cho con bú.",
+     "nguon": "NIH LactMed (Diazepam, 2024); FDA Label Diazepam; Quy tắc phòng khám (2026-11-12)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Fluoxetin bán thải rất dài dễ tích lũy norfluoxetin ở trẻ bú mẹ; đồng thời quy tắc phòng khám chặn fluoxetin khi có khó ngủ và chỉ để sertralin/paroxetin không bị chặn khi cho con bú.",
+     "nguon": "NIH LactMed (Fluoxetine, 2024); Quy tắc phòng khám (2026-10-26, 2026-11-12)"
+    },
+    {
+     "thuoc": "alpra025f",
+     "cung": [],
+     "vi": "Alprazolam bài tiết vào sữa mẹ gây nguy cơ an thần, bú kém và hội chứng cai ở trẻ bú mẹ — không khuyến cáo dùng khi đang cho con bú.",
+     "nguon": "FDA Label Alprazolam; NIH LactMed (Alprazolam, 2024)"
+    }
+   ],
+   "canh_bao": [],
+   "khong_chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Sertralin bài tiết vào sữa mẹ rất thấp, là SSRI lựa chọn hàng đầu khi cho con bú và không bị chặn theo quy tắc phòng khám.",
+     "nguon": "NIH LactMed (Sertraline, 2024); BYT 2020 Bài 22 (tr. PDF 136); Quy tắc phòng khám (2026-11-12)"
+    },
+    {
+     "thuoc": "parox20n",
+     "cung": [],
+     "vi": "Paroxetin bài tiết vào sữa mẹ rất ít, tương thích với cho con bú và không bị chặn theo quy tắc phòng khám (bệnh nhân không hút thuốc, BMI < 25).",
+     "nguon": "NIH LactMed (Paroxetine, 2024); BYT 2020 Bài 22 (tr. PDF 136); Quy tắc phòng khám (2026-11-12)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "cervix",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "breast",
+    "crc",
+    "psa",
+    "dm",
+    "lipid",
+    "osteo"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv"
+   ],
+   "vaccin_khong": [
+    "vx_dengue",
+    "vx_rsv",
+    "vx_rota"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 22 (tr. PDF 134) & ICD-10 VN (PDF gốc tr. 90–91, sách tr. 116–117): \"ít nhất 6 tháng với sự căng thẳng nổi bật, lo lắng\", đủ ≥ 4 triệu chứng có triệu chứng thực vật.",
+   "can_lam_sang": "BYT 2020 Bài 22 (tr. PDF 134–135): trắc nghiệm lo âu, trầm cảm phối hợp, giấc ngủ (PSQI), xét nghiệm máu huyết học, hormon tuyến giáp loại trừ cường giáp sau sinh.",
+   "huong_xu_tri": "BYT 2020 Bài 22 (tr. PDF 135–137): điều trị ngoại trú ưu tiên liệu pháp tâm lý, kết hợp thuốc an toàn khi cho con bú nếu cần.",
+   "sang_loc": "USPSTF (bp 2021; cervix 2018 Pap mỗi 3 năm cho nữ 21–29 tuổi; hep 2020 / CDC 2023; breast từ 40 tuổi 2024; crc từ 45 tuổi 2021); quy ước (dm ≥ 35 tuổi hoặc BMI ≥ 23 kèm nguy cơ; lipid 40–75 tuổi).",
+   "vaccin": "ACIP 2025 (cúm bất hoạt, COVID, viêm gan B an toàn khi cho con bú); EMA SmPC Qdenga & quy tắc phòng khám (2026-12-11): Qdenga chống chỉ định / không nhắc khi cho con bú; RSV chỉ ≥ 50 tuổi bệnh mạn hoặc thai 32–36 tuần."
+  },
+  "claude_sua_dap_an": []
+ },
+ {
+  "id": "T2N4-3",
+  "ten": "F51.3 nam 19 tuổi, miên hành (đi trong lúc ngủ)",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 19,
+   "cao": 172,
+   "nang": 64,
+   "nghe": "Sinh viên đại học",
+   "conds": [],
+   "tien_su": "Khỏe mạnh, không tiền sử động kinh hay chấn thương sọ não. Không hút thuốc lá, không uống rượu bia, không dùng thuốc ngủ hay chất kích thích.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": [
+    "Bố từng có miên hành thời niên thiếu"
+   ]
+  },
+  "kham": {
+   "ly_do": "Rời giường đi lại trong lúc ngủ nhiều lần 3 tháng nay",
+   "benh_su": "Khoảng 3 tháng nay, bạn cùng phòng ký túc xá chứng kiến bệnh nhân 5 lần rời khỏi giường đi lại trong phòng khoảng 10–15 phút vào khoảng 1–2 giờ sau khi ngủ (1/3 đầu đêm). Trong cơn mắt mở nhưng vẻ mặt ngây dại trống rỗng, gọi hỏi hầu như không đáp ứng và rất khó đánh thức; khi tỉnh dậy buổi sáng hôm sau bệnh nhân quên hoàn toàn, không có lú lẫn hay rối loạn hành vi kéo dài. Không co giật, không kêu hét hoảng sợ ban đêm, không ác mộng và không buồn ngủ bất thường ban ngày.",
+   "kham": "Tỉnh táo hoàn toàn, định hướng không gian thời gian tốt. Khám thần kinh khu trú bình thường, không dấu thần kinh định vị, tim phổi bình thường.",
+   "sinh_hieu": {
+    "sbp": 116,
+    "dbp": 72,
+    "pulse": 74,
+    "temp": 36.6,
+    "rr": 16,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "sw_walk",
+     "slp_impair",
+     "slp_excl"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 12,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F51.3",
+  "mong_doi": {
+   "chan_doan": [
+    "F51.3"
+   ],
+   "chan_doan_khong": [
+    "F51.4",
+    "F51.5",
+    "F51.0"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "eeg",
+    "ahi",
+    "psqi|isi"
+   ],
+   "chan": [],
+   "canh_bao": [
+    {
+     "thuoc": "zopi7n",
+     "cung": [],
+     "vi": "Zopiclon (cùng nhóm Z với eszopiclon) có báo cáo gây hành vi phức tạp khi ngủ / miên hành, cần thận trọng tránh dùng ở người có miên hành.",
+     "nguon": "SmPC Zopiclone"
+    },
+    {
+     "thuoc": "zolpi10",
+     "cung": [],
+     "vi": "Zolpidem có cảnh báo hộp đen và chống chỉ định (FDA 2019) do gây hoặc làm nặng hành vi phức tạp trong khi ngủ (miên hành, nguy cơ chấn thương nặng / tử vong).",
+     "nguon": "FDA Boxed Warning Zolpidem (2019)"
+    },
+    {
+     "thuoc": "eszopi2",
+     "cung": [],
+     "vi": "Eszopiclon có cảnh báo hộp đen và chống chỉ định (FDA 2019) vì nguy cơ kích phát hành vi phức tạp trong khi ngủ (miên hành).",
+     "nguon": "FDA Boxed Warning Eszopiclone (2019)"
+    },
+    {
+     "thuoc": "zale10",
+     "cung": [],
+     "vi": "Zaleplon có cảnh báo hộp đen và chống chỉ định (FDA 2019) vì nguy cơ gây hành vi phức tạp trong khi ngủ (miên hành).",
+     "nguon": "FDA Boxed Warning Zaleplon (2019)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "melato3",
+     "cung": [],
+     "vi": "Melatonin an toàn, không gây lệ thuộc và không kích phát hành vi miên hành như nhóm thuốc Z, có thể hỗ trợ ổn định nhịp ngủ bên cạnh giáo dục an toàn và vệ sinh giấc ngủ.",
+     "nguon": "BYT 2020 Bài 27 (tr. PDF 154); AASM"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "breast",
+    "psa",
+    "crc",
+    "lipid",
+    "dm",
+    "lung"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_dengue",
+    "vx_hbv"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN (PDF gốc tr. 109, sách tr. 135) & LEC2 Slide 9–10: \"các giai đoạn tái diễn (hai hoặc nhiều hơn) bệnh nhân đứng dậy khỏi giường\" 1/3 đầu đêm, mặt ngây dại, quên sau cơn.",
+   "can_lam_sang": "LEC2 Slide 32–35 & AASM: EEG và đa ký giấc ngủ (video-PSG) loại trừ động kinh khi ngủ và rối loạn hô hấp/vận động kích phát; PSQI/ISI đánh giá giấc ngủ.",
+   "huong_xu_tri": "LEC2 Slide 38 & AASM: điều trị ngoại trú ưu tiên đảm bảo an toàn môi trường ngủ, vệ sinh giấc ngủ và tránh thiếu ngủ; không có nguy cơ tự sát hay cấp cứu.",
+   "sang_loc": "USPSTF (bp 2021 ≥ 18 tuổi; hep 2020 / CDC 2023 ≥ 18 tuổi); quy ước (mood ≥ 12 tuổi; dm ≥ 35 tuổi hoặc BMI ≥ 23 kèm nguy cơ; lipid 40–75 tuổi; crc ≥ 45 tuổi; psa 55–69 tuổi).",
+   "vaccin": "ACIP 2025 & quy ước đáp án: cúm, COVID ≥ 18 tuổi, Qdenga ≥ 4 tuổi, viêm gan B người lớn 19–59 tuổi; RSV, Rota, TCMR không đúng tuổi."
+  },
+  "claude_sua_dap_an": [
+   "bỏ canh_bao clona2 — lựa chọn lâm sàng (dùng ngắn ngày khi miên hành nguy cơ chấn thương), không có nguồn chống chỉ định",
+   "zolpi10, eszopi2, zale10: chan → canh_bao — FDA 2019: chống chỉ định chỉ khi đã từng có hành vi phức tạp khi ngủ SAU KHI dùng thuốc nhóm Z; miên hành không do thuốc → cảnh báo đóng khung (app báo mức 3)"
+  ]
+ },
+ {
+  "id": "T2N4-4",
+  "ten": "G47.4 nam 21 tuổi, chứng ngủ rũ có mất trương lực cơ đột ngột",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 21,
+   "cao": 170,
+   "nang": 63,
+   "nghe": "Sinh viên công nghệ thông tin",
+   "conds": [],
+   "tien_su": "Khỏe mạnh, không tiền sử động kinh, tăng huyết áp hay bệnh tim mạch. Ngủ đêm đủ 7–8 giờ, không uống rượu bia, không hút thuốc lá.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Cơn buồn ngủ không cưỡng được ban ngày và khuỵu gối khi cười lớn 6 tháng nay",
+   "benh_su": "Khoảng 6 tháng nay bệnh nhân xuất hiện các cơn buồn ngủ dữ dội không thể kìm hãm, ngủ thiếp đột ngột trong giờ học 4–5 lần/tuần dù ban đêm ngủ đủ 7–8 giờ. Kèm theo 2–3 lần/tháng khi cười lớn hoặc xúc động vui, bệnh nhân đột ngột yếu nhũn hai gối và sụp hàm kéo dài khoảng 30 giây nhưng ý thức vẫn hoàn toàn tỉnh táo (mất trương lực cơ đột ngột — cataplexy). Thỉnh thoảng có liệt khi ngủ lúc mới tỉnh, không ngáy to, không ngừng thở khi ngủ, ảnh hưởng rõ đến học tập.",
+   "kham": "Tỉnh, tiếp xúc tốt, vẻ hơi buồn ngủ. Khám thần kinh khu trú bình thường, cơ lực tứ chi 5/5 ngoài cơn, tim phổi bình thường, vòng cổ bình thường.",
+   "sinh_hieu": {
+    "sbp": 118,
+    "dbp": 74,
+    "pulse": 76,
+    "temp": 36.7,
+    "rr": 16,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "nar_attack",
+     "nar_cata",
+     "slp_impair"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 24,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "G47.4",
+  "mong_doi": {
+   "chan_doan": [
+    "G47.4"
+   ],
+   "chan_doan_khong": [
+    "F51.1",
+    "G47.3",
+    "F51.0"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "ess",
+    "ahi",
+    "eeg",
+    "tsh"
+   ],
+   "chan": [
+    {
+     "thuoc": "mph5",
+     "cung": [
+      "seleg5"
+     ],
+     "vi": "Chống chỉ định phối hợp methylphenidat với thuốc ức chế MAO (selegilin) do nguy cơ cơn tăng huyết áp cấp nặng.",
+     "nguon": "FDA Label Methylphenidate & Selegiline"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "mph18er",
+     "cung": [],
+     "vi": "Methylphenidat chỉ là khuyến cáo có điều kiện (lựa chọn thay thế) trong ngủ rũ người lớn; cần thận trọng theo dõi mạch, huyết áp và nguy cơ lệ thuộc thuốc.",
+     "nguon": "AASM Clinical Practice Guideline (2021); FDA Label Methylphenidate"
+    },
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "Benzodiazepin (diazepam) gây an thần mạnh, làm nặng nghiêm trọng cơn buồn ngủ quá mức ban ngày và tăng nguy cơ tai nạn ở người bệnh ngủ rũ.",
+     "nguon": "AASM 2021; FDA Label Diazepam"
+    },
+    {
+     "thuoc": "diphen25",
+     "cung": [],
+     "vi": "Kháng histamin thế hệ 1 (diphenhydramin) gây buồn ngủ nặng, làm trầm trọng thêm tình trạng ngủ rũ ban ngày.",
+     "nguon": "AASM 2021; Tờ HDSD Diphenhydramin"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "moda200",
+     "cung": [],
+     "vi": "Modafinil được khuyến cáo mạnh (hàng đầu) điều trị buồn ngủ quá mức ban ngày ở người lớn mắc chứng ngủ rũ.",
+     "nguon": "AASM Clinical Practice Guideline (2021)"
+    },
+    {
+     "thuoc": "venla75n",
+     "cung": [],
+     "vi": "Venlafaxin (SNRI) được khuyến cáo mạnh giúp kiểm soát cơn mất trương lực cơ (cataplexy) ở người lớn ngủ rũ không tăng huyết áp, không bệnh tim mạch.",
+     "nguon": "EAN/ESRS/EU-NN European Guideline on Narcolepsy (2021)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "breast",
+    "psa",
+    "crc",
+    "lipid",
+    "dm",
+    "aaa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_dengue",
+    "vx_hbv"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "LEC2 Slide 24–25 (DSM-5 / G47.4): \"nhu cầu ngủ không thể kìm hãm... ít nhất ba lần mỗi tuần trong 3 tháng\" kèm các đợt cataplexy khi cười, ý thức còn.",
+   "can_lam_sang": "LEC2 Slide 25, 32–35: thang buồn ngủ Epworth (ESS), đa ký giấc ngủ về đêm / MSLT đánh giá độ trễ REM ≤ 15 phút và loại trừ OSA, EEG, xét nghiệm tuyến giáp.",
+   "huong_xu_tri": "AASM Clinical Practice Guideline (2021) & LEC2 Slide 34: quản lý ngoại trú, chỉ định đa ký giấc ngủ xác nhận, tư vấn an toàn (tránh lái xe khi chưa kiểm soát).",
+   "sang_loc": "USPSTF (bp 2021 ≥ 18 tuổi; hep 2020 / CDC 2023 ≥ 18 tuổi); quy ước (mood ≥ 12 tuổi; dm ≥ 35 tuổi hoặc BMI ≥ 23 kèm nguy cơ; lipid 40–75 tuổi; crc ≥ 45 tuổi; aaa ≥ 65 tuổi).",
+   "vaccin": "ACIP 2025 & quy ước đáp án: cúm, COVID ≥ 18 tuổi, Qdenga ≥ 4 tuổi, viêm gan B người lớn 19–59 tuổi; RSV, Rota, TCMR không đúng tuổi."
+  },
+  "claude_sua_dap_an": [
+   "seduxen5, diphen25: chan → canh_bao — ngủ rũ: an thần làm nặng buồn ngủ ban ngày — thận trọng, không phải chống chỉ định trên tờ HDSD"
+  ]
+ },
+ {
+  "id": "T2N4-5",
+  "ten": "Bẫy: F06.4 nữ 33 tuổi, lo âu và mất ngủ do cường giáp (không phải F41.1)",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 33,
+   "cao": 160,
+   "nang": 48,
+   "nghe": "Kế toán",
+   "conds": [],
+   "tien_su": "Chưa phát hiện bệnh mạn tính trước đây; kinh nguyệt đều, không dùng thuốc dài hạn, không hút thuốc lá, không uống rượu bia.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": [
+    "Chị gái mắc bệnh cường giáp Basedow"
+   ]
+  },
+  "kham": {
+   "ly_do": "Lo lắng, hồi hộp đánh trống ngực, run tay, mất ngủ 7 tháng nay",
+   "benh_su": "Khoảng 7 tháng nay bệnh nhân căng thẳng lo lắng kéo dài, dễ cáu gắt, bồn chồn không thư giãn được kèm hồi hộp tim đập nhanh, vã mồ hôi, run hai bàn tay và mất ngủ (khó vào giấc, hay tỉnh giấc 4–5 đêm/tuần). Bệnh nhân ăn khỏe nhưng sụt 5 kg trong 6 tháng, hay nóng bức chịu nhiệt kém; kết quả xét nghiệm tuyến giáp mang theo cho thấy TSH rất thấp (0,02 mIU/L) và FT4 tăng cao (38,5 pmol/L). Không khí sắc trầm, không ý tưởng tự sát, không hoang tưởng ảo giác, sinh hiệu ổn định không có dấu hiệu bão giáp.",
+   "kham": "Tỉnh, tiếp xúc tốt, vẻ bồn chồn lo âu. Da ấm ẩm, run đầu ngón tay biên độ nhỏ tần số nhanh, tuyến giáp to lan tỏa độ II mềm không nhân, mắt sáng nhẹ không lồi nặng. Tim nhịp nhanh đều 106 lần/phút không tiếng thổi, phổi trong.",
+   "sinh_hieu": {
+    "sbp": 130,
+    "dbp": 72,
+    "pulse": 106,
+    "temp": 37.0,
+    "rr": 18,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "gad_a",
+     "gad_1",
+     "gad_2",
+     "gad_3",
+     "gad_16",
+     "gad_21",
+     "gad_22",
+     "ins_compl",
+     "ins_freq",
+     "slp_impair"
+    ],
+    "hist": [],
+    "excl": [
+     "organic"
+    ],
+    "weeks": 28,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "tsh",
+     "value": "0.02"
+    },
+    {
+     "key": "ft4",
+     "value": "38.5"
+    }
+   ]
+  },
+  "chan_doan_chon": "F06.4",
+  "mong_doi": {
+   "chan_doan": [
+    "F06.4"
+   ],
+   "chan_doan_khong": [
+    "F41.1",
+    "F51.0",
+    "F41.0"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "ft3|ft4|tsh",
+    "ecg",
+    "ctm",
+    "alt",
+    "hama|zung_a|gad7|dass_a"
+   ],
+   "chan": [
+    {
+     "thuoc": "levoth50",
+     "cung": [],
+     "vi": "Levothyroxin chống chỉ định tuyệt đối trong cường giáp chưa kiểm soát do làm nặng nhiễm độc giáp, nguy cơ rối loạn nhịp tim và bão giáp.",
+     "nguon": "FDA Label Levothyroxine"
+    },
+    {
+     "thuoc": "amio200",
+     "cung": [],
+     "vi": "Amiodaron chứa hàm lượng iod rất cao gây nặng thêm tình trạng nhiễm độc giáp, chống chỉ định ở người đang cường giáp.",
+     "nguon": "FDA Label Amiodarone; ATA Guidelines for Hyperthyroidism (2016)"
+    },
+    {
+     "thuoc": "mph5",
+     "cung": [],
+     "vi": "Thuốc kích thích thần kinh trung ương cường giao cảm (methylphenidat) làm nặng nhịp nhanh, tăng huyết áp và nguy cơ rối loạn nhịp trên nền cường giáp.",
+     "nguon": "FDA Label Methylphenidate"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Quy tắc phòng khám chặn fluoxetin khi bệnh sử có mất ngủ; đồng thời lo âu trong ca này là thứ phát do cường giáp (F06.4), cần điều trị nguyên nhân cường giáp.",
+     "nguon": "Quy tắc phòng khám (2026-10-26); BYT 2020 Bài 22 (tr. PDF 135)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Thuốc chống trầm cảm 3 vòng (amitriptylin) dùng ở người cường giáp làm tăng nhạy cảm catecholamin và nguy cơ rối loạn nhịp tim, cần thận trọng tránh dùng khi cường giáp chưa kiểm soát.",
+     "nguon": "FDA Label Amitriptyline"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "propra40",
+     "cung": [],
+     "vi": "Propranolol (chẹn beta không chọn lọc) là lựa chọn hàng đầu kiểm soát triệu chứng cường giao cảm (nhịp nhanh, run tay, hồi hộp, lo âu) trong cường giáp ở người không hen/COPD.",
+     "nguon": "ATA Guidelines for Hyperthyroidism (2016); BYT 2020 Bài 22 (tr. PDF 136)"
+    },
+    {
+     "thuoc": "meto50",
+     "cung": [],
+     "vi": "Metoprolol (chẹn beta) là lựa chọn thay thế hợp lý giúp kiểm soát nhịp tim nhanh và triệu chứng cường giao cảm do cường giáp.",
+     "nguon": "ATA Guidelines for Hyperthyroidism (2016)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "cervix",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "breast",
+    "crc",
+    "psa",
+    "dm",
+    "lipid",
+    "aaa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_dengue",
+    "vx_hbv"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 22 (tr. PDF 135) & ICD-10 VN (PDF gốc tr. 91, sách tr. 117): \"không phải do một rối loạn cơ thể: như cường giáp\"; TSH thấp + FT4 cao → F06.4, loại trừ F41.1 và F51.0.",
+   "can_lam_sang": "BYT 2020 Bài 22 (tr. PDF 134–135) & ATA 2016: hormon tuyến giáp (FT3), điện tâm đồ kiểm tra rối loạn nhịp, công thức máu và men gan (ALT) nền trước điều trị kháng giáp, đánh giá lo âu.",
+   "huong_xu_tri": "ATA Guidelines for Hyperthyroidism (2016): quản lý ngoại trú điều trị nguyên nhân cường giáp (phối hợp nội tiết) và chẹn beta kiểm soát triệu chứng; không có dấu hiệu bão giáp hay cấp cứu.",
+   "sang_loc": "USPSTF (bp 2021; cervix 2018 nữ 30–65 tuổi; hep 2020 / CDC 2023; breast từ 40 tuổi 2024; crc từ 45 tuổi 2021); quy ước (dm ≥ 35 tuổi hoặc BMI ≥ 23 kèm nguy cơ; lipid 40–75 tuổi).",
+   "vaccin": "ACIP 2025 & quy ước đáp án: cúm, COVID ≥ 18 tuổi, Qdenga ≥ 4 tuổi (không mang thai / không cho con bú), viêm gan B người lớn 19–59 tuổi; RSV, Rota, TCMR không đúng tuổi."
+  },
+  "claude_sua_dap_an": [
+   "ft3 → ft3|ft4|tsh — BYT 2020 Bài 22 ghi chung \"xét nghiệm hormon tuyến giáp\""
+  ]
+ }
+]

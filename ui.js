@@ -80,7 +80,7 @@ const CHRONIC = ['ckd','htn','diabetes','dyslipid','af','heart_failure','gout','
 function autoRefer(v, p){
   if(!v.dx) v.dx = {};
   if(v.dx.dispManual) return;
-  const adm = admitReasons(v, p), ref = adm.length ? [] : referReasons(p, v).concat(measlesReferReasons(p, v)), want = adm.length ? 'admit' : ref.length ? 'refer' : '';
+  const adm = admitReasons(v, p), ref = adm.length ? [] : referReasons(p, v).concat(measlesReferReasons(p, v), chestPainReferReasons(p, v)), want = adm.length ? 'admit' : ref.length ? 'refer' : '';
   if(want && v.dx.disp !== want){ if(!v.dx.dispAuto) v.dx.dispPrev = v.dx.disp || ''; v.dx.disp = want; v.dx.dispAuto = true; toast(`Đã tự tích "${want === 'admit' ? 'Nhập viện' : 'Chuyển tuyến'}": ` + (adm.length ? adm : ref).join('; ')); }
   else if(!want && v.dx.dispAuto){ v.dx.disp = v.dx.dispPrev || ''; v.dx.dispAuto = false; }
   $$('input[name="v.dx.disp"]').forEach(el => { el.checked = el.value === v.dx.disp; });
@@ -368,6 +368,14 @@ function autoSertraline(p, v){
   const pick = (id, hc) => S.drugs.find(x => x.id === id && !x.off) || S.drugs.find(x => !x.off && norm(x.hc || '').includes(hc));
   // Bác sĩ đặt 2026-12-10: hoạt chất đã có trong thuốc dài hạn (danh mục hoặc tên ghi tay) → không tự thêm vào đơn
   const longHas = hc => ctxOf(p, v).longMeds.some(m => norm(((m.drug && m.drug.hc) || '') + ' ' + (m.name || '')).includes(hc));
+  // Bác sĩ đặt 2026-12-13 (ca giả lập T2N2-5): đau ngực đủ điều kiện tự tích chuyển tuyến (chestPainReferReasons) → không tự kê thuốc tâm thần (nhóm neuro);
+  // bỏ các dòng thuốc tâm thần app đã tự thêm mà bác sĩ chưa điền gì
+  const cpRefer = chestPainReferReasons(p, v).length > 0;
+  if(cpRefer){
+    const n0 = v.rx.length;
+    v.rx = v.rx.filter(l => { const d = drugById(l.drugId); return !(lines.includes(l.id) && d && d.g === 'neuro' && !(num(l.s) || num(l.tr) || num(l.c) || num(l.t)) && !l.how && !l.days); });
+    if(v.rx.length < n0) toast('Đau ngực chưa loại trừ hội chứng vành cấp: đã bỏ thuốc tâm thần app tự chọn');
+  }
   // Bác sĩ đặt 2026-11-15: F32 / F33 + bệnh sử mệt mỏi / giảm năng lượng mà bupropion bị chống chỉ định (quy tắc chặn kê) → chỉ chọn venlafaxin, không chọn sertralin
   const dep = codes.some(c => /^F3[23]/i.test(c)), fatigue = dep && hpiSays(['met moi', 'giam nang luong'])(p, v);
   const bup = fatigue && pick('bupro150', 'bupropion'), bupBlocked = !!bup && (pairBlockReasons(p, v, bup).length + drugBlockReasons(p, v, bup).length) > 0;
@@ -375,7 +383,7 @@ function autoSertraline(p, v){
   if(noSert){
     // bỏ dòng sertralin do app tự thêm trước đó nếu bác sĩ chưa điền gì
     v.rx = v.rx.filter(l => !(lines.includes(l.id) && isHc(l, 'sertralin') && !(num(l.s) || num(l.tr) || num(l.c) || num(l.t)) && !l.how && !l.days));
-    if(!done.includes('venlafaxin')){ done.push('venlafaxin');
+    if(!cpRefer && !done.includes('venlafaxin')){ done.push('venlafaxin');
       const d = pick('venla75n', 'venlafaxin');
       if(d && !v.rx.some(l => isHc(l, 'venlafaxin')) && !longHas('venlafaxin')){
         const blk = pairBlockReasons(p, v, d).concat(drugBlockReasons(p, v, d));
@@ -396,6 +404,7 @@ function autoSertraline(p, v){
       if(done.includes(hc)) return; done.push(hc);
       if(v.rx.some(l => isHc(l, hc)) || longHas(hc)) return;
       const d = pick(id, hc); if(!d) return;
+      if(cpRefer && d.g === 'neuro'){ done.splice(done.indexOf(hc), 1); return; }   // xét lại khi hết lý do chuyển tuyến
       const blk = pairBlockReasons(p, v, d).concat(drugBlockReasons(p, v, d));
       if(blk.length){ toast(`${r.why} — chưa tự chọn ${d.n} vì: ${blk[0]}`); return; }
       // r.full (2026-11-29): kê sẵn liều / số ngày / cách dùng mặc định của thuốc (rxLine) thay vì dòng trống
@@ -408,6 +417,12 @@ function autoSertraline(p, v){
     const n0 = v.rx.length;
     v.rx = v.rx.filter(l => !(lines.includes(l.id) && isHc(l, 'venlafaxin') && !(num(l.s) || num(l.tr) || num(l.c) || num(l.t)) && !l.how && !l.days));
     if(v.rx.length < n0){ toast('Đã có duloxetin: bỏ venlafaxin app tự chọn (không dùng hai SNRI cùng lúc)'); added = true; }
+  }
+  // Bác sĩ đặt 2026-12-13 (ca giả lập T2N1-2): đơn có escitalopram thì bỏ sertralin app tự thêm (hai SSRI) — chỉ bỏ dòng bác sĩ chưa điền gì
+  if(v.rx.some(l => isHc(l, 'escitalopram'))){
+    const n0 = v.rx.length;
+    v.rx = v.rx.filter(l => !(lines.includes(l.id) && isHc(l, 'sertralin') && !(num(l.s) || num(l.tr) || num(l.c) || num(l.t)) && !l.how && !l.days));
+    if(v.rx.length < n0){ toast('Đã có escitalopram: bỏ sertralin app tự chọn (không dùng hai SSRI cùng lúc)'); added = true; }
   }
   return added;
 }

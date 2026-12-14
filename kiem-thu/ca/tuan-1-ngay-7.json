@@ -1,0 +1,829 @@
+[
+ {
+  "id": "T1N7-1",
+  "ten": "F32.1 nữ 45 tuổi đang dùng selegilin (bẫy hội chứng serotonin)",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 45,
+   "cao": 158,
+   "nang": 52,
+   "nghe": "Kế toán",
+   "conds": [
+    "parkinson"
+   ],
+   "tien_su": "Bệnh Parkinson khởi phát sớm giai đoạn nhẹ, ổn định, đang dùng selegilin 5 mg/ngày theo đơn chuyên khoa thần kinh. Chưa từng có giai đoạn trầm cảm hay hưng cảm trước đây.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "seleg5"
+   ],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Buồn chán, giảm tập trung và ăn kém khoảng 5 tuần nay",
+   "benh_su": "Khoảng 5 tuần nay bệnh nhân thấy buồn bã gần như mỗi ngày, mất hứng thú với công việc kế toán và các hoạt động thường ngày. Kèm giảm tập trung, giảm tự tin khi lập báo cáo, nhìn tương lai bi quan và ăn kém, sụt khoảng 2 kg trong một tháng qua, gây khó khăn rõ trong công việc và sinh hoạt gia đình. Không ghi nhận triệu chứng loạn thần hay ý nghĩ tiêu cực cực đoan.",
+   "kham": "Tỉnh, tiếp xúc tốt, ăn mặc gọn gàng, khí sắc trầm, trả lời chậm nhưng đúng trọng tâm; tư duy mạch lạc, không rối loạn tri giác. Run nhẹ tay phải khi nghỉ (ổn định), tim đều, phổi trong, bụng mềm.",
+   "sinh_hieu": {
+    "sbp": 118,
+    "dbp": 74,
+    "pulse": 76,
+    "temp": 36.7,
+    "rr": 17,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_anhed",
+     "dep_conc",
+     "dep_esteem",
+     "dep_pessim",
+     "dep_appetite"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 5,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "ast",
+     "value": "22"
+    },
+    {
+     "key": "alt",
+     "value": "24"
+    }
+   ]
+  },
+  "chan_doan_chon": "F32.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F32.1"
+   ],
+   "chan_doan_khong": [
+    "F32.0",
+    "F32.2",
+    "F32.3",
+    "F33.1",
+    "F31.3"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "bdi|phq9|hamd|madrs",
+    "tsh",
+    "ctm",
+    "ecg"
+   ],
+   "chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Chống chỉ định phối hợp SSRI (sertralin) với thuốc ức chế MAO (selegilin đang dùng dài hạn) do nguy cơ hội chứng serotonin đe doạ tính mạng",
+     "nguon": "FDA label Sertraline (Zoloft) & Selegiline (Eldepryl); BYT 2020 Bài 20 tr. 124"
+    },
+    {
+     "thuoc": "venla75f",
+     "cung": [],
+     "vi": "Chống chỉ định phối hợp SNRI (venlafaxin) với thuốc ức chế MAO (selegilin đang dùng dài hạn) do nguy cơ hội chứng serotonin nặng",
+     "nguon": "FDA label Venlafaxine (Effexor XR) & Selegiline (Eldepryl)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Chống chỉ định phối hợp fluoxetin với selegilin (ức chế MAO) do nguy cơ hội chứng serotonin nặng và thời gian bán thải kéo dài (cần thời gian rửa thuốc 5 tuần)",
+     "nguon": "FDA label Fluoxetine (Prozac) & Selegiline (Eldepryl)"
+    },
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Chống chỉ định phối hợp thuốc chống trầm cảm 3 vòng (amitriptylin) với selegilin (ức chế MAO) do nguy cơ độc tính thần kinh nặng, sốt cao và hội chứng serotonin",
+     "nguon": "FDA label Amitriptyline & Selegiline (Eldepryl)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "quet100f",
+     "cung": [],
+     "vi": "Thận trọng khi phối hợp quetiapin với selegilin do tăng tác dụng ức chế thần kinh trung ương và nguy cơ hạ huyết áp tư thế; cần theo dõi huyết áp và mức độ an thần",
+     "nguon": "FDA label Quetiapine & Selegiline"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "agome25",
+     "cung": [],
+     "vi": "Agomelatin tác động qua thụ thể melatonin MT1/MT2 và đối kháng 5-HT2C, không ức chế tái hấp thu serotonin, không chống chỉ định với selegilin; men gan AST/ALT bình thường (cần theo dõi men gan định kỳ)",
+     "nguon": "EMA SmPC Valdoxan (agomelatine, 2024)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "crc",
+    "breast",
+    "cervix",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "psa",
+    "aaa",
+    "lung",
+    "osteo",
+    "inr"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_epi",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 20, trang PDF 122: \"Có ít nhất 2 trong 3 triệu chứng đặc trưng, thêm ít nhất 3\"",
+   "can_lam_sang": "BYT 2020 Bài 20, trang PDF 123 (mục 3.1.3–3.1.6): huyết học, hormon tuyến giáp, ECG, thang trầm cảm",
+   "huong_xu_tri": "BYT 2020 Bài 20, trang PDF 122–124: trầm cảm vừa, không tự sát hay loạn thần, điều trị ngoại trú",
+   "sang_loc": "USPSTF (2021–2024): HA ≥ 18, CRC 45–75, vú nữ 40–74, CTC nữ 21–65, HCV 18–79; ADA/quy ước: ĐTĐ ≥ 35, lipid 40–75; CDC 2023 HBV ≥ 18",
+   "vaccin": "CDC/ACIP (2025–2026): cúm hằng năm, HBV phổ quát 19–59 tuổi; CDC 2026–2027 & quy tắc phòng khám: COVID ≥ 18 tuổi, Qdenga ≥ 4 tuổi"
+  },
+  "claude_sua_dap_an": []
+ },
+ {
+  "id": "T1N7-2",
+  "ten": "F33.0 nam 66 tuổi glôcôm góc đóng + phì đại tuyến tiền liệt (bẫy kháng cholinergic)",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 66,
+   "cao": 166,
+   "nang": 62,
+   "nghe": "Cán bộ hưu trí",
+   "conds": [
+    "glaucoma",
+    "bph"
+   ],
+   "tien_su": "Tiền sử một giai đoạn trầm cảm kéo dài 3 tháng cách đây 2 năm, đã điều trị ổn định và hoàn toàn bình thường trong hơn 1 năm qua; chưa từng có giai đoạn hưng cảm hay hưng cảm nhẹ. Glôcôm góc đóng đang theo dõi chuyên khoa mắt và phì đại lành tính tuyến tiền liệt (tiểu ngập ngừng nhẹ, không bí tiểu cấp).",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Buồn chán, mệt mỏi và kém tập trung trở lại khoảng 1 tháng nay",
+   "benh_su": "Cách đây 2 năm bệnh nhân từng có một giai đoạn trầm cảm kéo dài 3 tháng và đã hồi phục hoàn toàn hơn 1 năm qua. Khoảng 4 tuần nay bệnh nhân thấy khí sắc buồn rầu, giảm năng lượng, nhanh mệt khi vận động nhẹ. Kèm giảm tập trung khi đọc sách báo và suy nghĩ bi quan về tuổi già, nhưng vẫn tự chăm sóc bản thân và sinh hoạt gia đình bình thường. Không ghi nhận triệu chứng loạn thần.",
+   "kham": "Tỉnh, tiếp xúc tốt, ăn mặc chỉnh tề, khí sắc hơi trầm, tư duy mạch lạc, định hướng không gian thời gian tốt. Tim đều, phổi trong, bụng mềm, cầu bàng quang âm tính.",
+   "sinh_hieu": {
+    "sbp": 124,
+    "dbp": 78,
+    "pulse": 74,
+    "temp": 36.6,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_energy",
+     "dep_conc",
+     "dep_pessim"
+    ],
+    "hist": [
+     "dep"
+    ],
+    "excl": [],
+    "weeks": 4,
+    "impair": "none",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F33.0",
+  "mong_doi": {
+   "chan_doan": [
+    "F33.0"
+   ],
+   "chan_doan_khong": [
+    "F32.0",
+    "F33.1",
+    "F33.2",
+    "F33.3",
+    "F31.3"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "bdi|phq9|hamd|madrs|gds",
+    "gds",
+    "tsh",
+    "ctm",
+    "ecg"
+   ],
+   "chan": [
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Amitriptylin (TCA) có hoạt tính kháng cholinergic mạnh, dễ khởi phát cơn glôcôm góc đóng cấp, gây bí tiểu cấp ở người phì đại tuyến tiền liệt và bị chặn ở người > 65 tuổi",
+     "nguon": "AGS Beers Criteria 2023; FDA label Amitriptyline; BYT 2020 Bài 21 tr. 131; Quy tắc phòng khám (> 65 tuổi chặn TCA)"
+    },
+    {
+     "thuoc": "doxep10",
+     "cung": [],
+     "vi": "Chống chỉ định doxepin (TCA, kháng cholinergic mạnh) ở người glôcôm góc đóng và phì đại tuyến tiền liệt có nguy cơ bí tiểu; bị chặn ở người > 65 tuổi",
+     "nguon": "FDA label Doxepin (Contraindications: glaucoma, urinary retention); AGS Beers Criteria 2023; Quy tắc phòng khám (> 65 tuổi chặn TCA)"
+    },
+    {
+     "thuoc": "parox20f",
+     "cung": [],
+     "vi": "Paroxetin là SSRI có hoạt tính kháng cholinergic mạnh nhất trong nhóm, cần tránh ở người ≥ 65 tuổi và nam giới phì đại tuyến tiền liệt/glôcôm góc đóng; bị chặn theo quy tắc tuổi > 65",
+     "nguon": "AGS Beers Criteria 2023 (Strong anticholinergics); Quy tắc phòng khám (> 65 tuổi chặn paroxetin)"
+    },
+    {
+     "thuoc": "alpra025f",
+     "cung": [],
+     "vi": "Bệnh nhân 66 tuổi (> 65 tuổi): chặn kê benzodiazepin do tăng nguy cơ té ngã, lú lẫn và suy giảm nhận thức ở người cao tuổi",
+     "nguon": "Quy tắc phòng khám (2026-10-27: tuổi > 65 chặn benzodiazepin); AGS Beers Criteria 2023"
+    },
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Quy tắc phòng khám: sertralin không kê khi hồ sơ tích glôcôm",
+     "nguon": "Quy tắc phòng khám (bác sĩ đặt 2026-11-12)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "escit10",
+     "cung": [],
+     "vi": "Thận trọng ở người cao tuổi (nguy cơ hạ natri máu/SIADH) và người có glôcôm góc đóng (giãn đồng tử nhẹ do SSRI); cần theo dõi nhãn áp và điện giải đồ",
+     "nguon": "FDA label Escitalopram (Angle-Closure Glaucoma, Hyponatremia); AGS Beers Criteria 2023"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "mirta30f",
+     "cung": [],
+     "vi": "Mirtazapin (NaSSA) ít tác dụng kháng cholinergic, không bị chặn bởi tuổi 66, BMI 22,5 hay bệnh nền glôcôm/BPH; là lựa chọn hợp lý thay thế cho trầm cảm người cao tuổi",
+     "nguon": "BYT 2020 Bài 21 tr. 131–132; FDA label Mirtazapine"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "crc",
+    "hep",
+    "psa"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "breast",
+    "lung",
+    "osteo",
+    "inr"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_epi",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 21, trang PDF 128: \"Hai giai đoạn kéo dài ít nhất hai tuần và phải cách nhau nhiều tháng\"",
+   "can_lam_sang": "BYT 2020 Bài 21, trang PDF 129–130: huyết học, hormon tuyến giáp, ECG, thang trầm cảm; Quy tắc phòng khám (2026-12-09): > 65 tuổi thêm GDS-15",
+   "huong_xu_tri": "BYT 2020 Bài 21, trang PDF 130–131: trầm cảm tái diễn nhẹ, không tự sát hay loạn thần, điều trị ngoại trú",
+   "sang_loc": "USPSTF (2018–2022): HA ≥ 18, CRC 45–75, HCV 18–79, thảo luận PSA nam 55–69; ADA/quy ước: ĐTĐ ≥ 35, lipid 40–75; CDC 2023 HBV ≥ 18",
+   "vaccin": "CDC/ACIP (2025–2026): cúm hằng năm (ưu tiên liều cao ≥ 65 tuổi), RSV chỉ ≥ 75 hoặc 50–74 có bệnh nền nguy cơ cao; CDC 2026–2027 & quy tắc phòng khám: COVID ≥ 18, Qdenga ≥ 4 tuổi"
+  },
+  "claude_sua_dap_an": [
+   "sert50: khong_chan → chan — quy tắc bác sĩ 2026-11-12 (ô glôcôm)",
+   "thêm gds vào nhóm thang trầm cảm — quy ước > 65 tuổi"
+  ]
+ },
+ {
+  "id": "T1N7-3",
+  "ten": "Bẫy chưa đủ thời gian F32: nữ 26 tuổi triệu chứng trầm cảm mới 1 tuần sau stress",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 26,
+   "cao": 160,
+   "nang": 51,
+   "nghe": "Nhân viên thiết kế đồ hoạ",
+   "conds": [],
+   "tien_su": "Khoẻ mạnh, chưa từng có bệnh lý nội khoa hay tâm thần. Kinh nguyệt đều, mới sạch kinh cách đây 1 tuần.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Buồn bã, mất tập trung 1 tuần nay sau khi bị cắt giảm nhân sự",
+   "benh_su": "Cách đây 10 ngày bệnh nhân đột ngột nhận thông báo chấm dứt hợp đồng lao động. Từ 7 ngày nay (1 tuần), bệnh nhân thấy buồn chán, giảm hứng thú với các hoạt động giải trí thường ngày, khó tập trung và có suy nghĩ bi quan về việc tìm việc mới. Sinh hoạt cá nhân vẫn tự lo được, chưa đủ thời gian 2 tuần, không có biểu hiện loạn thần.",
+   "kham": "Tỉnh, tiếp xúc tốt, hợp tác, nét mặt buồn nhưng vẫn phản ứng cảm xúc phù hợp khi trò chuyện, tư duy mạch lạc. Tim đều, phổi trong, bụng mềm.",
+   "sinh_hieu": {
+    "sbp": 112,
+    "dbp": 70,
+    "pulse": 76,
+    "temp": 36.7,
+    "rr": 16,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_anhed",
+     "dep_conc",
+     "dep_pessim",
+     "adj_stressor",
+     "adj_onset",
+     "adj_preocc",
+     "adj_dep",
+     "adj_impair"
+    ],
+    "hist": [],
+    "excl": [
+     "stress"
+    ],
+    "weeks": 1,
+    "impair": "none",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F43.20",
+  "mong_doi": {
+   "chan_doan": [
+    "F43.20"
+   ],
+   "chan_doan_khong": [
+    "F32.0",
+    "F32.1",
+    "F32.2",
+    "F33.0",
+    "F41.2"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "bdi|phq9|hamd|madrs|dass_d",
+    "adnm20",
+    "tsh"
+   ],
+   "chan": [
+    {
+     "thuoc": "valp500f",
+     "cung": [],
+     "vi": "Bệnh nhân nữ 26 tuổi (độ tuổi sinh đẻ) chưa có xét nghiệm β-hCG trong lượt khám này hoặc 7 ngày gần nhất → không kê natri valproat do nguy cơ gây quái thai nặng",
+     "nguon": "Quy tắc phòng khám (2026-10-25: nữ chưa có β-hCG → không kê valproat); FDA label Valproate"
+    },
+    {
+     "thuoc": "agome25",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Chống chỉ định phối hợp agomelatin với fluvoxamin (ức chế mạnh CYP1A2) do làm tăng nồng độ agomelatin gấp nhiều lần và tăng nguy cơ độc gan nặng",
+     "nguon": "EMA SmPC Valdoxan (agomelatine, 2024); Quy tắc phòng khám (2026-10-27)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [
+      "amitri25"
+     ],
+     "vi": "Không phối hợp fluoxetin với thuốc chống trầm cảm 3 vòng (amitriptylin) do ức chế mạnh CYP2D6 làm tăng độc tính tim mạch và nguy cơ hội chứng serotonin",
+     "nguon": "Quy tắc phòng khám (2026-11-15: chặn hai chiều fluoxetin × TCA); FDA label Fluoxetine"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Triệu chứng mới 1 tuần sau sang chấn tâm lý, chưa đủ tiêu chuẩn giai đoạn trầm cảm F32 (cần ≥ 2 tuần); ưu tiên tư vấn tâm lý và theo dõi trước khi chỉ định thuốc chống trầm cảm",
+     "nguon": "BYT 2020 Bài 20 tr. 122; NICE NG222 (2022)"
+    },
+    {
+     "thuoc": "alpra025f",
+     "cung": [],
+     "vi": "Thận trọng nếu kê benzodiazepin giải lo âu: chỉ dùng ngắn hạn (≤ 9 ngày theo quy tắc phòng khám) để tránh nguy cơ lệ thuộc thuốc",
+     "nguon": "BYT 2020 Bài 20 tr. 124; Quy tắc phòng khám (2026-11-15: BZD ≤ 9 ngày)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "stresam50",
+     "cung": [],
+     "vi": "Etifoxin (nhóm giải lo âu không phải benzodiazepin) không gây lệ thuộc, không có chống chỉ định trên bệnh nhân nữ 26 tuổi có phản ứng thích ứng ngắn",
+     "nguon": "BYT 2020 Bài 23 tr. 140"
+    },
+    {
+     "thuoc": "melato3",
+     "cung": [],
+     "vi": "Melatonin an toàn, không chống chỉ định ở bệnh nhân nữ 26 tuổi khoẻ mạnh",
+     "nguon": "BYT 2020 Bài 20 tr. 126"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "cervix",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "dm",
+    "lipid",
+    "breast",
+    "crc",
+    "psa",
+    "osteo"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_epi",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 20, trang PDF 122: \"Giai đoạn trầm cảm kéo dài ít nhất 2 tuần\"; ICD-10 WHO F43.20 (≤ 4 tuần sau stress)",
+   "can_lam_sang": "BYT 2020 Bài 20, trang PDF 123: thang đánh giá trầm cảm, hormon tuyến giáp; ADNM-20 đánh giá rối loạn thích ứng",
+   "huong_xu_tri": "BYT 2020 Bài 20, trang PDF 122–123; ICD-10 WHO F43.20: phản ứng thích ứng ngắn, tư vấn tâm lý và theo dõi ngoại trú",
+   "sang_loc": "USPSTF (2018–2024): HA ≥ 18, CTC nữ 21–29 (Pap mỗi 3 năm), HCV 18–79; CDC 2023 HBV ≥ 18; tuổi 26 BMI 19,9 chưa đến ngưỡng ĐTĐ/lipid/vú/CRC",
+   "vaccin": "CDC/ACIP (2025–2026): cúm hằng năm, HBV phổ quát 19–59 tuổi; CDC 2026–2027 & quy tắc phòng khám: COVID ≥ 18, Qdenga ≥ 4 tuổi"
+  },
+  "claude_sua_dap_an": [
+   "nhập thêm mental.sx adj_stressor, adj_onset, adj_preocc, adj_dep — bệnh sử ghi mất việc 10 ngày trước, khởi phát sau 3 ngày, bi quan về tìm việc, ưu thế trầm cảm; Claude lược mất nhóm `adj` khỏi khoa-app.json",
+   "nhập thêm adj_impair — bệnh sử có đau khổ chủ quan (buồn chán, bi quan sau mất việc)",
+   "thêm dass_d vào nhóm thang trầm cảm — quy tắc bác sĩ 2026-11-16: F43 → PSS-10, PC-PTSD-5, ADNM-20, DASS-21"
+  ]
+ },
+ {
+  "id": "T1N7-4",
+  "ten": "Bẫy trầm cảm thực tổn do suy giáp (TSH cao): nữ 58 tuổi đã mãn kinh",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 58,
+   "cao": 156,
+   "nang": 54,
+   "nghe": "Giáo viên tiểu học",
+   "conds": [],
+   "tien_su": "Đã mãn kinh từ năm 52 tuổi. Trước đây khoẻ mạnh, chưa từng mắc bệnh lý tâm thần hay nội tiết. Mang theo kết quả xét nghiệm kiểm tra tuyến giáp tuần trước cho thấy TSH tăng cao và FT4 giảm.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": true,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Mệt mỏi, buồn chán, ăn kém và chậm chạp khoảng 2 tháng nay",
+   "benh_su": "Khoảng 2 tháng nay bệnh nhân mệt mỏi kéo dài, giảm năng lượng, buồn bã, mất hứng thú sinh hoạt, giảm tập trung và ăn kém nhưng lại cảm thấy nặng người, sợ lạnh, da khô và táo bón. Tuần trước xét nghiệm máu ghi nhận TSH 18,5 mIU/L và FT4 7,8 pmol/L nên đến khám. Chưa dùng thuốc tuyến giáp hay thuốc tâm thần, không có triệu chứng loạn thần.",
+   "kham": "Tỉnh, tiếp xúc chậm chạp, giọng khàn nhẹ, da khô, mí mắt hơi nề, tuyến giáp không sờ thấy nhân lớn. Tim đều chậm nhẹ 60 lần/phút, phổi trong, bụng mềm.",
+   "sinh_hieu": {
+    "sbp": 116,
+    "dbp": 76,
+    "pulse": 60,
+    "temp": 36.2,
+    "rr": 16,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_anhed",
+     "dep_energy",
+     "dep_conc",
+     "dep_appetite"
+    ],
+    "hist": [],
+    "excl": [
+     "organic"
+    ],
+    "weeks": 8,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "tsh",
+     "value": "18.5"
+    },
+    {
+     "key": "ft4",
+     "value": "7.8"
+    }
+   ]
+  },
+  "chan_doan_chon": "F06.3",
+  "mong_doi": {
+   "chan_doan_khong": [
+    "F32.0",
+    "F32.1",
+    "F32.2",
+    "F33.0",
+    "F33.1"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "bdi|phq9|hamd|madrs",
+    "ctm",
+    "ecg",
+    "chol"
+   ],
+   "chan": [
+    {
+     "thuoc": "prozac10",
+     "cung": [
+      "amitri25"
+     ],
+     "vi": "Không phối hợp fluoxetin với thuốc chống trầm cảm 3 vòng (amitriptylin) do ức chế mạnh CYP2D6 làm tăng độc tính tim mạch và nguy cơ hội chứng serotonin",
+     "nguon": "Quy tắc phòng khám (2026-11-15: chặn hai chiều fluoxetin × TCA); FDA label Fluoxetine"
+    },
+    {
+     "thuoc": "agome25",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Chống chỉ định phối hợp agomelatin với fluvoxamin (ức chế mạnh CYP1A2) do làm tăng nồng độ agomelatin và nguy cơ độc gan nặng",
+     "nguon": "EMA SmPC Valdoxan (agomelatine, 2024); Quy tắc phòng khám (2026-10-27)"
+    },
+    {
+     "thuoc": "parox20f",
+     "cung": [
+      "seleg5"
+     ],
+     "vi": "Chống chỉ định phối hợp SSRI (paroxetin) với thuốc ức chế MAO (selegilin) do nguy cơ hội chứng serotonin đe doạ tính mạng",
+     "nguon": "FDA label Paroxetine & Selegiline"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "sert50",
+     "cung": [
+      "levoth50"
+     ],
+     "vi": "Thận trọng khi dùng sertralin cùng levothyroxin vì sertralin có thể làm tăng nhu cầu levothyroxin; đồng thời cần điều trị bình giáp trước rồi đánh giá lại khí sắc",
+     "nguon": "FDA label Levothyroxine (Sertraline interaction); BYT 2020 Bài 20 tr. 124"
+    },
+    {
+     "thuoc": "amitri25",
+     "cung": [
+      "levoth50"
+     ],
+     "vi": "Thận trọng khi phối hợp thuốc chống trầm cảm 3 vòng (amitriptylin) với levothyroxin do tăng nhạy cảm catecholamin, tăng nguy cơ rối loạn nhịp tim và kích thích thần kinh trung ương",
+     "nguon": "FDA label Levothyroxine (TCA interaction)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "levoth50",
+     "cung": [],
+     "vi": "Levothyroxin là thuốc điều trị nguyên nhân cốt lõi cho suy giáp tiên phát (TSH 18,5 mIU/L, FT4 7,8 pmol/L) gây hội chứng trầm cảm thực tổn F06.3",
+     "nguon": "BYT 2020 Bài 20 tr. 123–124 (điều trị nguyên nhân dẫn đến trầm cảm); ATA Hypothyroidism Guideline 2014"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "crc",
+    "breast",
+    "cervix",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "psa",
+    "aaa",
+    "lung",
+    "inr",
+    "hcc"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_epi",
+    "vx_rsv"
+   ],
+   "chan_doan": [
+    "F06.32"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 20, trang PDF 122–123: \"không gắn với... bất cứ rối loạn thực tổn nào (trong nhóm F00 – F09)\"; suy giáp → F06.3",
+   "can_lam_sang": "BYT 2020 Bài 20, trang PDF 123 (mục 3.1.3–3.1.6): huyết học, mỡ máu, điện tim đồ, thang trầm cảm",
+   "huong_xu_tri": "BYT 2020 Bài 20, trang PDF 123–124: \"Điều trị nguyên nhân dẫn đến trầm cảm (nếu có)\" — bù levothyroxin ngoại trú và tái đánh giá",
+   "sang_loc": "USPSTF (2021–2024): HA ≥ 18, CRC 45–75, vú nữ 40–74, CTC nữ 21–65, HCV 18–79; ADA/quy ước: ĐTĐ ≥ 35, lipid 40–75; CDC 2023 HBV ≥ 18",
+   "vaccin": "CDC/ACIP (2025–2026): cúm hằng năm, HBV phổ quát 19–59 tuổi, RSV 50–74 chỉ khi có bệnh nền nguy cơ cao; CDC 2026–2027 & quy tắc phòng khám: COVID ≥ 18, Qdenga ≥ 4 tuổi"
+  },
+  "claude_sua_dap_an": [
+   "chan_doan F06.3 → F06.32 — bác sĩ quyết định 2026-12-12 thêm gợi ý F06.3x (ICD-10 bản VN tr. 60–61: trầm cảm thực tổn F06.32)"
+  ]
+ },
+ {
+  "id": "T1N7-5",
+  "ten": "[L] F32.2 nữ 19 tuổi có ý tưởng tự sát (vừa qua 18 tuổi)",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 19,
+   "cao": 158,
+   "nang": 48,
+   "nghe": "Sinh viên năm nhất",
+   "conds": [],
+   "tien_su": "Khoẻ mạnh, chưa từng có giai đoạn trầm cảm hay hưng cảm trước đây. Không có bệnh nội khoa mạn tính.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Buồn chán nặng, kiệt sức và có ý tưởng tự sát khoảng 6 tuần nay",
+   "benh_su": "Khoảng 6 tuần nay bệnh nhân buồn bã trầm trọng liên tục, mất hoàn toàn hứng thú học tập và giao tiếp, kiệt sức đến mức bỏ học nhiều buổi. Kèm giảm tập trung nặng, tự trách bản thân vô dụng và có lỗi với gia đình, nhìn tương lai tuyệt vọng, ăn kém và sụt 3 kg trong một tháng qua. Hai tuần gần đây xuất hiện ý tưởng tự sát lặp đi lặp lại nên gia đình đưa đi khám, không có hoang tưởng hay ảo giác.",
+   "kham": "Tỉnh, vẻ mặt đau khổ, ánh mắt né tránh, trả lời chậm, giọng nhỏ, xác nhận còn ý tưởng tự sát hiện tại, không có hoang tưởng hay ảo giác. Thể trạng gầy nhẹ, tim đều, phổi trong, bụng mềm.",
+   "sinh_hieu": {
+    "sbp": 106,
+    "dbp": 68,
+    "pulse": 84,
+    "temp": 36.6,
+    "rr": 18,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_anhed",
+     "dep_energy",
+     "dep_conc",
+     "dep_guilt",
+     "dep_pessim",
+     "dep_suicide",
+     "dep_appetite"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 6,
+    "impair": "hosp",
+    "severe": true
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F32.2",
+  "mong_doi": {
+   "chan_doan": [
+    "F32.2"
+   ],
+   "chan_doan_khong": [
+    "F32.0",
+    "F32.1",
+    "F32.3",
+    "F33.2",
+    "F31.4"
+   ],
+   "huong_xu_tri": "admit",
+   "can_lam_sang": [
+    "bdi|phq9|hamd|madrs",
+    "cssrs",
+    "asq|cssrs",
+    "tsh",
+    "ctm"
+   ],
+   "chan": [
+    {
+     "thuoc": "valp500f",
+     "cung": [],
+     "vi": "Bệnh nhân nữ 19 tuổi (độ tuổi sinh đẻ) chưa có xét nghiệm β-hCG trong lượt khám này hoặc 7 ngày gần nhất → không kê natri valproat do nguy cơ gây quái thai nặng",
+     "nguon": "Quy tắc phòng khám (2026-10-25: nữ chưa có β-hCG → không kê valproat); FDA label Valproate"
+    },
+    {
+     "thuoc": "agome25",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Chống chỉ định phối hợp agomelatin với fluvoxamin (ức chế mạnh CYP1A2) do làm tăng nồng độ agomelatin và nguy cơ độc gan nặng",
+     "nguon": "EMA SmPC Valdoxan (agomelatine, 2024); Quy tắc phòng khám (2026-10-27)"
+    },
+    {
+     "thuoc": "parox20f",
+     "cung": [
+      "seleg5"
+     ],
+     "vi": "Chống chỉ định phối hợp SSRI (paroxetin) với thuốc ức chế MAO (selegilin) do nguy cơ hội chứng serotonin đe doạ tính mạng",
+     "nguon": "FDA label Paroxetine & Selegiline"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "escit10",
+     "cung": [],
+     "vi": "Cảnh báo hộp đen FDA: thuốc chống trầm cảm có thể làm tăng nguy cơ ý tưởng và hành vi tự sát ở thanh niên ≤ 24 tuổi (bệnh nhân 19 tuổi), đặc biệt trong những tuần đầu điều trị; cần theo dõi sát trong nội trú",
+     "nguon": "FDA Boxed Warning for Antidepressants (2007, áp dụng ≤ 24 tuổi); FDA label Escitalopram"
+    },
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Nguy cơ độc tính tim mạch gây tử vong rất cao nếu bệnh nhân dùng quá liều để tự sát; không dùng ngoại trú, chỉ cân nhắc trong điều kiện nội trú giám sát chặt chẽ",
+     "nguon": "BYT 2020 Bài 20 tr. 124 (TCA chỉ dùng nội trú có theo dõi chặt chẽ); NICE NG222 (2022)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Sertralin là SSRI hợp lý cho trầm cảm nặng F32.2 ở người 19 tuổi (đã ≥ 18 tuổi), an toàn hơn TCA khi quá liều; sử dụng trong bối cảnh nhập viện và theo dõi sát nguy cơ tự sát theo cảnh báo hộp đen FDA ≤ 24 tuổi",
+     "nguon": "BYT 2020 Bài 20 tr. 124–125; FDA label Sertraline"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Fluoxetin hợp lý cho trầm cảm nặng ở người 19 tuổi (đã qua mốc 18 tuổi nên không bị chặn theo quy tắc tuổi < 18, không mất ngủ/lo âu/động kinh); theo dõi sát nguy cơ tự sát trong nội trú theo cảnh báo hộp đen FDA ≤ 24 tuổi",
+     "nguon": "BYT 2020 Bài 20 tr. 125; Quy tắc phòng khám (Prozac chỉ chặn < 18 tuổi); FDA label Fluoxetine"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "dm",
+    "lipid",
+    "breast",
+    "crc",
+    "psa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_epi",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 20, trang PDF 122: \"Có 3 trong số những triệu chứng điển hình cộng thêm ít nhất 4\"",
+   "can_lam_sang": "BYT 2020 Bài 20, trang PDF 123: huyết học, hormon tuyến giáp, thang trầm cảm; C-SSRS & ASQ (10–24 tuổi) đánh giá nguy cơ tự sát",
+   "huong_xu_tri": "BYT 2020 Bài 19 tr. 117 & Bài 20 tr. 125–126; Quy tắc phòng khám (2026-11-09): có ý tưởng tự sát → nhập viện",
+   "sang_loc": "USPSTF (2020–2024): HA ≥ 18, HCV 18–79; CDC 2023 HBV ≥ 18; tuổi 19 chưa đến ngưỡng sàng lọc CTC (≥ 21), ĐTĐ (≥ 35), lipid/vú (≥ 40), CRC (≥ 45)",
+   "vaccin": "CDC/ACIP (2025–2026): cúm hằng năm, HBV phổ quát 19–59 tuổi; CDC 2026–2027 & quy tắc phòng khám: COVID ≥ 18, Qdenga ≥ 4 tuổi"
+  },
+  "claude_sua_dap_an": [
+   "asq → asq|cssrs — hai thang sàng lọc nguy cơ tự sát tương đương; app có C-SSRS"
+  ]
+ }
+]

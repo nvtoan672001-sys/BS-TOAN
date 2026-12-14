@@ -320,10 +320,19 @@ function rubellaPregNote(p, v){ return p && v && p.sex !== 'Nam' && dxCodes(v).s
 // Phủ định chỉ xét trong cùng một câu (cắt ở . ; ! ? xuống dòng) — "Không sốt. Tiêu chảy 3 lần" vẫn tính có tiêu chảy (ca giả lập ngày 3, 2026-12-09).
 // saysNotNeg (tự sát, nhập viện, sốt…) cắt thêm ở dấu phẩy: "Không muốn sống, ý tưởng tự sát" trước đây bị coi là phủ định → không tự tích nhập viện.
 const negSentences = (text, comma) => String(text || '').split(comma ? /[.,;!?\r\n]+/ : /[.;!?\r\n]+/).map(s => ' ' + norm(s).replace(/[^a-z0-9]+/g, ' ') + ' ');
+// Phủ định qua liệt kê kết thúc bằng "hay / hoặc" (2026-12-12, ca giả lập tuần 2 ngày 1): "không hoang tưởng, ảo giác hay ý nghĩ tự sát" = không có tự sát.
+// Chỉ khi ngay trước từ khoá là "hay / hoặc" (cho phép chen "ý nghĩ / ý tưởng / hành vi"); mỗi mục ≤ 4 từ, không qua từ đối lập. "Không muốn sống, ý tưởng tự sát",
+// "…, hay nghĩ đến tự sát" (hay = thường), "không còn thiết sống hay ý nghĩ tự sát" vẫn tính là CÓ.
+const NEG_CLIST = /\b(khong|ko|chua|phu nhan)\b(\s+(co|bi))?((\s+(?!(?:nhung|tuy|song|co|bi|con|thi|lai|ma|nen|va|hay|hoac)\b)\w+){1,4}\s+,)*(\s+(?!(?:nhung|tuy|song|co|bi|con|thi|lai|ma|nen|va|hay|hoac)\b)\w+){1,4}\s+(hay|hoac)(\s+(y nghi|y tuong|hanh vi))?\s*$/;
+const negSentencesC = text => String(text || '').split(/[.;!?\r\n]+/).map(s => ' ' + norm(s).replace(/,/g, ' , ').replace(/[^a-z0-9,]+/g, ' ') + ' ');
 function saysNotNeg(text, kw){
-  return negSentences(text, true).some(t => {
+  return negSentencesC(text).some(t => {
     let i = t.indexOf(' ' + kw + ' ');
-    while(i >= 0){ if(!/\b(khong|ko|chua|het|phu nhan)\b(\s+\w+){0,4}\s*$/.test(t.slice(Math.max(0, i - 40), i))) return true; i = t.indexOf(' ' + kw + ' ', i + 1); }
+    while(i >= 0){
+      const b = t.slice(0, i), seg = b.slice(b.lastIndexOf(',') + 1);
+      if(!/\b(khong|ko|chua|het|phu nhan)\b(\s+\w+){0,4}\s*$/.test(seg.slice(-40)) && !NEG_CLIST.test(b.slice(-160))) return true;
+      i = t.indexOf(' ' + kw + ' ', i + 1);
+    }
     return false;
   });
 }
@@ -413,6 +422,27 @@ function examText(v){
 }
 // Sởi → chuyển tuyến (bác sĩ đặt 2026-11-30): mã B05.x (chính / phụ) VÀ có một trong: < 12 tháng tuổi; tiền sử / bệnh sử ghi "chưa tiêm (vắc xin / phòng) sởi";
 // BMI < 19 (chỉ người ≥ 18 tuổi); mang thai; SpO₂ < 94%; bệnh sử bỏ bú, bỏ ăn; khám đục giác mạc, loét miệng, rít thanh quản
+// Đau ngực nghi hội chứng vành cấp (2026-12-13, ca giả lập tuần 2 ngày 2; nguồn PGV-034): ESC 2023 ACS — điện tim 12 chuyển đạo < 10 phút, troponin hs ngay (I-B);
+// bác sĩ tuyến cơ sở kích hoạt cấp cứu; phụ lục: X-quang ngực để chẩn đoán phân biệt. Tự tích "chuyển tuyến" khi có đặc điểm cấp hoặc yếu tố nguy cơ.
+function chestPain(v){ const t = ((v && v.reason) || '') + ' . ' + ((v && v.hpi) || ''); return saysNotNeg(t, 'dau nguc') || saysNotNeg(t, 'tuc nguc'); }
+function chestPainReferReasons(p, v){
+  if(!v || !chestPain(v)) return [];
+  const t = ' ' + norm(((v.reason) || '') + ' ' + (v.hpi || '')).replace(/[^a-z0-9]+/g, ' ') + ' ', ctx = ctxOf(p, v), age = ageOf(p, v.date || todayISO());
+  const feat = ['dot ngot', 'du doi', 'lan ra', 'lan len', 'lan xuong', 'lan sang', 'de ep', 'bop nghet', 'va mo hoi', 'kho tho', 'gang suc'].filter(k => t.includes(' ' + k + ' '));
+  const risk = [((p.risk || {}).smoke || 'never') !== 'never' ? 'hút thuốc' : '', ...['htn', 'diabetes', 'dyslipid', 'cvd', 'heart_failure'].filter(k => ctx.conds.has(k)).map(condLabel), age != null && age >= 40 ? `${age} tuổi` : ''].filter(Boolean);
+  return feat.length || risk.length ? ['đau ngực — loại trừ hội chứng vành cấp (ESC 2023)' + (risk.length ? ': ' + risk.join(', ') : '')] : [];
+}
+// Cường giáp / rối loạn chức năng tuyến giáp (2026-12-14; nguồn PGV-120): chữ tiền sử / bệnh sử / chẩn đoán, ICD E05 / E03 / E02, TSH mới nhất ngoài 0,4–4
+// kèm FT4 vượt giới hạn trên (cường giáp). Trả về mô tả hoặc ''.
+function thyroidState(p, v){
+  const t = (p.condNote || '') + ' . ' + ((v && v.hpi) || '') + ' . ' + ((v && v.dx && v.dx.main) || ''), codes = v ? dxCodes(v) : [];
+  const hyperTxt = ['cuong giap', 'nhiem doc giap', 'basedow', 'benh graves'].some(k => saysNotNeg(t, k)) || codes.some(c => /^E05/i.test(c));
+  const hypoTxt = ['suy giap'].some(k => saysNotNeg(t, k)) || codes.some(c => /^E0[23]/i.test(c));
+  const ts = latestOrder(p, v, 'tsh'), f4 = latestOrder(p, v, 'ft4'), tv = ts ? num(ts.o.value) : null, fv = f4 ? num(f4.o.value) : null;
+  const fUp = f4 ? (num(String(f4.o.ref || '').split(/[–-]/)[1]) ?? 22) : 22, fLo = f4 ? (num(String(f4.o.ref || '').split(/[–-]/)[0]) ?? 12) : 12;
+  const hyperLab = tv != null && tv < 0.4 && fv != null && fv > fUp, hypoLab = tv != null && tv > 4 && (fv == null || fv < fLo);
+  return {hyper: hyperTxt || hyperLab, any: hyperTxt || hyperLab || hypoTxt || hypoLab, why: [hyperTxt ? 'ghi cường giáp' : '', hyperLab ? `TSH ${fmtN(tv)}, FT4 ${fmtN(fv)}` : '', hypoTxt ? 'ghi suy giáp' : '', hypoLab ? `TSH ${fmtN(tv)}` : ''].filter(Boolean).join(', ')};
+}
 function measlesReferReasons(p, v){
   if(!v || !dxCodes(v).some(c => /^B05/i.test(c))) return [];
   const r = [], vt = v.vitals || {}, mo = ageMonthsOf(p, v.date), age = ageOf(p, v.date), hpi = v.hpi || '', ex = examText(v);
@@ -446,9 +476,8 @@ function referReasons(p, v){
   const sx = ((v && v.mental) || {}).sx || [];
   if(!sx.length) return [];
   const r = [], hpi = v.hpi || '', ex = examText(v);
-  // phủ định rộng hơn mentionsSymptom: "không có ý định tự sát" (phủ định cách ≤ 4 từ)
-  const say = (txt, kw) => { const t = ' ' + norm(txt).replace(/[^a-z0-9]+/g, ' ') + ' '; let i = t.indexOf(' ' + kw + ' ');
-    while(i >= 0){ if(!/\b(khong|ko|chua|het|phu nhan)\b(\s+\w+){0,4}\s*$/.test(t.slice(Math.max(0, i - 40), i))) return true; i = t.indexOf(' ' + kw + ' ', i + 1); } return false; };
+  // phủ định: dùng chung saysNotNeg (cách ≤ 4 từ, cắt câu / dấu phẩy, liệt kê "không A, B hay ý nghĩ tự sát" — 2026-12-12)
+  const say = (txt, kw) => saysNotNeg(txt, kw);
   const H = [['tu sat', 'tự sát'], ['tu tu', 'tự sát'], ['tu hai', 'tự hại'], ['bao luc', 'bạo lực'], ['gay hai nguoi khac', 'gây hại người khác'], ['kich dong nang', 'kích động nặng'], ['khong an uong', 'không ăn uống']];
   H.forEach(([k, t]) => { if(say(hpi, k) && !r.includes('bệnh sử: ' + t)) r.push('bệnh sử: ' + t); });
   if(say(ex, 'suy kiet')) r.push('khám: suy kiệt');
@@ -1436,6 +1465,32 @@ function drugBlockReasons(p, v, d, ctx, line){
     if(['ngung tho khi ngu', 'ngung tho luc ngu'].some(k => mentionsSymptom(note, k)) || dxCodes(v).some(c => /^G47\.3/.test(c))) r.push('ngưng thở khi ngủ (ức chế hô hấp)');
     if(r.length) out.push('zolpidem: ' + r.join('; '));
   }
+  // Benzodiazepin + ngưng thở khi ngủ (đã chẩn đoán hoặc nghi: tích ngáy / buồn ngủ ngày) → không kê — SmPC diazepam, lorazepam, clonazepam, alprazolam mục 4.3;
+  // FDA Valium "sleep apnea syndrome" (2026-12-13, ca giả lập tuần 2 ngày 2, PGV-034)
+  if(isBzd(d)){
+    const t = (p.condNote || '') + ' . ' + ((v && v.hpi) || ''), sxo = ((v && v.mental) || {}).sx || [];
+    if(['ngung tho khi ngu', 'ngung tho luc ngu'].some(k => mentionsSymptom(t, k)) || (v && dxCodes(v).some(c => /^G47\.3/.test(c))) || sxo.includes('osa_snore') || sxo.includes('osa_day'))
+      out.push('benzodiazepin: ngưng thở khi ngủ hoặc nghi ngưng thở khi ngủ (chống chỉ định — SmPC diazepam, lorazepam, clonazepam, alprazolam mục 4.3)');
+  }
+  // Ý tưởng / hành vi tự sát, tự hại → không kê thuốc chống trầm cảm 3 vòng (bác sĩ đặt 2026-12-14; độc tính tim, tử vong cao khi quá liều).
+  // Nhận theo ô bảng kiểm dep_suicide hoặc bệnh sử ghi tự sát / tự tử / tự hại / muốn chết (không phủ định — saysNotNeg)
+  if(isTca(d) && v){
+    const hs = ((v.hpi || '') + ' . ' + (v.reason || ''));
+    if((((v.mental || {}).sx) || []).includes('dep_suicide') || ['tu sat', 'tu tu', 'tu hai', 'muon chet', 'y nghi chet', 'tu gay thuong tich'].some(k => saysNotNeg(hs, k)))
+      out.push('có ý tưởng / hành vi tự sát, tự hại — thuốc chống trầm cảm 3 vòng độc tính tim cao khi quá liều (quy tắc phòng khám)');
+  }
+  // Người lái xe (nghề nghiệp) → không kê thuốc ngủ nhóm Z, benzodiazepin (bác sĩ đặt 2026-12-14; an thần tồn dư, giảm phản xạ khi lái xe)
+  if((d.cls === 'Thuốc ngủ nhóm Z' || isBzd(d)) && ['lai xe', 'tai xe', 'xe om', 'taxi', 'xe tai', 'xe khach', 'giao hang'].some(k => mentionsSymptom(p.job || '', k)))
+    out.push(`nghề nghiệp lái xe (${p.job}) — ${isBzd(d) ? 'benzodiazepin' : 'thuốc ngủ nhóm Z'} gây an thần tồn dư, giảm phản xạ (quy tắc phòng khám)`);
+  // Tuyến giáp (2026-12-14, PGV-120): levothyroxin × nhiễm độc giáp (SmPC Eltroxin 4.3); methylphenidat × cường giáp / nhiễm độc giáp (SmPC Ritalin, Concerta 4.3);
+  // amiodaron × bằng chứng / tiền sử rối loạn chức năng tuyến giáp (SmPC amiodaron 4.3)
+  { const hc = norm(d.hc || '');
+    if(['levothyroxin', 'methylphenidat', 'amiodaron'].some(k => hc.includes(k))){
+      const th = thyroidState(p, v);
+      if(th.hyper && hc.includes('levothyroxin')) out.push(`levothyroxin: cường giáp / nhiễm độc giáp (${th.why}) — chống chỉ định (SmPC mục 4.3)`);
+      if(th.hyper && hc.includes('methylphenidat')) out.push(`methylphenidat: cường giáp / nhiễm độc giáp (${th.why}) — chống chỉ định (SmPC Ritalin, Concerta mục 4.3)`);
+      if(th.any && hc.includes('amiodaron')) out.push(`amiodaron: rối loạn chức năng tuyến giáp (${th.why}) — chống chỉ định (SmPC mục 4.3)`);
+    } }
   // Zopiclon (bác sĩ đặt 2026-11-02): tiền sử hoặc bệnh sử ghi chóng mặt → không kê
   // Doxepin (bác sĩ đặt 2026-11-15, mọi doxepin): tiền sử phì đại tiền liệt tuyến, glôcôm góc đóng, rối loạn lưỡng cực, xơ gan (ô tích hoặc ghi chữ);
   // mang thai / cho con bú chặn ở quy tắc chung nhóm thần kinh; ô phì đại TLT, glôcôm, lưỡng cực cũng đã chặn ở khối "chống chỉ định" của TCA
@@ -1694,6 +1749,21 @@ function checkAll(p, v, entries){
       if(block.length) items.push({lv: 3, kind: 'Quy tắc phòng khám', title: e.name, m: 'Không kê thuốc này vì ' + block.join('; ') + '. Chọn thuốc khác.', lines: [e.id]});
       const half = halfDoseReasons(p, v, e.drug, ctx);
       if(e.drug.dnote) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — chỉnh liều`, m: e.drug.dnote, lines: [e.id]});
+      // Đau ngực chưa loại trừ hội chứng vành cấp + NSAID (không phải aspirin) → thận trọng (ESC 2022: NSAID không khuyến cáo làm giảm đau hàng đầu khi có / nguy cơ cao bệnh tim mạch, III-B; PGV-034)
+      // Thuốc ngủ nhóm Z × miên hành / hành vi phức tạp khi ngủ → mức 3 (FDA 2019 cảnh báo đóng khung; chống chỉ định nếu đã từng có hành vi này sau khi dùng thuốc nhóm Z) — PGV-120
+      if(e.drug.cls === 'Thuốc ngủ nhóm Z' && (dxCodes(v).some(c => /^F51\.3/.test(c)) || (((v.mental || {}).sx) || []).includes('sw_walk') || ['mien hanh', 'di trong luc ngu', 'di khi ngu'].some(k => saysNotNeg((p.condNote || '') + ' . ' + (v.hpi || ''), k))))
+        items.push({lv: 3, kind: 'Cảnh báo (FDA 2019)', title: `${e.name} — miên hành`, m: 'Hành vi phức tạp khi ngủ (miên hành, lái xe khi ngủ) có thể gây chấn thương nặng, tử vong (cảnh báo đóng khung FDA 2019). Chống chỉ định nếu đã từng có hành vi này sau khi dùng thuốc nhóm Z.', lines: [e.id]});
+      // Benzodiazepin × ám ảnh nghi thức (F42), hoảng sợ (F41.0, F40.01), PTSD (F43.1) → mức 2 (bác sĩ đặt 2026-12-14; NICE CG113 hoảng sợ: không kê benzodiazepin;
+      // VA/DoD 2023 PTSD: khuyến cáo mạnh không dùng). Nhận theo mã ICD chính / phụ hoặc ô bảng kiểm ocd_*, pan_*, ptsd_*
+      if(isBzd(e.drug)){
+        const cs = dxCodes(v), sxb = ((v.mental || {}).sx) || [];
+        const what = [cs.some(c => /^F42/.test(c)) || sxb.some(k => /^ocd_/.test(k)) ? 'ám ảnh nghi thức' : '', cs.some(c => /^F41\.0|^F40\.01/.test(c)) || sxb.some(k => /^pan_/.test(k)) ? 'rối loạn hoảng sợ' : '', cs.some(c => /^F43\.1/.test(c)) || sxb.some(k => /^ptsd_/.test(k)) ? 'PTSD' : ''].filter(Boolean);
+        if(what.length) items.push({lv: 2, kind: 'Quy tắc phòng khám', title: `${e.name} — ${what.join(', ')}`, m: `Benzodiazepin không khuyến cáo trong ${what.join(', ')} (NICE CG113; VA/DoD 2023 PTSD): kết cục dài hạn kém, lệ thuộc, giảm hiệu quả trị liệu tâm lý. Ưu tiên SSRI / SNRI và liệu pháp tâm lý.`, lines: [e.id]});
+      }
+      // Hội chứng chân không yên × kháng histamin an thần, thuốc serotonergic, đối kháng dopamin → mức 2 (AASM 2024: yếu tố làm nặng cần xử lý trước) — PGV-120
+      if((dxCodes(v).some(c => /^G25\.8/.test(c)) || (((v.mental || {}).sx) || []).some(k => /^rls_/.test(k))) && (e.drug.cls === 'Kháng histamin H1 an thần' || /chống loạn thần|benzamid/i.test(e.drug.cls || '') || e.tags.has('serotonergic') || /metoclopramid|domperidon/.test(norm(e.drug.hc || ''))))
+        items.push({lv: 2, kind: 'Thận trọng (AASM 2024)', title: `${e.name} — chân không yên`, m: 'Thuốc kháng histamin, serotonergic, đối kháng dopamin làm nặng hội chứng chân không yên — cân nhắc thuốc khác (AASM 2024).', lines: [e.id]});
+      if(chestPain(v) && e.tags.has('nsaid') && !e.tags.has('aspirin')) items.push({lv: 2, kind: 'Thận trọng (ESC)', title: `${e.name} — đau ngực`, m: 'Đau ngực chưa loại trừ hội chứng vành cấp: tránh NSAID làm thuốc giảm đau hàng đầu (ESC 2022, III-B).', lines: [e.id]});
       if(norm(e.drug.hc || '').includes('oseltamivir')){ const od = oseltamivirDose(p, v); if(od) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — liều theo tuổi, cân nặng`, m: od, lines: [e.id]}); }
       // Carbamazepin mới kê → nhắc HLA-B*1502 (BYT 2020 Bài 18–19, mục 3.3.4); đã dùng dài hạn thì không nhắc (PGV-010, 2026-12-08)
       if(norm(e.drug.hc || '').includes('carbamazepin') && !ents.some(x => x.src !== 'rx' && /carbamazepin|tegretol/.test(norm(((x.drug && x.drug.hc) || '') + ' ' + (x.name || '')))))
@@ -2686,6 +2756,61 @@ function psyDx(p, v){
       : code === 'F43.22' ? 'Trầm cảm và lo âu nổi trội nhưng không cao hơn mức của F41.2 / F41.3.' : 'Không đủ tiêu chuẩn một rối loạn cảm xúc / lo âu / hành vi riêng biệt (B).';
     add(code, 'ICD-10 (bản VN) tr. 120–121', met, miss, note + ' Có thể chẩn đoán tạm thời khi chưa đủ thời gian theo dõi (C). Trắc nghiệm hỗ trợ (LEC4): ADNM-20, PSS-10, DASS-21.');
   } else if(adjStress && !mood && !anxSx.length) todo.push('Có sự kiện gây stress: đánh giá biểu hiện ưu thế (trầm cảm / lo âu / cảm xúc khác / hành vi) ở mục "Rối loạn sự thích ứng" để định hướng F43.2.');
+  // Lo âu (F40–F41) và mất ngủ không thực tổn (F51.0) không kèm giai đoạn khí sắc: xét nghiệm máu, điện tim, TSH (lo âu), thang lo âu / trầm cảm / giấc ngủ
+  // — BYT 2020 Bài 22–23 mục 3.1.2, Bài 27 mục 3.1.2 (ca giả lập tuần 2 ngày 1, 2026-12-12). Chỉ nhắc.
+  // 2026-12-14 (tuần 2 ngày 3–4): mở sang ám ảnh nghi thức F42 (tham khảo Bài 22–23), mọi rối loạn giấc ngủ F51 / G47 / G25.8 theo LEC2 slide 35
+  // (chức năng tuyến giáp, gan, thận, đường máu, ferritin, điện não đồ); lo âu thêm PSQI (Bài 22 mục 3.1.2 có liệt kê).
+  if(!mood && out.some(s => /^F4[0-2]|^F51|^G47|^G25\.8/.test(s.code))){
+    const anxC = out.some(s => /^F4[0-2]/.test(s.code)), slpC = out.some(s => /^F51|^G47|^G25\.8/.test(s.code)), insC = out.some(s => /^F51\.0/.test(s.code));
+    const ordK = new Set((v.orders || []).map(x => x.key)), dd = v.date || todayISO();
+    const has90 = k => ordK.has(k) || ((p && p.visits) || []).some(x => x !== v && x.date && x.date <= dd && daysBetween(x.date, dd) < 90 && (x.orders || []).some(o => o.key === k && o.value != null && String(o.value).trim()));
+    const want = (anxC || insC ? [[['ctm'], 'công thức máu']] : []).concat([[['glu'], 'glucose'], [['ast', 'alt'], 'men gan'], [['creat'], 'creatinin']], anxC || insC ? [[['ecg'], 'điện tim']] : []);
+    const labs = want.filter(([ks]) => !ks.some(has90)).map(([, l]) => l);
+    const src = [anxC ? 'BYT 2020 Bài 22–23' : '', insC ? 'BYT 2020 Bài 27' : '', slpC ? 'LEC2' : ''].filter(Boolean).join('; ');
+    if(labs.length && !todo.some(t => /^Xét nghiệm (còn thiếu|theo dõi)/.test(t))) todo.push(`Xét nghiệm, điện tim còn thiếu: ${labs.join(', ')} (${src}).`);
+    if((anxC || slpC) && !has90('tsh') && !todo.some(t => t.includes('TSH'))) todo.push(`Xét nghiệm hormon tuyến giáp (TSH, FT4) để loại trừ suy giáp / cường giáp (${src}).`);
+    if(out.some(s => /^G25\.8/.test(s.code))) todo.push('Hội chứng chân không yên: xét nghiệm ferritin, sắt huyết thanh (LEC2).');
+    if(anxC && !['hama', 'zung_a', 'gad7', 'dass_a', 'hads_a'].some(has90)) todo.push('Làm thang đánh giá lo âu (Zung, HAM-A) (BYT 2020, Bài 22–23).');
+    if(anxC && !['bdi', 'hamd', 'phq9', 'madrs', 'dass_d', 'hads_d'].some(has90)) todo.push('Làm thang đánh giá trầm cảm phối hợp (Beck, HAM-D) (BYT 2020, Bài 22–23).');
+    if((anxC || insC) && !['psqi', 'isi'].some(has90)) todo.push(`Làm thang đánh giá giấc ngủ (PSQI) (BYT 2020, ${insC ? 'Bài 27' : 'Bài 22–23'}).`);
+    // Miên hành / hoảng sợ ban đêm / ác mộng, ngủ rũ → đa ký giấc ngủ (có video), điện não đồ; ngủ rũ thêm MSLT / hypocretin (LEC2 slide 25, 33–35)
+    const para = out.some(s => /^F51\.[345]/.test(s.code)), narco = out.some(s => /^G47\.4/.test(s.code));
+    if((para || narco) && orderNum(v, 'ahi') == null && !ordK.has('ahi')) todo.push(`Đo đa ký giấc ngủ (có video)${narco ? ' + MSLT (đo tiềm thời giấc ngủ nhiều lần) hoặc hypocretin-1 dịch não tuỷ' : ''} (LEC2).`);
+    if((para || narco) && !has90('eeg')) todo.push('Điện não đồ (loại trừ động kinh khi ngủ) (LEC2).');
+  }
+  // Rối loạn lo âu thực tổn F06.4 (2026-12-14; ICD-10 bản VN tr. 58–61: tiêu chuẩn chung F06 + tiêu chuẩn F41.0 hoặc F41.1) — ô loại trừ "do bệnh cơ thể"
+  if(excl.has('organic')){
+    const cand = out.filter(s => /^F41\.(0|00|01|1)$/.test(s.code)).map(s => ({s, miss: s.miss.filter(m => !/Loại trừ bệnh cơ thể|xem xét rối loạn tâm thần thực tổn/.test(m))}));
+    if(cand.length){
+      const best = cand.sort((a, b) => a.miss.length - b.miss.length)[0];
+      out.push({code: 'F06.4', name: icdName('F06.4'), src: 'ICD-10 (bản VN) tr. 58–61', met: ['G1. Có bệnh cơ thể / tổn thương não gây rối loạn chức năng não (ô loại trừ "do bệnh cơ thể")', `B. Theo tiêu chuẩn ${best.s.code}`], miss: best.miss,
+        note: 'Chẩn đoán tạm thời khi đủ G1, G2 (khởi phát / nặng lên cùng bệnh cơ thể), G4; chắc chắn khi có G3 (cải thiện rõ sau điều trị nguyên nhân). Ghi kèm mã bệnh cơ thể (vd. cường giáp E05.x).'});
+    }
+  }
+  // Đau ngực → cảnh báo đỏ + điện tim, troponin hs, X-quang ngực (ESC 2023 ACS; PGV-034)
+  if(chestPain(v)){
+    alerts.push({lv: 3, t: 'Đau ngực — loại trừ hội chứng vành cấp trước', m: 'Điện tim 12 chuyển đạo ngay (< 10 phút), troponin hs; nghi hội chứng vành cấp → gọi cấp cứu / chuyển viện. Chưa kết luận rối loạn lo âu / hoảng sợ khi chưa loại trừ (ESC 2023).'});
+    const ok4 = new Set((v.orders || []).map(x => x.key)), need = [['ecg', 'điện tim 12 chuyển đạo'], ['tnths', 'troponin T-hs'], ['xq_nguc', 'X-quang ngực']].filter(([k]) => !ok4.has(k)).map(([, l]) => l);
+    if(need.length) todo.unshift(`Đau ngực: ${need.join(', ')} ngay (ESC 2023).`);
+  }
+  // Nghi ngưng thở khi ngủ (tích ngáy / buồn ngủ ngày) chưa có AHI → nhắc đa ký giấc ngủ, STOP-BANG (LEC2 slide 27: chẩn đoán cần đa ký giấc ngủ; ca giả lập tuần 2 ngày 2)
+  if((sx.has('osa_snore') || sx.has('osa_day')) && orderNum(v, 'ahi') == null){
+    const ok3 = new Set((v.orders || []).map(x => x.key));
+    todo.push('Nghi ngưng thở khi ngủ: đo đa ký giấc ngủ (AHI)' + (ok3.has('stopbang') ? '' : ', sàng lọc STOP-BANG') + ' (LEC2).');
+  }
+  // Rối loạn khí sắc thực tổn F06.3x (bác sĩ đặt 2026-12-12; ICD-10 bản VN tr. 58–61): tích loại trừ "do bệnh cơ thể / tổn thương não" (F06 G1)
+  // + đủ tiêu chuẩn một rối loạn cảm xúc F30–F32 (F06.3 B). G1, G2, G4 → chẩn đoán tạm thời; G3 (cải thiện khi điều trị nguyên nhân) → chắc chắn.
+  if(excl.has('organic') && mood){
+    const pDep = hist.has('dep') || hist.has('dep2');
+    const code = c.mix ? 'F06.33' : manSx ? (pDep || hist.has('mixed') ? 'F06.31' : 'F06.30') : (pastMan ? 'F06.31' : 'F06.32');
+    const tshO = (v.orders || []).find(x => x.key === 'tsh'), tshV = tshO ? num(tshO.value) : null;
+    const met = ['G1. Có bệnh cơ thể / tổn thương não được biết gây rối loạn chức năng não (ô loại trừ "do bệnh cơ thể")', 'B. Đủ triệu chứng ' + (c.mix ? 'giai đoạn hỗn hợp' : manSx ? 'hưng cảm' : 'giai đoạn trầm cảm')]
+      .concat(tshV != null && (tshV < 0.4 || tshV > 4) ? [`TSH ${fmtN(tshV)} (ngoài 0,4–4)`] : []);
+    const miss = (wk == null ? [durTxt] : depLv && !manSx && !c.mix && wk < 2 ? [durTxt + ' — giai đoạn trầm cảm cần ≥ 2 tuần (F06.3 B)'] : manSx && wk < 1 ? [durTxt + ' — hưng cảm cần ≥ 1 tuần (F06.3 B)'] : [])
+      .concat(excl.has('subst') ? ['Có liên quan sử dụng chất tác động tâm thần → xem xét rối loạn do chất (F10–F19)'] : []);
+    out.push({code, name: icdName(code), src: 'ICD-10 (bản VN) tr. 58–61', met, miss,
+      note: 'Chẩn đoán tạm thời khi đủ G1, G2 (triệu chứng khởi phát / nặng lên cùng bệnh cơ thể), G4 (không có nguyên nhân khác); chắc chắn khi có G3 (cải thiện rõ sau điều trị nguyên nhân). Ghi kèm mã bệnh cơ thể (vd. suy giáp E03.x).'});
+  }
   // --- Cảnh báo, việc cần làm ---
   if(sx.has('dep_suicide')) alerts.push({lv: 3, t: 'Có ý tưởng / hành vi tự sát', m: 'Đánh giá nguy cơ tự sát ngay trong buổi khám (C-SSRS); cân nhắc nhập viện hoặc chuyển chuyên khoa tâm thần, không để bệnh nhân một mình, báo người nhà.'});
   if(depLv && !manSx && !hist.size) todo.push('Hỏi tiền sử hưng cảm / hưng cảm nhẹ (MDQ, HCL-32) trước khi kết luận trầm cảm đơn cực.');
@@ -2767,6 +2892,7 @@ function psyDx(p, v){
     if(/^F45\.[01]/.test(s.code)){ const sv = has('som_sev3') ? '6C20.2 nặng' : has('som_sev2') ? '6C20.1 vừa' : has('som_sev1') ? '6C20.0 nhẹ' : ''; s.note = (s.note ? s.note + ' ' : '') + (sv ? `Mức độ (ICD-11): ${sv}.` : 'Mức độ (ICD-11 6C20.0 / .1 / .2): đánh dấu ở bảng kiểm.'); }
   });
   out.forEach(s => { s.ok = !s.miss.length; });
+  todo.splice(0, todo.length, ...new Set(todo));   // bỏ dòng nhắc trùng (2026-12-14)
   out.sort((a, b) => b.ok - a.ok);
   return {sugs: out, alerts, todo, c};
 }

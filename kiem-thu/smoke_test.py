@@ -1836,6 +1836,9 @@ def main():
             r = pg.evaluate('''() => { const ids = (age, conds) => { const p = {sex: 'Nam', birthYear: new Date().getFullYear() - age, conds: conds || [], visits: [], risk: {}}; return screenList(p).filter(s => s.r.grp === 'vx').map(s => s.r.id).sort().join(','); };
               const h = tabScreen({id: 'px', sex: 'Nam', birthYear: 1980, conds: [], visits: [], risk: {}, screen: {}, recalls: []}); return [ids(0), ids(30), ids(80), ids(55, ['diabetes']), h.includes('Tiêm chủng (vắc xin)')]; }''')
             assert r == ['vx_epi,vx_flu,vx_rota', 'vx_covid,vx_dengue,vx_flu,vx_hbv,vx_vzv', 'vx_covid,vx_dengue,vx_flu,vx_hbv,vx_rsv,vx_vzv', 'vx_covid,vx_dengue,vx_flu,vx_hbv,vx_rsv,vx_vzv', True], r   # + thuỷ đậu 2026-11-30
+            # Qdenga: không nhắc khi mang thai / cho con bú (EMA SmPC 4.3, 4.6; PGV-017, ca T1N5-2)
+            r = pg.evaluate('''() => ['pregnant', 'breastfeeding', null].map(k => screenList({sex: 'Nữ', birthYear: new Date().getFullYear() - 29, conds: k ? [k] : [], visits: [], risk: {}}).some(s => s.r.id === 'vx_dengue'))''')
+            assert r == [False, False, True], r
             # COVID-19: mọi người ≥ 18 tuổi; dưới 18 tuổi: trầm cảm (ô bệnh nền hoặc ICD ở lượt khám), đang / từng hút thuốc (bác sĩ đặt 2026-12-07)
             r = pg.evaluate('''() => { const C = o => screenList({sex: 'Nam', birthYear: new Date().getFullYear() - 16, conds: [], visits: [], risk: {}, ...o}).some(s => s.r.id === 'vx_covid'), V = icd => ({visits: [{id: 'a', date: todayISO(), dx: {icd}, orders: []}]});
               return [C({}), C({conds: ['depression']}), C(V('F32.0 – x')), C(V('F41.1 – x')), C({risk: {smoke: 'current'}}), C({risk: {smoke: 'former'}}), C({risk: {smoke: 'never'}}), C({birthYear: new Date().getFullYear() - 19})]; }''')
@@ -2058,6 +2061,48 @@ def main():
                 v.orders = []; v.mental = {sx: ['man_mood', 'man_act', 'man_talk', 'man_flight'], hist: [], excl: [], weeks: 2, impair: 'marked'}; return {a, n, b, c: psyDx(p, v).todo.join(' | ')}; }""")
             assert all(x in r['a'] for x in ['công thức máu', 'điện tim', 'Beck', 'C-SSRS']) and 'YMRS' not in r['a'] and r['n'] == 0, r
             assert not any(x in r['b'] for x in ['thường quy', 'Beck', 'C-SSRS']) and 'YMRS' in r['c'] and 'Beck' not in r['c'], r
+            # Phủ định liệt kê "không A, B hay ý nghĩ tự sát" (2026-12-12, ca giả lập tuần 2 ngày 1); nhắc cận lâm sàng lo âu / mất ngủ (BYT 2020 Bài 22–23, 27)
+            r = pg.evaluate("""() => [['Không có cơn hoảng sợ, không hoang tưởng, ảo giác hay ý nghĩ tự sát.', 'tu sat'], ['Không hoang tưởng hay ý tưởng tự sát', 'tu sat'], ['Không muốn sống, ý tưởng tự sát', 'tu sat'],
+                ['Không ngủ được, hay nghĩ đến tự sát', 'tu sat'], ['Không còn thiết sống hay ý nghĩ tự sát', 'tu sat'], ['Không sốt, ho hay khó thở nhưng có ý nghĩ tự sát', 'tu sat'], ['không có ý tưởng tự sát', 'tu sat'],
+                ['Không ngủ, hay khóc, ý nghĩ tự sát', 'tu sat']].map(([t, k]) => saysNotNeg(t, k))""")
+            assert r == [False, False, True, True, True, True, False, True], r
+            r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), visits: []}, V = JSON.parse(JSON.stringify(curV()));
+                const t = (sx, orders) => psyDx(P, {...V, hpi: '', orders: orders || [], mental: {sx, hist: [], excl: [], weeks: 30, impair: 'marked'}}).todo.join(' | ');
+                return [t(['pan_attacks', 'pan_sx', 'pan_excl']), t(['ins_compl', 'ins_freq', 'slp_impair', 'slp_excl']), t(['pan_attacks', 'pan_sx', 'pan_excl'], ['ctm', 'glu', 'ast', 'creat', 'ecg', 'tsh', 'hama', 'bdi'].map(k => ({key: k, value: ''})))]; }""")
+            assert all(x in r[0] for x in ['điện tim', 'TSH', 'HAM-A', 'Beck']) and 'điện tim' in r[1] and 'PSQI' in r[1] and 'LEC2' in r[1] and 'HAM-A' not in r[2] and 'điện tim còn thiếu' not in r[2], r
+            # Đau ngực → chuyển tuyến + nhắc điện tim, troponin, X-quang; benzodiazepin chặn khi ngưng thở khi ngủ (2026-12-13, ESC 2023, SmPC; PGV-034)
+            r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', meds: [], visits: [], risk: {smoke: 'current'}}, V = JSON.parse(JSON.stringify(curV()));
+                const v1 = {...V, reason: 'Đau ngực', hpi: 'Đau ngực trái đột ngột 1 giờ, vã mồ hôi.', orders: [], mental: {sx: ['pan_attacks'], hist: [], excl: []}, dx: {}};
+                const v2 = {...V, reason: 'Mất ngủ', hpi: 'Không đau ngực, không khó thở.', orders: [], mental: {sx: [], hist: [], excl: []}, dx: {}};
+                const v3 = {...V, reason: '', hpi: 'Ngáy to', orders: [], mental: {sx: ['osa_snore', 'osa_day'], hist: [], excl: []}, dx: {}};
+                return [chestPainReferReasons(P, v1).length, chestPainReferReasons(P, v2).length, psyDx(P, v1).todo.join(' ').includes('troponin'), drugBlockReasons(P, v3, drugById('seduxen5')).join(' ').includes('ngưng thở'), drugBlockReasons(P, v2, drugById('seduxen5')).join(' ').includes('ngưng thở')]; }""")
+            assert r == [1, 0, True, True, False], r
+            # TCA × ý tưởng tự sát → chặn (bác sĩ đặt 2026-12-14)
+            r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', meds: [], visits: [], job: '', birthYear: new Date().getFullYear() - 40}, V = JSON.parse(JSON.stringify(curV()));
+                const B = (hpi, sx) => drugBlockReasons(P, {...V, reason: '', hpi, orders: [], mental: {sx, hist: [], excl: []}}, drugById('amitri25')).join(' ').includes('tự sát'); return [B('Có ý tưởng tự sát 1 tuần', []), B('', ['dep_suicide']), B('Không có ý tưởng tự sát', [])]; }""")
+            assert r == [True, True, False], r
+            # Benzodiazepin × OCD / hoảng sợ / PTSD → mức 2 (bác sĩ đặt 2026-12-14)
+            r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', meds: [], visits: [], job: '', birthYear: new Date().getFullYear() - 30}, V = JSON.parse(JSON.stringify(curV()));
+                const L = (icd, sx) => { const v = {...V, hpi: '', orders: [], dx: {icd}, mental: {sx, hist: [], excl: []}, rx: [{id: 'z0', drugId: 'loraz1', s: 1, tr: 0, c: 0, t: 0, days: 5}]}; return checkAll(P, v).items.filter(i => (i.lines || []).includes('z0') && i.kind === 'Quy tắc phòng khám' && /ám ảnh|hoảng sợ|PTSD/.test(i.title)).map(i => i.lv).join(); };
+                return [L('F42.0 – x', []), L('', ['pan_attacks']), L('F43.1 – x', []), L('F41.1 – x', [])]; }""")
+            assert r == ['2', '2', '2', ''], r
+            # Người lái xe → chặn nhóm Z, benzodiazepin (bác sĩ đặt 2026-12-14)
+            r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', meds: [], visits: [], birthYear: new Date().getFullYear() - 35}, V = {...JSON.parse(JSON.stringify(curV())), hpi: '', rx: [], orders: []};
+                const B = (job, id) => drugBlockReasons({...P, job}, V, drugById(id)).join(' ').includes('lái xe'); return [B('Lái xe tải', 'zolpi10'), B('Tài xế taxi', 'seduxen5'), B('Giáo viên', 'zolpi10')]; }""")
+            assert r == [True, True, False], r
+            # Tuyến giáp × levothyroxin / methylphenidat / amiodaron; nhóm Z × miên hành; F06.4 (2026-12-14, PGV-120, ICD-10 bản VN tr. 61)
+            r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', meds: [], visits: [], sex: 'Nữ', birthYear: new Date().getFullYear() - 33}, V = JSON.parse(JSON.stringify(curV()));
+                const vh = {...V, hpi: '', dx: {}, rx: [], orders: [{key: 'tsh', value: '0,01', ref: '0,4–4,0'}, {key: 'ft4', value: '45', ref: '12–22'}], mental: {sx: [], hist: [], excl: []}}, vn = {...vh, orders: []};
+                const B = (v, id) => drugBlockReasons(P, v, drugById(id)).length > 0;
+                const vs = {...vn, hpi: 'Hay đi trong lúc ngủ', rx: [{id: 'z0', drugId: 'zolpi10', s: 0, tr: 0, c: 0, t: 1, days: 5}]};
+                const va = {...vh, mental: {sx: ['gad_a', 'gad_1', 'gad_3', 'gad_9', 'gad_15', 'gad_16'], hist: [], excl: ['organic'], weeks: 30, impair: 'marked'}};
+                return [B(vh, 'levoth50'), B(vh, 'mph5'), B(vh, 'amio200'), B(vn, 'levoth50'), B(vn, 'amio200'), Math.max(0, ...checkAll(P, vs).items.filter(i => (i.lines || []).includes('z0')).map(i => i.lv)), psyDx(P, va).sugs.some(s => s.code === 'F06.4')]; }""")
+            assert r == [True, True, True, False, False, 3, True], r
+            # Rối loạn khí sắc thực tổn F06.3x + ICD E03.x (bác sĩ đặt 2026-12-12; ICD-10 bản VN tr. 58–61)
+            r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), visits: []}, V = JSON.parse(JSON.stringify(curV())), D = ['dep_mood', 'dep_anhed', 'dep_energy', 'dep_conc', 'dep_appetite'], M = ['man_mood', 'man_act', 'man_talk', 'man_flight'];
+                const t = (sx, excl, weeks, hist) => psyDx(P, {...V, orders: [], mental: {sx, hist: hist || [], excl, weeks, impair: 'marked'}}).sugs.filter(s => /^F06\.3/.test(s.code)).map(s => s.code + (s.ok ? '+' : '-')).join();
+                return [t(D, ['organic'], 8), t(D, [], 8), t(D, ['organic'], 1), t(M, ['organic'], 2), t(M, ['organic'], 2, ['dep']), t(D, ['organic'], 8, ['mania']), ['E03.9', 'E02', 'F06.32'].every(c => ICD.some(x => x[0] === c))]; }""")
+            assert r == ['F06.32+', '', 'F06.32-', 'F06.30+', 'F06.31+', 'F06.31+', True], r
             # Ca giả lập tuần 1 ngày 4 (2026-12-10, PGV-014): thuyên giảm + thuốc tâm thần dài hạn → xét nghiệm theo dõi điều trị; F41.2 → CTM, điện tim; gad_* → TSH
             r = pg.evaluate("""() => { const P = JSON.parse(JSON.stringify(curP())), V = JSON.parse(JSON.stringify(curV()));
                 const t = (meds, sx, orders) => { const p = {...P, conds: [], condNote: '', meds, visits: []}, v = {...V, hpi: '', reason: '', orders: orders || [], mental: {sx, hist: [], excl: [], weeks: 6, impair: 'none'}}; return psyDx(p, v).todo.join(' | '); };

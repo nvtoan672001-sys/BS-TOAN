@@ -1133,6 +1133,16 @@ const ICD = [
   ['E11.9','Đái tháo đường type 2',['diabetes']],
   ['E78.5','Rối loạn lipid máu',['dyslipid']],
   ['E66.9','Béo phì',[]],
+  // Suy giáp (bác sĩ yêu cầu 2026-12-12) — ICD-10 WHO 2019, tên tiếng Việt dịch sát
+  ['E02','Suy giáp cận lâm sàng do thiếu iốt',[]],
+  ['E03.0','Suy giáp bẩm sinh kèm bướu giáp lan toả',[]],
+  ['E03.1','Suy giáp bẩm sinh không kèm bướu giáp',[]],
+  ['E03.2','Suy giáp do thuốc và các chất ngoại sinh khác',[]],
+  ['E03.3','Suy giáp sau nhiễm trùng',[]],
+  ['E03.4','Teo tuyến giáp (mắc phải)',[]],
+  ['E03.5','Hôn mê phù niêm',[]],
+  ['E03.8','Suy giáp xác định khác',[]],
+  ['E03.9','Suy giáp, không xác định',[]],
   ['M10.9','Gút',['gout']],
   ['N18.3','Bệnh thận mạn giai đoạn 3',['ckd']],
   ['M17.9','Thoái hoá khớp gối',['oa']],
@@ -1281,6 +1291,10 @@ const ICD = [
   ['F06.1','Rối loạn căng trương lực thực tổn',[]],
   ['F06.2','Rối loạn hoang tưởng thực tổn (giống tâm thần phân liệt)',[]],
   ['F06.3','Rối loạn khí sắc (cảm xúc) thực tổn',[]],
+  ['F06.30','Rối loạn hưng cảm thực tổn',[]],
+  ['F06.31','Rối loạn lưỡng cực thực tổn',[]],
+  ['F06.32','Rối loạn trầm cảm thực tổn',[]],
+  ['F06.33','Rối loạn cảm xúc hỗn hợp thực tổn',[]],
   ['F06.5','Rối loạn phân ly thực tổn',[]],
   ['F06.6','Rối loạn cảm xúc không ổn định (suy nhược) thực tổn',[]],
   ['F06.9','Rối loạn tâm thần không biệt định do tổn thương, rối loạn chức năng não và bệnh cơ thể',[]],
@@ -2735,7 +2749,7 @@ const SCREEN = [
   {id:'vx_flu', grp:'vx', t:'Cúm mùa', every:12, when:c=>true, how:'Mọi người từ 6 tháng tuổi: mỗi năm 1 mũi (trẻ < 9 tuổi tiêm lần đầu: 2 mũi cách 4 tuần). Ưu tiên ≥ 65 tuổi, bệnh mạn tính, mang thai, nhân viên y tế, trẻ 6 tháng – 5 tuổi.'},
   {id:'vx_covid', grp:'vx', t:'COVID-19', every:12, when:c=>c.age>=18 || ['diabetes','ckd','cvd','heart_failure','asthma','copd','liver'].some(c.has) || c.has('pregnant') || c.dep || c.smoke!=='never', how:'Mọi người ≥ 18 tuổi (CDC 2026–2027); dưới 18 tuổi khi có nguy cơ cao. Ưu tiên nhóm nguy cơ cao (≥ 65 tuổi, bệnh mạn tính, suy giảm miễn dịch, mang thai, trầm cảm, đang hoặc từng hút thuốc lá): tiêm liều cập nhật theo hướng dẫn hiện hành, thường mỗi năm. Lưu ý: Pfizer dùng cho trẻ ≥ 5 tuổi.'},   // lưu ý bác sĩ thêm 2026-11-30; trầm cảm, hút thuốc: bác sĩ thêm 2026-12-07 (danh sách bệnh nền nguy cơ cao của CDC, bản 08/10/2026); mọi người ≥ 18 tuổi: bác sĩ đặt 2026-12-07 (CDC 2026–2027)
   {id:'vx_vzv', grp:'vx', t:'Thuỷ đậu (varicella)', every:0, when:c=>c.age>=1 && !c.has('pregnant'), how:'Lịch tiêm: + BYT: trẻ > 1 tuổi (đến 12 tuổi) chưa mắc: 1 liều; người lớn chưa có kháng thể: 2 liều (BYT 5642/2015, tr. 25). + NHP: trẻ 12–18 tháng tiêm 1 lần; 19 tháng – 13 tuổi chưa mắc: 1 lần; > 13 tuổi và người lớn: 2 lần cách nhau 4–8 tuần.'},   // bác sĩ soạn 2026-11-30; vắc xin sống — không hiện khi đang mang thai
-  {id:'vx_dengue', grp:'vx', t:'Sốt xuất huyết (Qdenga)', every:0, when:c=>c.age>=4, how:'Từ 4 tuổi trở lên: 2 liều 0,5 ml cách nhau 3 tháng, không cần xét nghiệm trước tiêm; chưa khuyến cáo liều nhắc. Chống chỉ định: mang thai, cho con bú, suy giảm miễn dịch; phụ nữ nên tránh có thai ≥ 1 tháng sau tiêm.'},
+  {id:'vx_dengue', grp:'vx', t:'Sốt xuất huyết (Qdenga)', every:0, when:c=>c.age>=4 && !c.has('pregnant') && !c.has('breastfeeding'), how:'Từ 4 tuổi trở lên: 2 liều 0,5 ml cách nhau 3 tháng, không cần xét nghiệm trước tiêm; chưa khuyến cáo liều nhắc. Chống chỉ định: mang thai, cho con bú, suy giảm miễn dịch; phụ nữ nên tránh có thai ≥ 1 tháng sau tiêm.'},
 ];
 
 const FAM_CANCER = {colon:'Đại trực tràng', stomach:'Dạ dày', breast:'Vú', liver:'Gan', lung:'Phổi'};

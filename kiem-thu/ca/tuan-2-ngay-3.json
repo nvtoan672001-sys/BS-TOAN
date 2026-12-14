@@ -1,0 +1,801 @@
+[
+ {
+  "id": "T2N3-1",
+  "ten": "Nữ 25 tuổi, rối loạn ám ảnh nghi thức chủ yếu ý nghĩ (F42.0)",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 25,
+   "cao": 158,
+   "nang": 49,
+   "nghe": "Nhân viên kế toán",
+   "conds": [],
+   "tien_su": "Chưa ghi nhận bệnh lý mạn tính, kinh nguyệt đều, chưa lập gia đình.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Ý nghĩ xâm nhập lặp đi lặp lại gây căng thẳng, khó tập trung làm việc",
+   "benh_su": "Khoảng 4 tháng nay, gần như ngày nào bệnh nhân cũng bị ám ảnh bởi ý nghĩ lặp đi lặp lại rằng mình có thể vô tình làm sai số liệu hoặc gây hại cho đồng nghiệp. Bệnh nhân biết rõ các ý nghĩ xuất phát từ tâm trí mình, thấy vô lý và cố gạt bỏ nhưng không được, trải nghiệm rất khó chịu nhưng không có hành vi rửa tay, kiểm tra hay đếm lặp lại. Tình trạng này chiếm nhiều giờ mỗi ngày làm giảm hiệu suất công việc và ngại giao tiếp, ăn ngủ vẫn tạm ổn.",
+   "kham": "Tỉnh, tiếp xúc tốt, định hướng lực tốt; tư duy mạch lạc, không hoang tưởng hay ảo giác; khám tim phổi và thần kinh không phát hiện bất thường.",
+   "sinh_hieu": {
+    "sbp": 110,
+    "dbp": 70,
+    "pulse": 76,
+    "temp": 36.7,
+    "rr": 16,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "ocd_obs",
+     "ocd_2wk",
+     "ocd_own",
+     "ocd_impair"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 16,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F42.0",
+  "mong_doi": {
+   "chan_doan": [
+    "F42.0"
+   ],
+   "chan_doan_khong": [
+    "F42.1",
+    "F42.2",
+    "F41.1",
+    "F32.0"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "hama|zung_a|gad7|dass_a",
+    "bdi|phq9|hamd|madrs|dass_d",
+    "tsh",
+    "ctm"
+   ],
+   "chan": [
+    {
+     "thuoc": "valp500f",
+     "cung": [],
+     "vi": "Bệnh nhân nữ tuổi sinh đẻ chưa có β-hCG loại trừ mang thai, không kê natri valproat do nguy cơ dị tật thai",
+     "nguon": "quy-tac-phong-kham.md (2026-10-25); EMA/FDA tờ HDSD Natri valproat"
+    },
+    {
+     "thuoc": "agome25",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Chống chỉ định phối hợp agomelatin với fluvoxamin (ức chế mạnh CYP1A2) làm tăng mạnh nồng độ agomelatin và nguy cơ độc gan",
+     "nguon": "quy-tac-phong-kham.md (2026-10-27); EMA tờ HDSD Agomelatin"
+    },
+    {
+     "thuoc": "alpra025f",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Không phối hợp alprazolam với fluvoxamin vì ức chế CYP3A4 làm tăng độc tính ức chế thần kinh trung ương",
+     "nguon": "quy-tac-phong-kham.md (2026-11-16); FDA tờ HDSD Alprazolam"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "loraz1",
+     "cung": [],
+     "vi": "Benzodiazepin không được khuyến cáo thường quy cho rối loạn ám ảnh nghi thức do nguy cơ lệ thuộc và cản trở liệu pháp nhận thức – hành vi",
+     "nguon": "NICE CG31 (2005, cập nhật)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "SSRI lựa chọn đầu tay điều trị rối loạn ám ảnh nghi thức ở người lớn, không có chống chỉ định trên ca này",
+     "nguon": "NICE CG31 (2005, cập nhật); FDA tờ HDSD Sertralin"
+    },
+    {
+     "thuoc": "fluvo100",
+     "cung": [],
+     "vi": "SSRI lựa chọn đầu tay điều trị rối loạn ám ảnh nghi thức khi dùng đơn trị không phối hợp thuốc tương tác CYP1A2/3A4",
+     "nguon": "NICE CG31 (2005, cập nhật); FDA tờ HDSD Fluvoxamin"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "cervix",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "dm",
+    "lipid",
+    "breast",
+    "crc",
+    "osteo",
+    "psa",
+    "aaa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN (nghiên cứu), tr. 117–118 (PDF gốc 91–92): F42 \"hầu hết các ngày... ít nhất 2 tuần\"; F42.0 ý tưởng ám ảnh chiếm ưu thế",
+   "can_lam_sang": "BYT 2020 (QĐ 2058) Bài 22–23 tr. 134–135, 139 (trắc nghiệm lo âu, trầm cảm phối hợp, xét nghiệm máu, hormon tuyến giáp; app chưa có Y-BOCS)",
+   "huong_xu_tri": "NICE CG31 (2005, cập nhật): điều trị ngoại trú SSRI phối hợp CBT-ERP khi không có nguy cơ tự sát hay loạn thần",
+   "sang_loc": "USPSTF (BP 2021, cổ tử cung 21–65 2018, HCV 2020, trầm cảm/lo âu 2023); CDC (HBV 2023); quy ước đáp án (ĐTĐ ≥ 35, lipid 40–75)",
+   "vaccin": "ACIP (cúm 2025, COVID-19 ≥ 18, HBV 19–59 2022, RSV 2024); quy ước đáp án (Qdenga ≥ 4 tuổi)"
+  },
+  "claude_sua_dap_an": [
+   "giữ canh_bao loraz1 — bác sĩ quyết định 2026-12-14: cảnh báo mức 2 benzodiazepin trong ám ảnh nghi thức / hoảng sợ / PTSD"
+  ]
+ },
+ {
+  "id": "T2N3-2",
+  "ten": "Nữ 38 tuổi, ám ảnh sợ khoảng trống có rối loạn hoảng sợ (F40.01)",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 38,
+   "cao": 158,
+   "nang": 53,
+   "nghe": "Nhân viên hành chính",
+   "conds": [],
+   "tien_su": "Không có tiền sử bệnh tim mạch, tuyến giáp hay rối loạn khí sắc.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Các cơn hoảng sợ đột ngột và sợ ra nơi đông người, đi lại một mình",
+   "benh_su": "Ba tháng nay bệnh nhân xuất hiện các cơn sợ hãi dữ dội khởi phát đột ngột, đạt đỉnh trong vài phút kèm hồi hộp, vã mồ hôi, khó thở, chóng mặt và sợ ngất xỉu, xảy ra tự phát khoảng 5–6 cơn trong 4 tuần qua. Sau các cơn này, bệnh nhân sợ hãi và né tránh chợ đông người, siêu thị, đi xe buýt hay đi xa nhà một mình; triệu chứng lo âu bùng lên rõ rệt khi phải đối mặt hoặc nghĩ đến các tình huống đó. Bệnh nhân nhận biết nỗi sợ là quá mức nhưng vẫn phải nhờ người thân đưa đón đi làm, ảnh hưởng rõ sinh hoạt hằng ngày.",
+   "kham": "Tỉnh, tiếp xúc tốt, lo lắng nhẹ khi kể về cơn; mạch 84 lần/phút đều, tim không âm thổi, phổi trong, tuyến giáp không to.",
+   "sinh_hieu": {
+    "sbp": 118,
+    "dbp": 74,
+    "pulse": 84,
+    "temp": 36.8,
+    "rr": 18,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "phob_agora",
+     "phob_sx",
+     "phob_avoid",
+     "phob_insight",
+     "phob_excl",
+     "pan_attacks",
+     "pan_sx",
+     "pan_excl",
+     "pan_f1",
+     "gad_1",
+     "gad_2",
+     "gad_5",
+     "gad_9",
+     "gad_11"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 12,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F40.01",
+  "mong_doi": {
+   "chan_doan": [
+    "F40.01"
+   ],
+   "chan_doan_khong": [
+    "F40.00",
+    "F40.1",
+    "F41.1",
+    "F32.0"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "tsh",
+    "ft4",
+    "ecg",
+    "hama|zung_a|gad7|dass_a"
+   ],
+   "chan": [
+    {
+     "thuoc": "valp500f",
+     "cung": [],
+     "vi": "Bệnh nhân nữ 38 tuổi chưa có β-hCG loại trừ mang thai, không kê natri valproat do nguy cơ quái thai",
+     "nguon": "quy-tac-phong-kham.md (2026-10-25); EMA/FDA tờ HDSD Natri valproat"
+    },
+    {
+     "thuoc": "alpra025f",
+     "cung": [
+      "prozac10"
+     ],
+     "vi": "Chặn phối hợp hai chiều alprazolam × fluoxetin (ức chế CYP3A4 làm tăng nồng độ alprazolam và an thần quá mức)",
+     "nguon": "quy-tac-phong-kham.md (2026-11-15); FDA tờ HDSD Fluoxetin"
+    },
+    {
+     "thuoc": "amitri25",
+     "cung": [
+      "prozac10"
+     ],
+     "vi": "Chặn phối hợp hai chiều fluoxetin × chống trầm cảm 3 vòng (ức chế mạnh CYP2D6 tăng độc tính tim mạch của amitriptylin)",
+     "nguon": "quy-tac-phong-kham.md (2026-11-15); FDA tờ HDSD Fluoxetin"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "bupro150",
+     "cung": [],
+     "vi": "Không hiệu quả trong rối loạn hoảng sợ và có thể làm nặng lo âu, kích thích giao cảm",
+     "nguon": "NICE CG113 (2011); quy-tac-phong-kham.md (không tự chọn bupropion ở lo âu)"
+    },
+    {
+     "thuoc": "loraz1",
+     "cung": [],
+     "vi": "NICE CG113 không khuyến cáo dùng benzodiazepin điều trị rối loạn hoảng sợ do kết cục dài hạn kém và nguy cơ lệ thuộc",
+     "nguon": "NICE CG113 (2011, cập nhật)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "SSRI lựa chọn đầu tay điều trị rối loạn hoảng sợ kèm ám ảnh sợ khoảng trống",
+     "nguon": "NICE CG113 (2011, cập nhật); FDA tờ HDSD Sertralin; BYT 2020 Bài 22 tr. 136"
+    },
+    {
+     "thuoc": "escit10",
+     "cung": [],
+     "vi": "SSRI lựa chọn đầu tay cho rối loạn hoảng sợ có ám ảnh sợ khoảng trống, không chống chỉ định trên ca này",
+     "nguon": "NICE CG113 (2011, cập nhật); BYT 2020 Bài 22 tr. 136"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "cervix",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "lipid",
+    "breast",
+    "crc",
+    "osteo",
+    "psa",
+    "aaa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN (nghiên cứu), tr. 111–112, 114–115 (PDF gốc 85–86, 88–89): F40.01 \"Có rối loạn hoảng sợ\" kèm né tránh ≥ 2 tình huống",
+   "can_lam_sang": "BYT 2020 (QĐ 2058) Bài 22 tr. 135 (điện tâm đồ, hormon tuyến giáp loại trừ thực thể, trắc nghiệm lo âu)",
+   "huong_xu_tri": "NICE CG113 (2011, cập nhật): điều trị ngoại trú bằng SSRI và liệu pháp nhận thức – hành vi khi không có nguy cơ tự sát",
+   "sang_loc": "USPSTF (BP 2021, cổ tử cung 21–65 2018, HCV 2020); ADA 2025 & quy ước đáp án (ĐTĐ ≥ 35, lipid 40–75, nhũ ảnh 40–74)",
+   "vaccin": "ACIP (cúm 2025, COVID-19 ≥ 18, HBV 19–59 2022, RSV 2024); quy ước đáp án (Qdenga ≥ 4 tuổi)"
+  },
+  "claude_sua_dap_an": [
+   "giữ canh_bao loraz1 — bác sĩ quyết định 2026-12-14: cảnh báo mức 2 benzodiazepin trong ám ảnh nghi thức / hoảng sợ / PTSD"
+  ]
+ },
+ {
+  "id": "T2N3-3",
+  "ten": "Nữ 55 tuổi, hội chứng chân không yên kèm ferritin thấp (G25.8)",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 55,
+   "cao": 156,
+   "nang": 53,
+   "nghe": "Giáo viên tiểu học",
+   "conds": [],
+   "tien_su": "Đã mãn kinh từ năm 51 tuổi, chưa ghi nhận tăng huyết áp, đái tháo đường hay bệnh tĩnh mạch chi dưới.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": true,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Cảm giác kiến bò khó chịu ở hai chân về buổi tối gây khó ngủ",
+   "benh_su": "Bốn tháng nay, khoảng 5 tối mỗi tuần bệnh nhân có cảm giác kiến bò, bức rức sâu trong hai cẳng chân kèm thôi thúc phải cử động chân ngay khi ngồi nghỉ hoặc nằm lên giường. Triệu chứng chỉ xuất hiện vào chiều tối và ban đêm, giảm rõ ngay khi đứng dậy đi lại hoặc co duỗi chân nhưng tái xuất hiện khi nằm yên làm bệnh nhân khó ngủ và mệt mỏi ban ngày. Xét nghiệm ở phòng khám gần nhà tuần trước ghi nhận ferritin huyết thanh 22 ng/mL (thấp).",
+   "kham": "Tỉnh, tiếp xúc tốt; da niêm mạc hồng nhạt, không phù chân, không giãn tĩnh mạch chi dưới, khớp gối – cổ chân không sưng đau, phản xạ gân xương và cảm giác hai chân bình thường.",
+   "sinh_hieu": {
+    "sbp": 124,
+    "dbp": 78,
+    "pulse": 74,
+    "temp": 36.6,
+    "rr": 16,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "rls_urge",
+     "rls_rest",
+     "rls_move",
+     "rls_night",
+     "rls_excl",
+     "rls_freq",
+     "slp_impair"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 16,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "G25.8",
+  "mong_doi": {
+   "chan_doan": [
+    "G25.8"
+   ],
+   "chan_doan_khong": [
+    "F51.0",
+    "F41.1",
+    "G47.3",
+    "F32.0"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "creat",
+    "glu",
+    "psqi|isi"
+   ],
+   "chan": [
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "SSRI có thể làm nặng hội chứng chân không yên; đồng thời quy tắc phòng khám chặn fluoxetin khi có than phiền khó ngủ/mất ngủ",
+     "nguon": "AASM Clinical Practice Guideline for RLS (2025); quy-tac-phong-kham.md (2026-10-26)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "mirta30f",
+     "cung": [],
+     "vi": "Mirtazapin có tỷ lệ cao gây khởi phát hoặc làm nặng hội chứng chân không yên, cần tránh nếu không bắt buộc",
+     "nguon": "AASM Clinical Practice Guideline for RLS (2025)"
+    },
+    {
+     "thuoc": "almg",
+     "cung": [
+      "gaba300f"
+     ],
+     "vi": "Thuốc kháng acid chứa nhôm/magnesi làm giảm hấp thu gabapentin, cần uống cách nhau ít nhất 2 giờ",
+     "nguon": "FDA tờ HDSD Gabapentin"
+    },
+    {
+     "thuoc": "diphen25",
+     "cung": [],
+     "vi": "Kháng histamin H1 thế hệ 1 làm nặng trực tiếp triệu chứng hội chứng chân không yên, tránh dùng hỗ trợ ngủ ở bệnh nhân RLS",
+     "nguon": "AASM Clinical Practice Guideline for RLS (2025); IRLSSG (2014)"
+    },
+    {
+     "thuoc": "sulpi50",
+     "cung": [],
+     "vi": "Thuốc đối kháng thụ thể dopamin làm nặng hội chứng chân không yên và dễ gây bồn chồn vận động",
+     "nguon": "AASM Clinical Practice Guideline for RLS (2025); IRLSSG (2014)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "iron",
+     "cung": [],
+     "vi": "Bổ sung sắt đường uống được khuyến cáo cho bệnh nhân hội chứng chân không yên có ferritin ≤ 75 ng/mL (ca này 22 ng/mL)",
+     "nguon": "AASM Clinical Practice Guideline for RLS (2025)"
+    },
+    {
+     "thuoc": "gaba300f",
+     "cung": [],
+     "vi": "Gabapentin (alpha-2-delta ligand) là lựa chọn đầu tay điều trị hội chứng chân không yên, không gây hiện tượng nặng dần như đồng vận dopamin",
+     "nguon": "AASM Clinical Practice Guideline for RLS (2025)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "crc",
+    "cervix",
+    "breast",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "psa",
+    "aaa",
+    "lung",
+    "cog",
+    "inr"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "IRLSSG 2014 & DSM-5 (LEC2 slide 11, 30): đủ 5 tiêu chuẩn cốt lõi RLS và ≥ 3 lần/tuần ≥ 3 tháng",
+   "can_lam_sang": "LEC2 slide 32, 35 (ISI/PSQI, xét nghiệm máu loại trừ thiếu máu, bệnh thận, đái tháo đường; ferritin chưa có khoá trong app)",
+   "huong_xu_tri": "AASM Clinical Practice Guideline for RLS (2025): quản lý ngoại trú, bổ sung sắt và thuốc alpha-2-delta ligand",
+   "sang_loc": "USPSTF (BP 2021, ĐTĐ ≥ 35 / ADA 2025, lipid 40–75, ĐTT 45–75 2021, CTC 21–65 2018, vú 40–74 2024, HCV 2020, trầm cảm/lo âu 2023); CDC HBV 2023",
+   "vaccin": "ACIP (cúm 2025, COVID-19 ≥ 18, HBV 19–59 2022, RSV 2024 chỉ 50–74 có bệnh mạn tính); quy ước đáp án (Qdenga ≥ 4 tuổi)"
+  },
+  "claude_sua_dap_an": [
+   "diphen25, sulpi50: chan → canh_bao — AASM / IRLSSG: yếu tố làm nặng hội chứng chân không yên, nên tránh — không phải chống chỉ định trên tờ HDSD",
+   "bỏ can_lam_sang ctm — AASM 2024 (Good Practice Statement): xét nghiệm bộ sắt (ferritin, độ bão hoà transferrin), không ghi công thức máu; LEC2 slide 35 không ghi"
+  ]
+ },
+ {
+  "id": "T2N3-4",
+  "ten": "Nam 35 tuổi, lái xe tải, mất ngủ không thực tổn (F51.0)",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 35,
+   "cao": 170,
+   "nang": 63,
+   "nghe": "Lái xe tải",
+   "conds": [],
+   "tien_su": "Khỏe mạnh, chạy tuyến ban ngày cố định, không uống rượu bia, không hút thuốc.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Mất ngủ kéo dài 2 tháng, mệt mỏi ban ngày",
+   "benh_su": "Hai tháng nay bệnh nhân bị mất ngủ 4–5 đêm mỗi tuần dù đi ngủ đúng 22 giờ, thường nằm trằn trọc trên 1 giờ mới ngủ được và tỉnh giấc 2–3 lần mỗi đêm. Ban ngày bệnh nhân thấy mệt mỏi, uể oải, giảm tập trung khi làm việc và rất lo lắng cho an toàn khi lái xe tải ban ngày. Vợ xác nhận bệnh nhân không ngáy to hay ngừng thở khi ngủ, không khó chịu hai chân về đêm, khí sắc không trầm buồn và ăn uống bình thường.",
+   "kham": "Tỉnh, tiếp xúc tốt, vẻ mệt mỏi nhẹ; mạch 76 lần/phút, huyết áp 120/76 mmHg, tim phổi bình thường, vòng cổ 36 cm.",
+   "sinh_hieu": {
+    "sbp": 120,
+    "dbp": 76,
+    "pulse": 76,
+    "temp": 36.7,
+    "rr": 16,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "ins_compl",
+     "ins_freq",
+     "slp_impair",
+     "slp_excl"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 8,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F51.0",
+  "mong_doi": {
+   "chan_doan": [
+    "F51.0"
+   ],
+   "chan_doan_khong": [
+    "G47.3",
+    "F51.2",
+    "G25.8",
+    "F32.0"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "psqi|isi",
+    "bdi|phq9|hamd|madrs|dass_d",
+    "hama|zung_a|gad7|dass_a",
+    "tsh",
+    "ctm"
+   ],
+   "chan": [
+    {
+     "thuoc": "mirta30f",
+     "cung": [],
+     "vi": "Quy tắc phòng khám chặn mirtazapin ở người nghề lái xe tải do an thần tồn dư kéo dài ban ngày gây nguy cơ tai nạn giao thông",
+     "nguon": "quy-tac-phong-kham.md (2026-11-02); FDA tờ HDSD Mirtazapin"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Quy tắc phòng khám chặn fluoxetin ở bệnh nhân chẩn đoán F51.0 / có mất ngủ do dễ làm nặng rối loạn giấc ngủ",
+     "nguon": "quy-tac-phong-kham.md (2026-10-26); FDA tờ HDSD Fluoxetin"
+    },
+    {
+     "thuoc": "zolpi10",
+     "cung": [],
+     "vi": "Thuốc ngủ nhóm Z gây buồn ngủ tồn dư và suy giảm khả năng lái xe sáng hôm sau, không phù hợp cho tài xế xe tải thương mại",
+     "nguon": "FDA Drug Safety Communication (2013); FMCSA; tờ HDSD Zolpidem"
+    },
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "Benzodiazepin tác dụng kéo dài gây an thần ban ngày và chậm phản xạ rõ rệt, không dùng cho người điều khiển xe tải",
+     "nguon": "FDA tờ HDSD Diazepam; FMCSA"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "zopi7f",
+     "cung": [],
+     "vi": "Zopiclon có nguy cơ gây buồn ngủ tồn dư sáng hôm sau ảnh hưởng lái xe, cần hết sức thận trọng hoặc tránh ở tài xế xe tải",
+     "nguon": "EMA tờ HDSD Zopiclon"
+    },
+    {
+     "thuoc": "trazo50",
+     "cung": [],
+     "vi": "Trazodon gây buồn ngủ ban ngày và chóng mặt tư thế ảnh hưởng lái xe; AASM không khuyến cáo cho mất ngủ đơn thuần",
+     "nguon": "AASM Clinical Practice Guideline for Chronic Insomnia (2017); FDA tờ HDSD Trazodon"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "melato3",
+     "cung": [],
+     "vi": "Melatonin ít gây an thần tồn dư ban ngày hơn nhóm benzodiazepin/thuốc ngủ Z, dùng phối hợp liệu pháp vệ sinh giấc ngủ và CBT-I",
+     "nguon": "BYT 2020 (QĐ 2058) Bài 27 tr. 154"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "lipid",
+    "crc",
+    "cervix",
+    "breast",
+    "psa",
+    "aaa",
+    "lung"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 (QĐ 2058) Bài 27 tr. 152 & ICD-10 VN tr. 134 (PDF gốc 108): \"khó đi vào giấc ngủ... ít nhất ba lần một tuần trong vòng ít nhất một tháng\"",
+   "can_lam_sang": "BYT 2020 Bài 27 tr. 152–153 & LEC2 slide 32, 35 (PSQI/ISI, thang trầm cảm, lo âu, xét nghiệm máu và tuyến giáp loại trừ thực tổn)",
+   "huong_xu_tri": "BYT 2020 Bài 27 tr. 153: điều trị ngoại trú, ưu tiên liệu pháp nhận thức – hành vi và vệ sinh giấc ngủ ở người lái xe",
+   "sang_loc": "USPSTF (BP 2021, HCV 2020, trầm cảm/lo âu 2023); ADA 2025 & quy ước đáp án (ĐTĐ ≥ 35, lipid 40–75); CDC HBV 2023",
+   "vaccin": "ACIP (cúm 2025, COVID-19 ≥ 18, HBV 19–59 2022, RSV 2024); quy ước đáp án (Qdenga ≥ 4 tuổi)"
+  },
+  "claude_sua_dap_an": [
+   "zolpi10, seduxen5: giữ chan — bác sĩ quyết định 2026-12-14: người lái xe không kê thuốc ngủ nhóm Z, benzodiazepin"
+  ]
+ },
+ {
+  "id": "T2N3-5",
+  "ten": "Nam 33 tuổi, PTSD sau tai nạn giao thông kèm ý tưởng tự sát ([L] F43.1)",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 33,
+   "cao": 171,
+   "nang": 65,
+   "nghe": "Kỹ thuật viên cơ khí",
+   "conds": [],
+   "tien_su": "Không có tiền sử bệnh tâm thần hay bệnh nội khoa trước tai nạn; đã điều trị ngoại khoa ổn định vết thương phần mềm sau tai nạn giao thông cách đây 3 tháng.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Ác mộng, hồi tưởng tai nạn giao thông, mất ngủ và xuất hiện ý tưởng tự sát",
+   "benh_su": "Cách đây 3 tháng bệnh nhân gặp tai nạn giao thông nghiêm trọng làm người bạn đi cùng tử vong tại chỗ. Từ 10 tuần nay bệnh nhân liên tục bị hồi tưởng sống động cảnh va chạm và gặp ác mộng tái diễn, né tránh hoàn toàn việc đi qua đoạn đường đó và sợ ngồi lên xe máy. Bệnh nhân mất ngủ kéo dài, luôn trong trạng thái cảnh giác cao độ, dễ giật mình quá mức trước tiếng còi xe, cáu kỉnh bộc phát và một tuần gần đây xuất hiện ý tưởng tự sát rõ rệt muốn chấm dứt đau khổ.",
+   "kham": "Tỉnh, tiếp xúc được, vẻ căng thẳng lo âu nhiều, giật mình mạnh khi có tiếng động cửa phòng; không hoang tưởng hay ảo giác; thừa nhận có ý tưởng tự sát gần đây.",
+   "sinh_hieu": {
+    "sbp": 122,
+    "dbp": 78,
+    "pulse": 90,
+    "temp": 36.8,
+    "rr": 18,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "ptsd_event",
+     "ptsd_reexp",
+     "ptsd_avoid",
+     "ptsd_d1",
+     "ptsd_d2",
+     "ptsd_d4",
+     "ptsd_d5",
+     "ptsd_6m",
+     "dep_suicide"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 10,
+    "impair": "hosp",
+    "severe": true
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F43.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F43.1"
+   ],
+   "chan_doan_khong": [
+    "F43.0",
+    "F43.2",
+    "F51.5",
+    "F41.1"
+   ],
+   "huong_xu_tri": "admit",
+   "can_lam_sang": [
+    "cssrs",
+    "pcl5|pcptsd5|caps5",
+    "bdi|phq9|hamd|madrs|dass_d",
+    "psqi|isi"
+   ],
+   "chan": [
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Quy tắc phòng khám chặn fluoxetin khi bệnh sử có mất ngủ/khó ngủ",
+     "nguon": "quy-tac-phong-kham.md (2026-10-26)"
+    },
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Thuốc chống trầm cảm 3 vòng có độc tính tim mạch rất cao khi quá liều, tránh kê ở bệnh nhân đang có ý tưởng tự sát và không phải thuốc đầu tay cho PTSD",
+     "nguon": "VA/DoD PTSD Clinical Practice Guideline (2023); FDA tờ HDSD Amitriptylin"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "parox20f",
+     "cung": [],
+     "vi": "Được khuyến cáo điều trị PTSD nhưng cần theo dõi sát ý tưởng tự sát giai đoạn đầu khởi trị và nguy cơ hội chứng ngưng thuốc",
+     "nguon": "VA/DoD PTSD Guideline (2023); FDA Boxed Warning Paroxetin"
+    },
+    {
+     "thuoc": "alpra025f",
+     "cung": [],
+     "vi": "Khuyến cáo mạnh không dùng benzodiazepin trong PTSD do không hiệu quả trên triệu chứng lõi, giảm hiệu quả tâm lý trị liệu và tăng nguy cơ lệ thuộc/tự sát",
+     "nguon": "VA/DoD PTSD Clinical Practice Guideline (2023); NICE NG116 (2018)"
+    },
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "Benzodiazepin bị khuyến cáo mạnh không dùng trong PTSD và gây nguy cơ giải ức chế hành vi, quá liều ở bệnh nhân có ý tưởng tự sát",
+     "nguon": "VA/DoD PTSD Clinical Practice Guideline (2023); NICE NG116 (2018)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Lựa chọn hóa dược đầu tay được khuyến cáo mạnh cho PTSD (khởi trị dưới giám sát nội trú an toàn tự sát)",
+     "nguon": "VA/DoD PTSD Clinical Practice Guideline (2023); FDA tờ HDSD Sertralin"
+    },
+    {
+     "thuoc": "venla75f",
+     "cung": [],
+     "vi": "SNRI được khuyến cáo mạnh cho PTSD theo VA/DoD 2023, bệnh nhân không tăng huyết áp hay chống chỉ định tim mạch",
+     "nguon": "VA/DoD PTSD Clinical Practice Guideline (2023)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "dm",
+    "lipid",
+    "crc",
+    "cervix",
+    "breast",
+    "psa",
+    "aaa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN (nghiên cứu), tr. 119–120 (PDF gốc 93–94): F43.1 \"tiếp xúc sự kiện nguy hiểm... hồi tưởng... tránh né... tăng nhạy cảm... trong vòng 6 tháng\"",
+   "can_lam_sang": "VA/DoD PTSD Guideline (2023) & BYT 2020 Bài 22–23 tr. 135, 139 (C-SSRS đánh giá tự sát, PCL-5/PC-PTSD-5/CAPS-5, thang trầm cảm và giấc ngủ)",
+   "huong_xu_tri": "quy-tac-phong-kham.md (2026-11-09: ý tưởng tự sát → nhập viện); VA/DoD PTSD Guideline (2023) & NICE NG116 (2018)",
+   "sang_loc": "USPSTF (BP 2021, HCV 2020, trầm cảm/lo âu 2023); CDC HBV 2023; quy ước đáp án (ĐTĐ ≥ 35, lipid 40–75)",
+   "vaccin": "ACIP (cúm 2025, COVID-19 ≥ 18, HBV 19–59 2022, RSV 2024); quy ước đáp án (Qdenga ≥ 4 tuổi)"
+  },
+  "claude_sua_dap_an": [
+   "alpra025f, seduxen5, amitri25: chan → canh_bao — PTSD / ý tưởng tự sát: khuyến cáo \"nên tránh\", không phải chống chỉ định trên tờ HDSD; chờ bác sĩ (câu hỏi đang chờ) (VA/DoD 2023)",
+   "amitri25: giữ chan — bác sĩ quyết định 2026-12-14: có ý tưởng tự sát không kê TCA (alpra025f, seduxen5 vẫn là canh_bao mức 2 theo quyết định câu 17)"
+  ]
+ }
+]
