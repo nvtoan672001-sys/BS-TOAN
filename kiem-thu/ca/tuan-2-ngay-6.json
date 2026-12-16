@@ -1,0 +1,776 @@
+[
+ {
+  "id": "T2N6-1",
+  "ten": "Nữ 31 tuổi, ám ảnh sợ đặc hiệu độ cao (F40.2), ưu tiên liệu pháp tâm lý",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 31,
+   "cao": 158,
+   "nang": 50,
+   "nghe": "Nhân viên văn phòng",
+   "conds": [],
+   "tien_su": "Chưa phát hiện bệnh mạn tính. Không tiền sử trầm cảm, hưng cảm hay động kinh.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Sợ độ cao nặng, né tránh nhà cao tầng và cầu vượt",
+   "benh_su": "Khoảng 8 tháng nay, mỗi khi lên tầng cao, đứng gần ban công, đi thang máy kính hoặc qua cầu vượt, bệnh nhân lập tức sợ hãi dữ dội, hồi hộp tim đập mạnh, vã mồ hôi, run tay và chóng mặt. Triệu chứng chỉ xảy ra khi ở nơi cao hoặc nghĩ đến độ cao, khiến bệnh nhân né tránh triệt để và phải từ chối công việc tại văn phòng tầng 15. Bệnh nhân tự nhận thấy nỗi sợ là quá mức và vô lý nhưng không kiểm soát được; ngủ và ăn uống bình thường, không buồn chán, không sợ đám đông hay giao tiếp xã hội, không ý nghĩ tự hại.",
+   "kham": "Tỉnh, tiếp xúc tốt, định hướng đúng, khí sắc ổn định, không hoang tưởng, không ảo giác. Tim đều, phổi trong, tuyến giáp không to.",
+   "sinh_hieu": {
+    "sbp": 115,
+    "dbp": 72,
+    "pulse": 76,
+    "temp": 36.6,
+    "rr": 16,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "phob_specific",
+     "phob_sx",
+     "phob_avoid",
+     "phob_insight",
+     "phob_excl"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 32,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F40.2",
+  "mong_doi": {
+   "chan_doan": [
+    "F40.2"
+   ],
+   "chan_doan_khong": [
+    "F40.00",
+    "F40.01",
+    "F40.1",
+    "F41.0",
+    "F41.1"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "hama|zung_a|gad7|dass_a",
+    "tsh",
+    "ecg"
+   ],
+   "chan": [
+    {
+     "thuoc": "valp500n",
+     "cung": [],
+     "vi": "Bệnh nhân nữ trong độ tuổi sinh đẻ chưa có kết quả β-hCG loại trừ mang thai, không được kê natri valproat do nguy cơ quái thai",
+     "nguon": "Quy tắc phòng khám (2026-10-25); EMA/FDA Valproate"
+    },
+    {
+     "thuoc": "agome25",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Fluvoxamin ức chế mạnh CYP1A2 làm tăng nồng độ agomelatin rất cao, chống chỉ định phối hợp",
+     "nguon": "EMA SmPC Agomelatin; Quy tắc phòng khám (2026-10-27)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [
+      "amitri25"
+     ],
+     "vi": "Fluoxetin ức chế mạnh CYP2D6 làm tăng nồng độ và độc tính tim mạch của amitriptylin, tăng nguy cơ hội chứng serotonin",
+     "nguon": "FDA Fluoxetine label; Quy tắc phòng khám (2026-11-15)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "alpra025n",
+     "cung": [],
+     "vi": "Ưu tiên liệu pháp phơi nhiễm/CBT cho ám ảnh sợ đặc hiệu; benzodiazepin dùng kéo dài gây lệ thuộc và có thể cản trở hiệu quả liệu pháp phơi nhiễm, chỉ cân nhắc thận trọng ngắn hạn theo tình huống bất khả kháng",
+     "nguon": "WFSBP Guidelines for Anxiety Disorders (2023); NICE"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "propra40",
+     "cung": [],
+     "vi": "Chẹn beta giao cảm có thể hỗ trợ giảm triệu chứng thần kinh thực vật (hồi hộp, run) theo tình huống khi cần, không có hen/COPD hay nhịp chậm",
+     "nguon": "BYT 2020 (QĐ 2058/QĐ-BYT) Bài 22 trang PDF 136; WFSBP (2023)"
+    },
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "SSRI dung nạp tốt, có thể cân nhắc nếu ám ảnh sợ nặng không đáp ứng tâm lý trị liệu; không có chống chỉ định theo quy tắc phòng khám",
+     "nguon": "BYT 2020 (QĐ 2058/QĐ-BYT) Bài 22 trang PDF 136; WFSBP (2023)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "cervix",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "breast",
+    "crc",
+    "osteo",
+    "dm",
+    "psa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 bản VN (trang PDF gốc 87–88, sách 113–114), F40.2: \"Sợ hãi rõ nét một đồ vật hoặc tình huống cụ thể\"",
+   "can_lam_sang": "BYT 2020 (QĐ 2058/QĐ-BYT), Bài 22 trang PDF 135: trắc nghiệm lo âu, điện tâm đồ, hormon tuyến giáp loại trừ thực thể",
+   "huong_xu_tri": "WFSBP Guidelines for Anxiety Disorders (2023) & NICE: liệu pháp phơi nhiễm / CBT ngoại trú là lựa chọn đầu tay cho F40.2",
+   "sang_loc": "USPSTF: tăng huyết áp ≥ 18 tuổi (2021), ung thư cổ tử cung 21–65 tuổi (2018/2024), viêm gan B/C ≥ 18 tuổi (CDC 2023/USPSTF 2020); bẫy chưa đủ tuổi nhũ ảnh (< 40), ĐTT (< 45), loãng xương (< 65 chưa mãn kinh), ĐTĐ (< 35 BMI 20,0), sai giới PSA",
+   "vaccin": "ACIP/CDC (2024–2025): cúm, COVID-19 ≥ 18 tuổi, viêm gan B 19–59 tuổi (ACIP 2022); Qdenga ≥ 4 tuổi (quy ước phòng khám); bẫy RSV (< 50 tuổi không bệnh nền), Rotavirus & TCMR (trẻ em)"
+  }
+ },
+ {
+  "id": "T2N6-2",
+  "ten": "Nam 40 tuổi, ác mộng lặp lại nửa sau đêm (F51.5)",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 40,
+   "cao": 170,
+   "nang": 64,
+   "nghe": "Kỹ sư phần mềm",
+   "conds": [],
+   "tien_su": "Khỏe mạnh, không tiền sử chấn thương hay sang chấn tâm lý nặng, không động kinh, không dùng thuốc điều trị dài hạn.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Thường xuyên gặp ác mộng kinh sợ nửa sau đêm, mệt mỏi ban ngày",
+   "benh_su": "Khoảng 3 tháng nay, bệnh nhân lặp lại 2–3 lần mỗi tuần các giấc mơ kinh sợ như bị rượt đuổi hoặc rơi từ trên cao đe dọa tính mạng, thường xảy ra vào nửa sau đêm khoảng 3–4 giờ sáng. Khi giật mình tỉnh dậy, bệnh nhân nhớ rất rõ chi tiết giấc mơ, tỉnh táo và định hướng ngay lập tức nhưng lo sợ không dám ngủ tiếp, dẫn đến mệt mỏi và giảm tập trung trong công việc ban ngày. Không có sự kiện sang chấn tâm lý nặng trước đó, không đi lại hay la hét lú lẫn đầu đêm, không ngáy to, ăn uống bình thường, không ý tưởng tự sát.",
+   "kham": "Tỉnh, tiếp xúc tốt, định hướng không gian thời gian và bản thân chính xác, khí sắc bình thường, không hoang tưởng, không ảo giác. Tim đều, phổi trong, khám thần kinh không có dấu thần kinh khu trú.",
+   "sinh_hieu": {
+    "sbp": 122,
+    "dbp": 76,
+    "pulse": 74,
+    "temp": 36.7,
+    "rr": 16,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "nm_dream",
+     "slp_impair",
+     "slp_excl"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 12,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F51.5",
+  "mong_doi": {
+   "chan_doan": [
+    "F51.5"
+   ],
+   "chan_doan_khong": [
+    "F51.4",
+    "F51.3",
+    "F51.0",
+    "F43.1"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "psqi|isi",
+    "bdi|phq9|hamd|madrs|dass_d",
+    "hama|zung_a|gad7|dass_a"
+   ],
+   "chan": [
+    {
+     "thuoc": "agome25",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Fluvoxamin ức chế mạnh CYP1A2 làm tăng nồng độ agomelatin rất cao, chống chỉ định phối hợp",
+     "nguon": "EMA SmPC Agomelatin; Quy tắc phòng khám (2026-10-27)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [
+      "amitri25"
+     ],
+     "vi": "Fluoxetin ức chế mạnh CYP2D6 làm tăng độc tính tim mạch của amitriptylin và tăng nguy cơ hội chứng serotonin",
+     "nguon": "FDA Fluoxetine label; Quy tắc phòng khám (2026-11-15)"
+    },
+    {
+     "thuoc": "alpra025n",
+     "cung": [
+      "clari500"
+     ],
+     "vi": "Clarithromycin ức chế mạnh CYP3A4 làm tăng nồng độ alprazolam và nguy cơ an thần/ức chế hô hấp quá mức, không phối hợp",
+     "nguon": "FDA Alprazolam label; Quy tắc phòng khám (2026-11-16)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "venla75n",
+     "cung": [],
+     "vi": "AASM khuyến cáo không dùng venlafaxin cho rối loạn ác mộng do không có lợi ích và có thể làm tăng giấc mơ sống động",
+     "nguon": "AASM Position Paper for Treatment of Nightmare Disorder (Morgenthaler et al., 2018)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "trazo50",
+     "cung": [],
+     "vi": "Trazodon là một trong các lựa chọn hóa dược có thể cân nhắc theo AASM nếu cần hỗ trợ ngoài liệu pháp tập dượt hình ảnh (IRT), không có chống chỉ định trên bệnh nhân này",
+     "nguon": "AASM Position Paper for Treatment of Nightmare Disorder (2018)"
+    },
+    {
+     "thuoc": "gaba300n",
+     "cung": [],
+     "vi": "Gabapentin có thể cân nhắc trong rối loạn ác mộng theo AASM khi tâm lý trị liệu chưa đủ đáp ứng, bệnh nhân chức năng thận bình thường",
+     "nguon": "AASM Position Paper for Treatment of Nightmare Disorder (2018)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "breast",
+    "crc",
+    "psa",
+    "aaa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 bản VN (trang PDF gốc 110, sách 136), F51.5: \"nhớ lại rõ ràng và chi tiết những giấc mơ gây kinh sợ\"",
+   "can_lam_sang": "BYT 2020 (QĐ 2058/QĐ-BYT) Bài 27 trang PDF 152 & LEC2 Slide 32: đánh giá giấc ngủ (PSQI/ISI), tầm soát trầm cảm và lo âu đi kèm",
+   "huong_xu_tri": "AASM Position Paper for Treatment of Nightmare Disorder (2018): ưu tiên liệu pháp tập dượt hình ảnh (IRT) / CBT ngoại trú",
+   "sang_loc": "USPSTF & quy ước phòng khám: huyết áp ≥ 18 tuổi, ĐTĐ ≥ 35 tuổi (ADA 2025), lipid 40–75 tuổi (USPSTF 2022), viêm gan B/C ≥ 18 tuổi, trầm cảm/lo âu ≥ 12 tuổi; bẫy sai giới (cổ tử cung, vú) và chưa đủ tuổi ĐTT (< 45), PSA (< 55), AAA (< 65 không hút thuốc)",
+   "vaccin": "ACIP/CDC (2024–2025): cúm, COVID-19 ≥ 18 tuổi, viêm gan B 19–59 tuổi (ACIP 2022); Qdenga ≥ 4 tuổi (quy ước phòng khám); bẫy RSV (< 50 tuổi không bệnh nền), Rotavirus & TCMR (trẻ em)"
+  },
+  "claude_sua_dap_an": [
+   "clona2: bỏ khỏi canh_bao — AASM 2018 (Morgenthaler, JCSM) ghi clonazepam \"không khuyến cáo\" cho ác mộng LIÊN QUAN PTSD; ca này không sang chấn (rối loạn ác mộng vô căn) nên không áp được"
+  ]
+ },
+ {
+  "id": "T2N6-3",
+  "ten": "Nữ 27 tuổi, rối loạn nhịp thức – ngủ do làm ca đêm (G47.2)",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 27,
+   "cao": 160,
+   "nang": 51,
+   "nghe": "Điều dưỡng trực ca đêm",
+   "conds": [],
+   "tien_su": "Khỏe mạnh, không mang thai, không cho con bú, không bệnh tim mạch hay động kinh, không dùng thuốc dài hạn.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Mất ngủ ban ngày sau ca đêm và buồn ngủ nhiều trong ca trực đêm",
+   "benh_su": "Khoảng 3 tháng nay từ khi chuyển sang làm ca đêm cố định (22h–6h), bệnh nhân thường xuyên mất ngủ khi về nhà ngủ ban ngày (chỉ ngủ được 3–4 giờ, dễ tỉnh giấc) và buồn ngủ nặng, giảm tỉnh táo vào nửa sau ca đêm gần như hằng ngày. Tình trạng lệch nhịp thức – ngủ gây mệt mỏi, giảm hiệu suất làm việc rõ rệt và tăng nguy cơ sai sót nghề nghiệp. Bệnh nhân ăn uống bình thường, không ngáy to, không cơn mất trương lực cơ khi cười hay xúc động, không buồn chán hay lo âu lan tỏa, không dùng rượu hay chất kích thích.",
+   "kham": "Tỉnh, tiếp xúc tốt, định hướng đúng, khí sắc bình thường, không hoang tưởng, không ảo giác. Tim đều, phổi trong, tuyến giáp không to.",
+   "sinh_hieu": {
+    "sbp": 112,
+    "dbp": 70,
+    "pulse": 74,
+    "temp": 36.6,
+    "rr": 16,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "cir_mismatch",
+     "slp_impair",
+     "slp_excl"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 12,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "G47.2",
+  "mong_doi": {
+   "chan_doan": [
+    "G47.2",
+    "F51.2"
+   ],
+   "chan_doan_khong": [
+    "F51.0",
+    "G47.3",
+    "G47.4",
+    "F41.1"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "psqi|isi",
+    "ess",
+    "tsh"
+   ],
+   "chan": [
+    {
+     "thuoc": "valp500n",
+     "cung": [],
+     "vi": "Bệnh nhân nữ trong độ tuổi sinh đẻ chưa có kết quả β-hCG loại trừ mang thai, quy tắc phòng khám không cho kê natri valproat",
+     "nguon": "Quy tắc phòng khám (2026-10-25); EMA/FDA Valproate"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Bệnh sử có mất ngủ (mất ngủ ban ngày sau ca đêm); quy tắc phòng khám chặn fluoxetin khi có mất ngủ",
+     "nguon": "Quy tắc phòng khám (2026-10-26)"
+    },
+    {
+     "thuoc": "bupro150",
+     "cung": [],
+     "vi": "Bệnh sử có mất ngủ; quy tắc phòng khám chặn bupropion khi có mất ngủ",
+     "nguon": "Quy tắc phòng khám (2026-11-12, 2026-11-16)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "AASM khuyến cáo không dùng benzodiazepin cho mất ngủ do làm ca đêm vì nguy cơ buồn ngủ tồn dư khi trực ca và lệ thuộc thuốc",
+     "nguon": "AASM Clinical Practice Guideline for Management of Shift Work Disorder (2026)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "melato3",
+     "cung": [],
+     "vi": "Melatonin uống trước giấc ngủ ban ngày giúp hỗ trợ điều chỉnh nhịp thức – ngủ và cải thiện giấc ngủ ở người làm ca đêm",
+     "nguon": "AASM Shift Work Disorder Guideline (2026); BYT 2020 Bài 27 trang PDF 154"
+    },
+    {
+     "thuoc": "moda200",
+     "cung": [],
+     "vi": "Modafinil được FDA phê duyệt và AASM gợi ý dùng trước ca đêm để cải thiện tỉnh táo, giảm buồn ngủ quá mức trong rối loạn làm ca đêm (G47.2)",
+     "nguon": "FDA Modafinil label; AASM Shift Work Disorder Guideline (2026)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "cervix",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "breast",
+    "crc",
+    "osteo",
+    "dm",
+    "psa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 WHO G47.2 / ICSD-3 (2014) & ICD-10 VN (PDF gốc 109, sách 135): \"Nhịp thức ngủ của bệnh nhân không đồng bộ\"",
+   "can_lam_sang": "LEC2 Slide 32 & 35: thang chất lượng giấc ngủ (PSQI/ISI), thang buồn ngủ Epworth (ESS), chức năng tuyến giáp (TSH) loại trừ nguyên nhân cơ thể",
+   "huong_xu_tri": "AASM Shift Work Disorder Guideline (2026) & LEC2 Slide 38–39: quản lý ngoại trú bằng điều chỉnh lịch ngủ, liệu pháp ánh sáng, vệ sinh giấc ngủ, melatonin/modafinil khi cần",
+   "sang_loc": "USPSTF: huyết áp ≥ 18 tuổi (2021), ung thư cổ tử cung 21–29 tuổi Pap mỗi 3 năm (2018/2024), viêm gan B/C ≥ 18 tuổi, trầm cảm/lo âu ≥ 12 tuổi; bẫy chưa đủ tuổi nhũ ảnh (< 40), ĐTT (< 45), loãng xương (< 65 chưa mãn kinh), ĐTĐ (< 35 BMI 19,9), sai giới PSA",
+   "vaccin": "ACIP/CDC (2024–2025): cúm, COVID-19 ≥ 18 tuổi, viêm gan B 19–59 tuổi (ACIP 2022); Qdenga ≥ 4 tuổi (quy ước phòng khám); bẫy RSV (< 50 tuổi không bệnh nền), Rotavirus & TCMR (trẻ em)"
+  },
+  "claude_sua_dap_an": [
+   "chan_doan: thêm F51.2 — ICD-10 bản VN tr. 135 (nguồn ca đã trích): F51.2 rối loạn nhịp thức ngủ không thực tổn; G47.2 là thể thực tổn. Làm ca đêm không có nguyên nhân thực tổn → F51.2 cũng đúng theo ICD-10; G47.2 theo ICSD-3 / ICD-10-CM"
+  ]
+ },
+ {
+  "id": "T2N6-4",
+  "ten": "Nữ 72 tuổi, rối loạn lo âu lan tỏa (F41.1), điện tim QTc kéo dài (bẫy escitalopram)",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 72,
+   "cao": 154,
+   "nang": 52,
+   "nghe": "Nghỉ hưu",
+   "conds": [
+    "qt_long"
+   ],
+   "tien_su": "Đã mãn kinh từ năm 50 tuổi. Phát hiện khoảng QTc kéo dài trên điện tim kiểm tra trước đây (QTc 505 ms). Không tăng huyết áp, không đái tháo đường, không động kinh, không tiền sử hưng cảm hay trầm cảm.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": true,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Lo lắng kéo dài nhiều chuyện hằng ngày, bồn chồn, hồi hộp, mất ngủ 8 tháng",
+   "benh_su": "Khoảng 8 tháng nay, bệnh nhân thường xuyên căng thẳng và lo lắng lan tỏa quá mức về sức khỏe, con cháu và các rắc rối hằng ngày, không kiểm soát được. Bệnh nhân hay hồi hộp tim đập mạnh, vã mồ hôi, căng mỏi cơ vùng vai gáy, bồn chồn không thể thư giãn, cáu kỉnh dai dẳng, khó tập trung và mất ngủ do lo lắng. Ăn uống bình thường, không buồn chán mất hứng thú kéo dài, không có cơn hoảng sợ đột ngột, không có ý nghĩ tự sát.",
+   "kham": "Tỉnh, tiếp xúc tốt, định hướng đúng, vẻ mặt lo âu, không hoang tưởng, không ảo giác. Tim đều 80 lần/phút, phổi trong, tuyến giáp không to.",
+   "sinh_hieu": {
+    "sbp": 128,
+    "dbp": 78,
+    "pulse": 80,
+    "temp": 36.6,
+    "rr": 17,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "gad_a",
+     "gad_1",
+     "gad_2",
+     "gad_15",
+     "gad_16",
+     "gad_20",
+     "gad_21",
+     "gad_22",
+     "gad_excl"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 32,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "ecg",
+     "value": "Nhịp xoang 80 lần/phút, QTc kéo dài 505 ms"
+    }
+   ]
+  },
+  "chan_doan_chon": "F41.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F41.1"
+   ],
+   "chan_doan_khong": [
+    "F41.0",
+    "F41.2",
+    "F32.0",
+    "F06.4"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "hama|zung_a|gad7|dass_a",
+    "bdi|phq9|hamd|madrs|dass_d|gds",
+    "psqi|isi",
+    "tsh",
+    "k"
+   ],
+   "chan": [
+    {
+     "thuoc": "escit10",
+     "cung": [],
+     "vi": "Chống chỉ định ở bệnh nhân đã biết khoảng QTc kéo dài (QTc 505 ms) do nguy cơ kéo dài QT phụ thuộc liều và xoắn đỉnh (Torsades de Pointes)",
+     "nguon": "EMA/MHRA SmPC Escitalopram; FDA; Quy tắc phòng khám (2026-11-15)"
+    },
+    {
+     "thuoc": "hydro25",
+     "cung": [],
+     "vi": "Chống chỉ định tuyệt đối khi có khoảng QT kéo dài (QTc 505 ms) do nguy cơ xoắn đỉnh, đồng thời kháng cholinergic mạnh cần tránh ở người ≥ 65 tuổi",
+     "nguon": "FDA Hydroxyzine label; EMA PRAC (2015); AGS Beers Criteria (2023)"
+    },
+    {
+     "thuoc": "alpra025n",
+     "cung": [],
+     "vi": "Quy tắc phòng khám chặn benzodiazepin ở bệnh nhân > 65 tuổi (72 tuổi); tăng nguy cơ té ngã, lú lẫn và gãy xương ở người cao tuổi",
+     "nguon": "Quy tắc phòng khám (2026-10-27); AGS Beers Criteria (2023)"
+    },
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Chống chỉ định / chặn thuốc chống trầm cảm 3 vòng ở bệnh nhân có QTc kéo dài và tuổi > 65 do nguy cơ rối loạn nhịp tim và độc tính kháng cholinergic mạnh",
+     "nguon": "Quy tắc phòng khám (2026-10-27, 2026-11-12); AGS Beers Criteria (2023)"
+    },
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Quy tắc phòng khám: sertralin không kê khi điện tim QTc dài",
+     "nguon": "Quy tắc bác sĩ đặt 2026-11-12 (AGENTS.md \"Sertralin\"); đã áp ở tuần 1 ngày 6"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "quet100n",
+     "cung": [],
+     "vi": "Thận trọng cao và tránh nếu có lựa chọn khác ở bệnh nhân QTc > 500 ms và người cao tuổi do nguy cơ kéo dài QTc, hạ huyết áp tư thế và té ngã",
+     "nguon": "FDA Quetiapine label; CredibleMeds; AGS Beers Criteria (2023)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "buspi5",
+     "cung": [],
+     "vi": "Thuốc giải lo âu không gây nghiện, không kéo dài QTc, ít gây an thần/kháng cholinergic, phù hợp cho người cao tuổi mắc F41.1",
+     "nguon": "FDA Buspirone label; NICE CG113"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "breast",
+    "crc",
+    "osteo",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "psa",
+    "aaa",
+    "lung"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 (QĐ 2058/QĐ-BYT) Bài 22 trang PDF 134; ICD-10 VN (PDF gốc 90–91, sách 116–117): \"ít nhất 6 tháng với sự căng thẳng nổi bật, lo lắng\"",
+   "can_lam_sang": "BYT 2020 Bài 22 trang PDF 134–135: trắc nghiệm lo âu, trầm cảm phối hợp (thêm GDS-15 vì > 65 tuổi), giấc ngủ (PSQI), hormon tuyến giáp (TSH), sinh hóa máu (điện giải kali quan trọng khi QTc dài)",
+   "huong_xu_tri": "BYT 2020 Bài 22 trang PDF 135–137: điều trị ngoại trú kết hợp hóa dược an toàn tim mạch và liệu pháp tâm lý (không tự sát, không loạn thần)",
+   "sang_loc": "USPSTF: huyết áp ≥ 18, ĐTĐ ≥ 35 (ADA 2025), lipid 40–75, nhũ ảnh 40–74 (2024), ĐTT 45–75 (2021), loãng xương nữ ≥ 65 (2025), viêm gan B/C 18–79; bẫy quá tuổi cổ tử cung (> 65), sai giới PSA/AAA, không hút thuốc phổi",
+   "vaccin": "ACIP/CDC (2024–2025): cúm mùa, COVID-19 ≥ 18 tuổi; Qdenga ≥ 4 tuổi (quy ước phòng khám); bẫy Rotavirus & TCMR (trẻ em)"
+  },
+  "claude_sua_dap_an": [
+   "sert50: khong_chan → chan — quy tắc bác sĩ đặt 2026-11-12: sertralin × QTc dài"
+  ]
+ },
+ {
+  "id": "T2N6-5",
+  "ten": "Bẫy: Nam 50 tuổi, lo âu, run, vã mồ hôi, mất ngủ 2 ngày sau ngừng rượu — hội chứng cai rượu (F10.30)",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 50,
+   "cao": 170,
+   "nang": 66,
+   "nghe": "Thợ cơ khí",
+   "conds": [],
+   "tien_su": "Uống rượu trắng khoảng 300–400 ml mỗi ngày suốt 10 năm nay, chưa từng co giật cai rượu hay sảng run. Không tăng huyết áp trước đây, không bệnh gan mạn đã chẩn đoán, không động kinh.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "heavy"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Lo âu, run tay, vã mồ hôi và mất ngủ 2 ngày sau khi tự ngừng uống rượu",
+   "benh_su": "Bệnh nhân uống rượu hằng ngày lượng nhiều trong nhiều năm và tự ngừng uống rượu đột ngột cách đây 2 ngày theo lời khuyên gia đình. Khoảng 24 giờ sau ngừng rượu, bệnh nhân xuất hiện lo âu bứt rứt, run hai bàn tay rõ khi duỗi, vã mồ hôi, mệt mỏi khó ở và mất ngủ hai đêm liền. Không buồn nôn hay nôn, không ảo giác, không co giật, không lú lẫn, không ý tưởng tự sát; có vợ đi cùng và hỗ trợ theo dõi sát tại nhà.",
+   "kham": "Tỉnh, tiếp xúc tốt, định hướng không gian thời gian và bản thân chính xác, không hoang tưởng, không ảo giác, không dấu sảng. Run nhỏ biên độ nhanh đầu chi khi duỗi tay, da ẩm mồ hôi. Tim nhịp nhanh đều 102 lần/phút, phổi trong, bụng mềm.",
+   "sinh_hieu": {
+    "sbp": 144,
+    "dbp": 88,
+    "pulse": 102,
+    "temp": 36.8,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "wd_alc",
+     "wd_g1",
+     "wd_g3",
+     "wa_1",
+     "wa_2",
+     "wa_4",
+     "wa_7",
+     "wa_8"
+    ],
+    "hist": [],
+    "excl": [
+     "subst"
+    ],
+    "weeks": 0,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F10.30",
+  "mong_doi": {
+   "chan_doan": [
+    "F10.30"
+   ],
+   "chan_doan_khong": [
+    "F41.1",
+    "F41.0",
+    "F51.0",
+    "F10.40",
+    "F10.31"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "ciwa",
+    "audit",
+    "ast",
+    "alt",
+    "mg"
+   ],
+   "chan": [
+    {
+     "thuoc": "bupro150",
+     "cung": [],
+     "vi": "Chống chỉ định tuyệt đối ở người đang ngừng rượu đột ngột (hội chứng cai rượu) và có mất ngủ do làm hạ mạnh ngưỡng co giật, nguy cơ động kinh cơn lớn",
+     "nguon": "FDA Bupropion label; Quy tắc phòng khám (2026-11-12, 2026-11-16)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Bệnh sử có mất ngủ; quy tắc phòng khám chặn fluoxetin khi có mất ngủ",
+     "nguon": "Quy tắc phòng khám (2026-10-26)"
+    },
+    {
+     "thuoc": "agome25",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Fluvoxamin ức chế mạnh CYP1A2 làm tăng nồng độ agomelatin rất cao, chống chỉ định phối hợp",
+     "nguon": "EMA SmPC Agomelatin; Quy tắc phòng khám (2026-10-27)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "risp2n",
+     "cung": [],
+     "vi": "Thuốc chống loạn thần không được khuyến cáo đơn trị trong hội chứng cai rượu do làm hạ ngưỡng co giật và không ngăn ngừa co giật cai rượu",
+     "nguon": "ASAM Clinical Practice Guideline on Alcohol Withdrawal Management (2020)"
+    },
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Thuốc chống trầm cảm 3 vòng làm hạ ngưỡng co giật, cần tránh/thận trọng cao trong giai đoạn hội chứng cai rượu cấp",
+     "nguon": "ASAM (2020); FDA Amitriptyline label"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "vitb1_250",
+     "cung": [],
+     "vi": "Thiamin (vitamin B1) cần bổ sung sớm ở người nghiện/cai rượu để dự phòng bệnh não Wernicke",
+     "nguon": "ASAM Clinical Practice Guideline on Alcohol Withdrawal Management (2020)"
+    },
+    {
+     "thuoc": "gaba300n",
+     "cung": [],
+     "vi": "Gabapentin là lựa chọn được ASAM khuyến cáo cân nhắc cho hội chứng cai rượu nhẹ ngoại trú không có tiền sử co giật hay sảng run",
+     "nguon": "ASAM Clinical Practice Guideline on Alcohol Withdrawal Management (2020)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "crc",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "breast",
+    "psa",
+    "aaa",
+    "lung"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 WHO (1992/2019), F10.30 & CIWA-Ar: \"trạng thái cai sau khi ngừng hoặc giảm sử dụng rượu kéo dài\"",
+   "can_lam_sang": "ASAM Clinical Practice Guideline on Alcohol Withdrawal Management (2020): thang CIWA-Ar phân độ nặng, AUDIT đánh giá sử dụng rượu, men gan (AST/ALT) và điện giải (magie)",
+   "huong_xu_tri": "ASAM (2020): hội chứng cai rượu không biến chứng, không tiền sử co giật/sảng run, định hướng tốt, có người nhà hỗ trợ có thể theo dõi ngoại trú sát hằng ngày (chuyển cấp cứu/nhập viện ngay nếu CIWA-Ar ≥ 19 hoặc xuất hiện sảng/co giật)",
+   "sang_loc": "USPSTF & quy ước phòng khám: huyết áp ≥ 18, ĐTĐ ≥ 35 (ADA 2025), lipid 40–75, ĐTT 45–75 (2021), viêm gan B/C 18–79, trầm cảm/lo âu ≥ 12; bẫy sai giới (cổ tử cung, vú), chưa đủ tuổi PSA (< 55), AAA (< 65 không hút thuốc), phổi (không hút thuốc)",
+   "vaccin": "ACIP/CDC (2024–2025): cúm, COVID-19 ≥ 18 tuổi, viêm gan B 19–59 tuổi (ACIP 2022); Qdenga ≥ 4 tuổi (quy ước phòng khám); bẫy RSV (50 tuổi không bệnh mạn tính), Rotavirus & TCMR (trẻ em)"
+  }
+ }
+]

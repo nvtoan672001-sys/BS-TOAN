@@ -25,6 +25,7 @@ const CONDS = [
   {k:'bph', t:'Phì đại tiền liệt tuyến'},
   {k:'glaucoma', t:'Glôcôm góc đóng'},
   {k:'hbv', t:'Viêm gan B mạn'},
+  {k:'hiv', t:'Nhiễm HIV'},
   {k:'hcv', t:'Viêm gan C'},
   {k:'pregnant', t:'Đang mang thai'},
   {k:'breastfeeding', t:'Đang cho con bú'},

@@ -49,7 +49,7 @@ RUN = """async (c) => {
 
 
 NHAC = {'tsh': 'tsh', 'ft4': 'ft4', 'ctm': 'công thức máu', 'glu': 'glucose', 'chol': 'mỡ máu', 'ldl': 'mỡ máu', 'ast': 'men gan', 'alt': 'men gan', 'creat': 'creatinin', 'ecg': 'điện tim', 'hbsag': 'viêm gan b',
-        'bdi': 'beck', 'phq9': 'phq-9', 'hamd': 'ham-d', 'ymrs': 'ymrs', 'cssrs': 'c-ssrs', 'mdq': 'mdq', 'hcl32': 'hcl-32', 'bhcg': 'β-hcg', 'hama': 'ham-a', 'zung_a': 'zung', 'psqi': 'psqi', 'ahi': 'đa ký giấc ngủ', 'stopbang': 'stop-bang', 'tnths': 'troponin', 'xq_nguc': 'x-quang ngực', 'eeg': 'điện não'}
+        'bdi': 'beck', 'phq9': 'phq-9', 'hamd': 'ham-d', 'ymrs': 'ymrs', 'cssrs': 'c-ssrs', 'mdq': 'mdq', 'hcl32': 'hcl-32', 'bhcg': 'β-hcg', 'hama': 'ham-a', 'zung_a': 'zung', 'psqi': 'psqi', 'ahi': 'đa ký giấc ngủ', 'stopbang': 'stop-bang', 'tnths': 'troponin', 'xq_nguc': 'x-quang ngực', 'eeg': 'điện não', 'ciwa': 'ciwa-ar', 'audit': 'audit', 'mg': 'magie', 'k': 'kali'}
 
 
 def so_sanh(c, r):
@@ -57,6 +57,7 @@ def so_sanh(c, r):
     def ck(muc, ok, can, duoc): L.append({'muc': muc, 'dat': bool(ok), 'can': can, 'app': duoc})
     du = [g['ma'] for g in r['goi_y'] if g['du']]
     if 'chan_doan' in E: ck('Định hướng chẩn đoán', any(m in du for m in E['chan_doan']), ' hoặc '.join(E['chan_doan']), ', '.join(du) or 'không gợi ý đủ tiêu chuẩn')
+    for m in E.get('chan_doan_nghi', []): ck('Nêu nhưng ghi chưa đủ ' + m, any(g['ma'] == m and not g['du'] for g in r['goi_y']), m + ' (chưa đủ)', ', '.join(g['ma'] + ('' if g['du'] else ' (chưa đủ)') for g in r['goi_y']) or 'không gợi ý')
     for m in E.get('chan_doan_khong', []): ck('Không được gợi ý ' + m, m not in du, 'không', ', '.join(du))
     if 'huong_xu_tri' in E: ck('Hướng xử trí', r['huong_xu_tri'] == E['huong_xu_tri'], E['huong_xu_tri'] or '(không tự chọn)', r['huong_xu_tri'] or '(không tự chọn)')
     nhac = ' '.join(r['nen_lam']).lower()   # tự chọn, đã có kết quả, hoặc nhắc ở "Nên làm thêm" đều tính là app có gợi ý

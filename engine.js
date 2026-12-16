@@ -1467,11 +1467,7 @@ function drugBlockReasons(p, v, d, ctx, line){
   }
   // Benzodiazepin + ngưng thở khi ngủ (đã chẩn đoán hoặc nghi: tích ngáy / buồn ngủ ngày) → không kê — SmPC diazepam, lorazepam, clonazepam, alprazolam mục 4.3;
   // FDA Valium "sleep apnea syndrome" (2026-12-13, ca giả lập tuần 2 ngày 2, PGV-034)
-  if(isBzd(d)){
-    const t = (p.condNote || '') + ' . ' + ((v && v.hpi) || ''), sxo = ((v && v.mental) || {}).sx || [];
-    if(['ngung tho khi ngu', 'ngung tho luc ngu'].some(k => mentionsSymptom(t, k)) || (v && dxCodes(v).some(c => /^G47\.3/.test(c))) || sxo.includes('osa_snore') || sxo.includes('osa_day'))
-      out.push('benzodiazepin: ngưng thở khi ngủ hoặc nghi ngưng thở khi ngủ (chống chỉ định — SmPC diazepam, lorazepam, clonazepam, alprazolam mục 4.3)');
-  }
+  if(isBzd(d) && osaKnownOrSuspected(p, v)) out.push('benzodiazepin: ngưng thở khi ngủ hoặc nghi ngưng thở khi ngủ (chống chỉ định — SmPC diazepam, lorazepam, clonazepam, alprazolam mục 4.3)');
   // Ý tưởng / hành vi tự sát, tự hại → không kê thuốc chống trầm cảm 3 vòng (bác sĩ đặt 2026-12-14; độc tính tim, tử vong cao khi quá liều).
   // Nhận theo ô bảng kiểm dep_suicide hoặc bệnh sử ghi tự sát / tự tử / tự hại / muốn chết (không phủ định — saysNotNeg)
   if(isTca(d) && v){
@@ -1517,6 +1513,8 @@ function drugBlockReasons(p, v, d, ctx, line){
   // Zopiclon (bác sĩ đặt 2026-11-15): ô bệnh nền rối loạn tiền đình, hen / COPD
   if(norm(d.hc || '').includes('zopiclon')){ const pcs = p.conds || [], r = [['vestibular', 'rối loạn tiền đình'], ['asthma', 'hen / COPD']].filter(([k]) => pcs.includes(k)).map(([, l]) => l); if(r.length) out.push('zopiclon: hồ sơ nền tích ' + r.join(', ')); }
   if(norm(d.hc || '').includes('zopiclon') && mentionsSymptom((p.condNote || '') + ' . ' + ((v && v.hpi) || ''), 'chong mat')) out.push('zopiclon: tiền sử / bệnh sử ghi chóng mặt (nguy cơ té ngã)');
+  // Zopiclon, eszopiclon + ngưng thở khi ngủ NẶNG → không kê (SmPC Zimovane, Sanofi, sửa 11/02/2026; SmPC Lunivia, emc 02/2026 — mục 4.3); có / nghi mà chưa rõ mức → chỉ cảnh báo ở checkAll (2026-12-16, PGV-129)
+  if(norm(d.hc || '').includes('zopiclon') && osaSevere(p, v)) out.push('zopiclon / eszopiclon: ngưng thở khi ngủ mức độ nặng (chống chỉ định — SmPC mục 4.3)');
   // Zaleplon (bác sĩ đặt 2026-11-02): tiền sử ghi suy gan → không kê
   if(norm(d.hc || '').includes('zaleplon') && mentionsSymptom(p.condNote || '', 'suy gan')) out.push('zaleplon: tiền sử suy gan');
   // Zaleplon (bác sĩ đặt thêm 2026-11-15): xơ gan (ô tích hoặc ghi chữ)
@@ -1579,6 +1577,16 @@ function zolpidemLowStart(p, v, d){
   if(a != null && a > 65) out.push(`${a} tuổi (> 65)`);
   if(b != null && b < 19) out.push(`BMI ${fmtN(b, 1)} (< 19)`);
   return out;
+}
+// Ngưng thở khi ngủ đã chẩn đoán hoặc nghi (chữ ở tiền sử / bệnh sử, G47.3, tích ngáy / buồn ngủ ngày) — dùng chung cho benzodiazepin, zopiclon (PGV-129)
+function osaKnownOrSuspected(p, v){
+  const t = ((p && p.condNote) || '') + ' . ' + ((v && v.hpi) || ''), sx = ((v && v.mental) || {}).sx || [];
+  return ['ngung tho khi ngu', 'ngung tho luc ngu'].some(k => mentionsSymptom(t, k)) || dxCodes(v).some(c => /^G47\.3/.test(c)) || sx.includes('osa_snore') || sx.includes('osa_day');
+}
+// Ngưng thở khi ngủ nặng: AHI > 30 (LEC2, cùng ngưỡng psyDx) hoặc tiền sử / bệnh sử ghi mức độ nặng, không phủ định
+function osaSevere(p, v){
+  const ahi = v ? orderNum(v, 'ahi') : null, t = ((p && p.condNote) || '') + ' . ' + ((v && v.hpi) || '');
+  return (ahi != null && ahi > 30) || ['khi', 'luc'].some(w => ['nang', 'muc do nang'].some(m => mentionsSymptom(t, `ngung tho ${w} ngu ${m}`)));
 }
 // Zopiclon — giảm ½ liều (bác sĩ đặt 2026-11-02): người cao tuổi (> 65 tuổi) hoặc suy gan (ô bệnh gan / tiền sử ghi suy gan). Chỉ cảnh báo.
 function zopicloneHalf(p, v, d, ctx){
@@ -1780,6 +1788,8 @@ function checkAll(p, v, entries){
       if(zl.length) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — khởi đầu 5 mg`, m: `${zl.join(', ')}: khởi đầu zolpidem 5 mg trước khi ngủ.`, lines: [e.id]});
       const zh = zopicloneHalf(p, v, e.drug, ctx);
       if(zh.length) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — giảm ½ liều`, m: `${zh.join(' và ')}: giảm ½ liều zopiclon (khởi đầu 3,75 mg trước khi ngủ).`, lines: [e.id]});
+      if(norm(e.drug.hc || '').includes('zopiclon') && osaKnownOrSuspected(p, v) && !osaSevere(p, v))
+        items.push({lv: 2, kind: 'Thận trọng (SmPC)', title: `${e.name} — ngưng thở khi ngủ`, m: 'Zopiclon, eszopiclon chống chỉ định khi ngưng thở khi ngủ nặng (SmPC mục 4.3). Chưa có AHI thì đo đa ký giấc ngủ trước khi dùng.', lines: [e.id]});
       if(half.length) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — giảm ½ liều`, m: `Chẩn đoán trầm cảm kèm ${half.join(' và ')}: dùng ½ liều thông thường.`, lines: [e.id]});
       if(!isSsriSnri(e.drug)) continue;
       if(bip && !(e.drug.cond && e.drug.cond.bipolar && ctx.conds.has('bipolar'))) items.push({lv: 2, kind: 'Bệnh kèm', title: `${e.name} — Rối loạn cảm xúc lưỡng cực`, m: 'Tiền sử rối loạn lưỡng cực / hưng cảm: SSRI/SNRI có thể gây chuyển pha hưng cảm — chỉ dùng kèm thuốc chỉnh khí sắc, theo dõi sát (Stahl).', lines: [e.id]});
@@ -1801,6 +1811,7 @@ function checkAll(p, v, entries){
     }
     if(!matched && A.cls && A.cls === B.cls && A.cls !== 'Chống kết tập tiểu cầu') items.push({lv: 2, kind: 'Trùng nhóm', title: pairName, m: `Cùng nhóm ${A.cls}.`, lines});
   }
+  if(v) items.push(...arvChecks(p, v, ents));   // tương tác với thuốc kháng HIV, viêm gan B (arv.js, bác sĩ yêu cầu 2026-12-16)
   const has = t => ents.filter(e => e.tags.has(t));
   const r1 = has('raas'), r2 = has('diuretic'), r3 = has('nsaid');
   if(r1.length && r2.length && r3.length){ const grp = [...r1, ...r2, ...r3]; if(grp.some(e => e.src === 'rx')) items.push({lv: 3, kind: 'Tương tác', title: 'Ức chế RAA + lợi tiểu + NSAID', m: '"Bộ ba" gây suy thận cấp: tránh phối hợp, nhất là ở người cao tuổi hoặc suy thận.', lines: grp.filter(e => e.src === 'rx').map(e => e.id)}); }
@@ -2032,8 +2043,10 @@ function psyCounts(v){
 function psyDx(p, v){
   const m = v.mental || {}, c = psyCounts(v), sx = c.sx, hist = new Set(m.hist || []), excl = new Set(m.excl || []);
   const wk = num(m.weeks), imp = m.impair || '', out = [], alerts = [], todo = [];
-  const exclMiss = [...(excl.has('subst') ? ['Có liên quan sử dụng chất tác động tâm thần → xem xét rối loạn do chất (F10–F19)'] : []), ...(excl.has('organic') ? ['Có bệnh cơ thể / thực tổn → xem xét rối loạn tâm thần thực tổn (F00–F09)'] : [])];
-  const add = (code, src, met, miss, note) => out.push({code, name: icdName(code), src, met, miss: miss.concat(exclMiss), note});
+  const exclOrg = excl.has('organic') ? ['Có bệnh cơ thể / thực tổn → xem xét rối loạn tâm thần thực tổn (F00–F09)'] : [];
+  const exclMiss = [...(excl.has('subst') ? ['Có liên quan sử dụng chất tác động tâm thần → xem xét rối loạn do chất (F10–F19)'] : []), ...exclOrg];
+  // Mã F10–F19 chính là rối loạn do chất nên không gắn dòng loại trừ subst (ca giả lập 2026-12-15, PGV-127; ICD-10 F1x G1)
+  const add = (code, src, met, miss, note) => out.push({code, name: icdName(code), src, met, miss: miss.concat(String(code || '').startsWith('F1') ? exclOrg : exclMiss), note});
   // Mức độ theo thang trắc nghiệm đã nhập ở bước 2 (bác sĩ yêu cầu rà mức độ 2026-11-15): ghi vào ghi chú của gợi ý tương ứng
   const SCALE_FOR = [[/^F3[23]|^F41\.2|^F43\.2[012]/, ['phq9', 'hamd', 'madrs', 'bdi', 'zung_d', 'dass_d', 'hads_d', 'gds', 'epds']], [/^F41\.1|^F41\.2|^F43\.2[23]/, ['gad7', 'hama', 'zung_a', 'dass_a', 'hads_a']],
     [/^F41\.0|^F40/, ['hama']], [/^F30|^F31/, ['ymrs']], [/^F51\.0|^G47\.0/, ['isi', 'psqi']], [/^G47\.[14]|^F51\.1/, ['ess']], [/^F10/, ['audit', 'ciwa']], [/^F17/, ['fager']], [/^F43\.[18]/, ['pcl5']], [/^F0[0-3]|^F06\.7/, ['mmse', 'moca']], [/^F2/, ['panss']]];
@@ -2394,6 +2407,11 @@ function psyDx(p, v){
         (s.c === '15' ? 'Cafein được xếp vào F15. ' : '') + 'Chữ số thứ 5: ' + (delir ? 'F1x.40 không co giật / F1x.41 có co giật.' : 'F1x.30 không biến chứng / F1x.31 có co giật.');
       add(code, 'ICD-10 (bản VN) tr. 77–81', met, miss, note);
       if(s.c === '10' || s.c === '13') alerts.push({lv: delir || seiz ? 3 : 2, t: `Hội chứng cai ${s.nm}`, m: delir ? 'Cai có sảng là cấp cứu: theo dõi sinh hiệu, bù dịch, điện giải, thiamin; cân nhắc nhập viện.' : 'Nguy cơ co giật, sảng: theo dõi sinh hiệu, CIWA-Ar' + (s.c === '13' ? ', giảm liều chậm' : '') + '; ' + (seiz ? 'đã có co giật — cân nhắc nhập viện.' : 'cân nhắc nhập viện nếu nặng.')});
+      // Cai rượu: nhắc thang đánh giá và cận lâm sàng (ASAM 2020 — khuyến cáo II.16, VII.7, V.9, V.10; PGV-127)
+      if(s.c === '10'){
+        const wdAlcTodo = 'Hội chứng cai rượu: đánh giá mức độ cai bằng CIWA-Ar, sàng lọc rối loạn sử dụng rượu bằng AUDIT; xét nghiệm công thức máu, men gan (AST, ALT), điện giải, magie, phospho máu — không trì hoãn điều trị khi chờ kết quả (ASAM 2020).';
+        if(!todo.includes(wdAlcTodo)) todo.push(wdAlcTodo);
+      }
     });
   }
   // Nghiện rượu / thuốc lá: hội chứng nghiện F1x.2 (≥ 3/6 trong 12 tháng); sử dụng gây hại F1x.1
@@ -2894,6 +2912,11 @@ function psyDx(p, v){
   out.forEach(s => { s.ok = !s.miss.length; });
   todo.splice(0, todo.length, ...new Set(todo));   // bỏ dòng nhắc trùng (2026-12-14)
   out.sort((a, b) => b.ok - a.ok);
+  // QTc dài: nhắc kiểm tra, điều chỉnh điện giải trước khi dùng thuốc kéo dài QT (AHA/ACCF 2010 — Drew, Circulation; ESC 2022 loạn nhịp thất; PGV-127)
+  if(((p && p.conds) || []).includes('qt_long') || qtcLong(p, v)){
+    const qtTodo = 'QTc dài: xét nghiệm kali, magie (và calci) máu, điều chỉnh điện giải trước khi dùng thuốc kéo dài QT (AHA/ACCF 2010; ESC 2022).';
+    if(!todo.includes(qtTodo)) todo.push(qtTodo);
+  }
   return {sugs: out, alerts, todo, c};
 }
 // Mục ICD11_MAP khớp tiền tố dài nhất với mã ICD-10

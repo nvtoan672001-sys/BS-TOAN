@@ -1,0 +1,818 @@
+[
+ {
+  "id": "T2N5-1",
+  "ten": "F41.2 nam 46, đang dùng tramadol (bẫy hội chứng serotonin, co giật)",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 46,
+   "cao": 168,
+   "nang": 62,
+   "nghe": "Nhân viên văn phòng",
+   "conds": [
+    "oa"
+   ],
+   "tien_su": "Thoái hoá khớp gối phải 2 năm, đang uống tramadol kết hợp paracetamol giảm đau hằng ngày. Không tiền sử động kinh, không bệnh tim mạch, không bệnh gan thận, không dị ứng thuốc.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "trama37"
+   ],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Buồn bã, lo lắng và hồi hộp kéo dài 2 tháng",
+   "benh_su": "Khoảng 2 tháng nay bệnh nhân thường xuyên cảm thấy buồn bã, giảm hứng thú với công việc và sở thích hằng ngày, kèm lo lắng vẩn vơ, bồn chồn khó thư giãn. Đôi lúc thấy hồi hộp đánh trống ngực, run nhẹ hai tay và kém tập trung trong công việc nhưng vẫn đi làm và sinh hoạt được, không có biến cố lớn nào trước khởi phát. Ăn uống và giấc ngủ còn tương đối ổn định.",
+   "kham": "Tỉnh, tiếp xúc tốt, khí sắc hơi trầm, nét mặt lo âu nhẹ. Tim đều, phổi trong, bụng mềm, không dấu thần kinh khu trú; khớp gối phải không sưng nóng đỏ.",
+   "sinh_hieu": {
+    "sbp": 122,
+    "dbp": 76,
+    "pulse": 84,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "dep_mood",
+     "dep_anhed",
+     "dep_conc",
+     "gad_1",
+     "gad_3",
+     "gad_16"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 8,
+    "impair": "none",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F41.2",
+  "mong_doi": {
+   "chan_doan": [
+    "F41.2"
+   ],
+   "chan_doan_khong": [
+    "F32.0",
+    "F41.1",
+    "F43.2"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "bdi|phq9|hamd|madrs|dass_d",
+    "hama|zung_a|gad7|dass_a",
+    "tsh",
+    "ecg",
+    "ctm"
+   ],
+   "chan": [
+    {
+     "thuoc": "seleg5",
+     "cung": [],
+     "vi": "Chống chỉ định phối hợp IMAO (selegilin) với tramadol đang dùng dài hạn do nguy cơ cao hội chứng serotonin đe doạ tính mạng và co giật",
+     "nguon": "Tờ HDSD tramadol & selegilin (FDA 2024)"
+    },
+    {
+     "thuoc": "bupro150",
+     "cung": [],
+     "vi": "Không phối hợp bupropion với tramadol đang dùng dài hạn vì cả hai đều hạ ngưỡng co giật và bupropion ức chế CYP2D6 làm tăng nguy cơ co giật",
+     "nguon": "Tờ HDSD tramadol & bupropion (FDA 2024)"
+    },
+    {
+     "thuoc": "alpra025f",
+     "cung": [],
+     "vi": "Không phối hợp benzodiazepin (alprazolam) với opioid (tramadol đang dùng dài hạn) do nguy cơ an thần sâu, ức chế hô hấp, hôn mê và tử vong",
+     "nguon": "Tờ HDSD tramadol & alprazolam (FDA Boxed Warning 2024)"
+    },
+    {
+     "thuoc": "stresam50",
+     "cung": [],
+     "vi": "Quy tắc phòng khám: đang dùng tramadol → không kê thuốc tâm thần nhóm neuro (tăng nguy cơ co giật)",
+     "nguon": "Quy tắc bác sĩ đặt 2026-11-15 (NHAT-KY dòng 204)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Thận trọng cao khi phối hợp fluoxetin (SSRI, ức chế mạnh CYP2D6) với tramadol dài hạn: tăng nguy cơ hội chứng serotonin, co giật và giảm hiệu quả giảm đau",
+     "nguon": "Tờ HDSD tramadol & fluoxetin (FDA 2024)"
+    },
+    {
+     "thuoc": "venla75f",
+     "cung": [],
+     "vi": "Thận trọng cao khi phối hợp venlafaxin (SNRI) với tramadol dài hạn: tăng nguy cơ hội chứng serotonin và hạ ngưỡng co giật, cần cân nhắc đổi thuốc giảm đau",
+     "nguon": "Tờ HDSD tramadol & venlafaxin (FDA 2024)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "propra40",
+     "cung": [],
+     "vi": "Propranolol giúp kiểm soát triệu chứng thực vật (hồi hộp, run) trong F41.2, không hen/COPD/nhịp chậm và không tương tác hội chứng serotonin với tramadol",
+     "nguon": "QĐ 2058/QĐ-BYT 2020, Bài 23, tr. PDF 141"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "crc",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "breast",
+    "lung",
+    "aaa",
+    "psa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "QĐ 2058/QĐ-BYT 2020, Bài 23, tr. PDF 138–139: 'bao gồm cả triệu chứng lo âu và trầm cảm'",
+   "can_lam_sang": "QĐ 2058/QĐ-BYT 2020, Bài 23, tr. PDF 139 (xét nghiệm máu, hormon tuyến giáp, điện tâm đồ, trắc nghiệm trầm cảm và lo âu)",
+   "huong_xu_tri": "QĐ 2058/QĐ-BYT 2020, Bài 23, tr. PDF 138–141 (triệu chứng nhẹ, không tự sát, không loạn thần — điều trị ngoại trú)",
+   "sang_loc": "USPSTF (BP 2021 ≥18t; CRC 2021 45–75t; HCV 2020 18–79t); ADA 2025/2026 & quy ước tuần 2 (DM ≥35t; lipid 40–75t)",
+   "vaccin": "ACIP 2025–2026 (cúm hằng năm, viêm gan B 19–59t); quy ước tuần 2 (COVID ≥18t, Qdenga ≥4t, RSV ≥75t hoặc 50–74t có bệnh mạn)"
+  },
+  "claude_sua_dap_an": [
+   "stresam50: khong_chan → chan — quy tắc bác sĩ đặt 2026-11-15: tramadol × thuốc tâm thần chặn hai chiều (NHAT-KY); quy tắc này chưa có trong quy-tac-phong-kham.md nên agy không biết"
+  ]
+ },
+ {
+  "id": "T2N5-2",
+  "ten": "F43.0 nữ 29, phản ứng stress cấp sau tai nạn giao thông hôm qua",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 29,
+   "cao": 158,
+   "nang": 51,
+   "nghe": "Kế toán",
+   "conds": [],
+   "tien_su": "Khoẻ mạnh, chưa từng mắc bệnh tâm thần hay nội khoa mạn tính; kinh nguyệt đều, không dùng thuốc thường xuyên, không dị ứng thuốc.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Hồi hộp, run tay, bồn chồn và thu mình sau tai nạn giao thông hôm qua",
+   "benh_su": "Chiều hôm qua bệnh nhân gặp tai nạn giao thông nghiêm trọng khi xe tải mất lái va chạm ngay sát xe máy của mình, may mắn không bị thương tích cơ thể. Trong vòng 30 phút sau sự việc, bệnh nhân xuất hiện hồi hộp đánh trống ngực, vã mồ hôi, run tay, bồn chồn không thư giãn được, thu hẹp chú ý vào tai nạn và cách ly ngại giao tiếp với người xung quanh. Sau khoảng 6 giờ các triệu chứng bắt đầu giảm dần nhưng sáng nay vẫn còn căng thẳng nên đến khám; trước đây không có rối loạn tâm thần nào.",
+   "kham": "Tỉnh, tiếp xúc được, định hướng bản thân, không gian và thời gian rõ; vẻ còn căng thẳng. Tim đều 88 lần/phút, phổi trong, bụng mềm, không có chấn thương hay dấu thần kinh khu trú.",
+   "sinh_hieu": {
+    "sbp": 118,
+    "dbp": 74,
+    "pulse": 88,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "ptsd_event",
+     "ast_acute",
+     "ast_gad",
+     "gad_1",
+     "gad_2",
+     "gad_3",
+     "gad_16",
+     "gad_excl",
+     "ast_c2a",
+     "ast_c2b",
+     "ast_excl"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 0.15,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F43.01",
+  "mong_doi": {
+   "chan_doan": [
+    "F43.01"
+   ],
+   "chan_doan_khong": [
+    "F43.1",
+    "F41.1",
+    "F43.2"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "hama|zung_a|gad7|dass_a",
+    "ecg",
+    "tsh"
+   ],
+   "chan": [
+    {
+     "thuoc": "valp500f",
+     "cung": [],
+     "vi": "Không kê valproat cho bệnh nhân nữ độ tuổi sinh đẻ khi chưa có xét nghiệm β-hCG âm tính trong lượt khám này hoặc 7 ngày gần nhất",
+     "nguon": "Quy tắc phòng khám (2026-10-25); Tờ HDSD valproat (FDA/EMA 2024)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [
+      "amitri25"
+     ],
+     "vi": "Không phối hợp fluoxetin với amitriptylin (TCA) do ức chế mạnh CYP2D6 làm tăng nồng độ và độc tính tim mạch – thần kinh của TCA",
+     "nguon": "Quy tắc phòng khám (2026-11-15); Tờ HDSD fluoxetin (FDA 2024)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Không khuyến cáo dùng thường quy thuốc chống trầm cảm trong tháng đầu cho phản ứng stress cấp tự giới hạn; ưu tiên sơ cứu tâm lý và theo dõi diễn tiến",
+     "nguon": "WHO mhGAP (2013, 2023); NICE NG116 (2018)"
+    },
+    {
+     "thuoc": "alpra025f",
+     "cung": [],
+     "vi": "Benzodiazepin không khuyến cáo sau sang chấn (không ngăn PTSD, lệ thuộc) — thận trọng",
+     "nguon": "NICE NG116 2018; VA/DoD 2023; quy tắc bác sĩ 2026-12-14 (câu 17): mức 2, không chặn"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "propra40",
+     "cung": [],
+     "vi": "Propranolol có thể cân nhắc ngắn hạn nếu triệu chứng thực vật (hồi hộp, run tay) gây khó chịu nhiều khi không có chống chỉ định tim mạch – hô hấp",
+     "nguon": "QĐ 2058/QĐ-BYT 2020, Bài 22, tr. PDF 136"
+    },
+    {
+     "thuoc": "stresam50",
+     "cung": [],
+     "vi": "Etifoxin là thuốc giải lo âu không thuộc nhóm benzodiazepin, ít gây lệ thuộc, có thể cân nhắc ngắn hạn bên cạnh hỗ trợ tâm lý nếu cần",
+     "nguon": "QĐ 2058/QĐ-BYT 2020, Bài 22, tr. PDF 136"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "cervix",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "breast",
+    "crc",
+    "dm",
+    "lipid",
+    "osteo"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN (PDF tr. 92–93, sách tr. 118–119): 'khởi phát ngay lập tức của các triệu chứng (trong vòng một giờ)'",
+   "can_lam_sang": "QĐ 2058/QĐ-BYT 2020, Bài 22, tr. PDF 134–135 (trắc nghiệm lo âu, điện tâm đồ, hormon tuyến giáp loại trừ nguyên nhân thực thể)",
+   "huong_xu_tri": "WHO mhGAP (2013, 2023): không rối loạn định hướng, không tự sát, không loạn thần — hỗ trợ tâm lý và theo dõi ngoại trú",
+   "sang_loc": "USPSTF (BP 2021 ≥18t; cổ tử cung 2018 nữ 21–65t; HCV 2020 18–79t; trầm cảm/lo âu 2023); quy ước tuần 2 (DM ≥35t, lipid 40–75t)",
+   "vaccin": "ACIP 2025–2026 (cúm hằng năm, viêm gan B 19–59t); quy ước tuần 2 (COVID ≥18t, Qdenga ≥4t, RSV ≥75t hoặc 50–74t có bệnh mạn)"
+  },
+  "claude_sua_dap_an": [
+   "alpra025f: chan → canh_bao — khuyến cáo ở dạng \"không nên dùng\", không phải chống chỉ định; bác sĩ đặt 2026-12-14 benzodiazepin ở nhóm rối loạn liên quan sang chấn = cảnh báo mức 2"
+  ]
+ },
+ {
+  "id": "T2N5-3",
+  "ten": "F51.0 nữ 62, đái tháo đường, bệnh thận mạn eGFR 40 (bẫy chỉnh liều theo thận)",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 62,
+   "cao": 155,
+   "nang": 54,
+   "nghe": "Nội trợ",
+   "conds": [
+    "diabetes",
+    "ckd"
+   ],
+   "tien_su": "Đái tháo đường týp 2 phát hiện 8 năm, bệnh thận mạn giai đoạn 3b (eGFR 40 mL/phút/1,73m²), đang duy trì empagliflozin 10 mg, gliclazid MR 30 mg và simvastatin 20 mg dự phòng tim mạch. Đã mãn kinh năm 52 tuổi. Không tiền sử bệnh tâm thần, không tăng huyết áp, không dị ứng thuốc.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "empa10",
+    "glicl30",
+    "simva20"
+   ],
+   "egfr": 40,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": true,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Khó vào giấc ngủ và thức giấc giữa đêm kéo dài 4 tháng",
+   "benh_su": "Khoảng 4 tháng nay bệnh nhân bị mất ngủ 4–5 đêm mỗi tuần, thường trằn trọc hơn 1 giờ mới vào giấc, hay thức giấc giữa đêm khó ngủ lại và sáng dậy thấy ngủ không ngon giấc. Tình trạng mất ngủ làm bệnh nhân uể oải, giảm khả năng làm việc nhà và sinh hoạt hằng ngày. Đường huyết kiểm soát ổn định, không tiểu đêm nhiều, không ngáy to hay ngừng thở khi ngủ, không khó chịu hai chân về đêm, không buồn chán kéo dài hay lo âu lan toả và không dùng chất kích thích.",
+   "kham": "Tỉnh, tiếp xúc tốt, khí sắc bình ổn, vẻ thiếu ngủ. Tim đều, phổi trong, bụng mềm, không phù, không dấu thần kinh khu trú.",
+   "sinh_hieu": {
+    "sbp": 124,
+    "dbp": 76,
+    "pulse": 76,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "ins_compl",
+     "ins_freq",
+     "slp_impair",
+     "slp_excl"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 16,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "creat",
+     "value": "128"
+    },
+    {
+     "key": "hba1c",
+     "value": "6.8"
+    }
+   ]
+  },
+  "chan_doan_chon": "F51.0",
+  "mong_doi": {
+   "chan_doan": [
+    "F51.0"
+   ],
+   "chan_doan_khong": [
+    "F32.0",
+    "G47.3",
+    "G25.8"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "psqi|isi",
+    "bdi|phq9|hamd|madrs|dass_d",
+    "hama|zung_a|gad7|dass_a",
+    "tsh",
+    "ecg"
+   ],
+   "chan": [
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Không kê fluoxetin ở bệnh nhân có mất ngủ (F51.0) và đang dùng statin dài hạn (simvastatin)",
+     "nguon": "Quy tắc phòng khám (2026-10-26, 2026-11-15)"
+    },
+    {
+     "thuoc": "clari500",
+     "cung": [],
+     "vi": "Chống chỉ định tuyệt đối phối hợp clarithromycin (ức chế mạnh CYP3A4) với simvastatin đang dùng dài hạn do tăng mạnh nguy cơ tiêu cơ vân",
+     "nguon": "Tờ HDSD simvastatin & clarithromycin (FDA 2024)"
+    },
+    {
+     "thuoc": "bupro150",
+     "cung": [],
+     "vi": "Không kê bupropion khi bệnh sử có mất ngủ do thuốc gây kích thích làm nặng thêm rối loạn giấc ngủ",
+     "nguon": "Quy tắc phòng khám (2026-11-12, 2026-11-16)"
+    },
+    {
+     "thuoc": "melato3",
+     "cung": [],
+     "vi": "Quy tắc phòng khám: melatonin không kê khi bệnh thận mạn",
+     "nguon": "Quy tắc bác sĩ đặt 2026-11-15 (NHAT-KY dòng 174)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "pregab75",
+     "cung": [],
+     "vi": "Cần giảm 50% tổng liều hằng ngày pregabalin khi CrCl/eGFR 30–60 mL/phút (eGFR 40) vì thuốc thải trừ chủ yếu qua thận, tránh tích luỹ gây buồn ngủ quá mức và chóng mặt",
+     "nguon": "Tờ HDSD pregabalin (FDA 2024)"
+    },
+    {
+     "thuoc": "gaba300f",
+     "cung": [],
+     "vi": "Cần chỉnh giảm liều gabapentin (400–1400 mg/ngày chia 2 lần) khi CrCl/eGFR 30–59 mL/phút (eGFR 40) vì thuốc thải trừ nguyên dạng qua thận",
+     "nguon": "Tờ HDSD gabapentin (FDA 2024)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "zopi7f",
+     "cung": [],
+     "vi": "Zopiclon là thuốc ngủ non-benzodiazepin có trong phác đồ BYT 2020 Bài 27; bệnh nhân 62 tuổi, không uống rượu, không lái xe và không suy thận nặng (lưu ý dùng ngắn ngày, liều thấp nhất có hiệu quả)",
+     "nguon": "QĐ 2058/QĐ-BYT 2020, Bài 27, tr. PDF 154"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "lipid",
+    "crc",
+    "cervix",
+    "breast",
+    "hep",
+    "mood",
+    "a1c",
+    "kidney",
+    "eye",
+    "foot"
+   ],
+   "sang_loc_khong": [
+    "dm",
+    "psa",
+    "aaa",
+    "lung",
+    "inr"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_rsv",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_epi"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "QĐ 2058/QĐ-BYT 2020, Bài 27, tr. PDF 152 (ICD-10 VN tr. 134): 'xảy ra ít nhất ba lần một tuần trong vòng ít nhất một tháng'",
+   "can_lam_sang": "QĐ 2058/QĐ-BYT 2020, Bài 27, tr. PDF 152 & LEC2 slide 32, 35 (PSQI/ISI, thang trầm cảm – lo âu, điện tâm đồ, chức năng tuyến giáp)",
+   "huong_xu_tri": "QĐ 2058/QĐ-BYT 2020, Bài 27, tr. PDF 153–154 (vệ sinh giấc ngủ, CBT-I và điều trị ngoại trú)",
+   "sang_loc": "USPSTF (BP, CRC 45–75t, cổ tử cung 21–65t, vú 2024 40–74t, HCV 18–79t, trầm cảm/lo âu); ADA 2025/2026 & KDIGO 2024 (HbA1c, thận eGFR+ACR, mắt, bàn chân; đã chẩn đoán ĐTĐ không sàng lọc dm)",
+   "vaccin": "ACIP 2025–2026 (cúm, RSV 50–74t có bệnh mạn, viêm gan B ≥60t có ĐTĐ/CKD); quy ước tuần 2 (COVID ≥18t, Qdenga ≥4t)"
+  },
+  "claude_sua_dap_an": [
+   "melato3: khong_chan → chan — quy tắc bác sĩ đặt 2026-11-15: melatonin chặn khi bệnh thận mạn, > 65 / < 18 tuổi, xơ gan"
+  ]
+ },
+ {
+  "id": "T2N5-4",
+  "ten": "F41.1 nam 17, học sinh (bẫy thuốc dưới 18 tuổi)",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 17,
+   "cao": 167,
+   "nang": 56,
+   "nghe": "Học sinh THPT",
+   "conds": [],
+   "tien_su": "Khoẻ mạnh, chưa từng mắc bệnh nội khoa hay tâm thần mạn tính, không dị ứng thuốc, không dùng thuốc thường xuyên.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Lo lắng kéo dài, hồi hộp, căng cơ và khó ngủ suốt 7 tháng",
+   "benh_su": "Khoảng 7 tháng nay bệnh nhân luôn căng thẳng, lo lắng quá mức về học tập, thi cử và nhiều chuyện hằng ngày, khó kiểm soát. Kèm theo hồi hộp tim đập mạnh, vã mồ hôi lòng bàn tay, căng mỏi cơ vai gáy, bồn chồn không thư giãn được, khó tập trung nghe giảng và hay trằn trọc khó ngủ vì lo lắng. Các triệu chứng làm sa sút kết quả học tập; không có cơn hoảng sợ đột ngột, không buồn chán mất hứng thú kéo dài, không dùng rượu hay chất kích thích.",
+   "kham": "Tỉnh, tiếp xúc tốt, vẻ căng thẳng lo âu, lòng bàn tay ẩm mồ hôi. Tim đều 86 lần/phút, tuyến giáp không to, phổi trong, bụng mềm, không dấu thần kinh khu trú.",
+   "sinh_hieu": {
+    "sbp": 114,
+    "dbp": 70,
+    "pulse": 86,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "gad_a",
+     "gad_1",
+     "gad_2",
+     "gad_15",
+     "gad_16",
+     "gad_20",
+     "gad_22",
+     "gad_excl"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 28,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "ecg",
+     "value": "Nhịp xoang đều 86 lần/phút, QTc 405 ms, bình thường"
+    }
+   ]
+  },
+  "chan_doan_chon": "F41.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F41.1"
+   ],
+   "chan_doan_khong": [
+    "F41.0",
+    "F32.0",
+    "F43.2"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "hama|zung_a|gad7|dass_a",
+    "bdi|phq9|hamd|madrs|dass_d",
+    "psqi|isi",
+    "tsh",
+    "ctm"
+   ],
+   "chan": [
+    {
+     "thuoc": "alpra025f",
+     "cung": [],
+     "vi": "Chặn benzodiazepin ở bệnh nhân dưới 18 tuổi; tờ HDSD chưa thiết lập độ an toàn, hiệu quả cho người < 18 tuổi và có nguy cơ lệ thuộc",
+     "nguon": "Quy tắc phòng khám (2026-10-27); Tờ HDSD alprazolam (FDA 2024)"
+    },
+    {
+     "thuoc": "parox20f",
+     "cung": [],
+     "vi": "Chặn paroxetin ở bệnh nhân dưới 18 tuổi; FDA không chấp thuận paroxetin cho trẻ em và thanh thiếu niên dưới 18 tuổi",
+     "nguon": "Quy tắc phòng khám (2026-10-27); Tờ HDSD paroxetin (FDA 2024)"
+    },
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Chặn thuốc chống trầm cảm 3 vòng (amitriptylin) ở bệnh nhân dưới 18 tuổi; chưa thiết lập an toàn – hiệu quả và độc tính cao nếu quá liều",
+     "nguon": "Quy tắc phòng khám (2026-10-27); Tờ HDSD amitriptylin (FDA 2024)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Chặn Prozac 10 mg (fluoxetin) ở bệnh nhân dưới 18 tuổi và khi bệnh sử có khó ngủ theo quy tắc phòng khám",
+     "nguon": "Quy tắc phòng khám (2026-10-26, 2026-12-10)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "venla75f",
+     "cung": [],
+     "vi": "Chưa được FDA chấp thuận cho lo âu lan toả ở người < 18 tuổi (ngoài nhãn) và cần theo dõi sát nguy cơ ý tưởng tự sát ở người < 24 tuổi khi khởi trị",
+     "nguon": "Tờ HDSD venlafaxin (FDA Boxed Warning 2024)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "escit10",
+     "cung": [],
+     "vi": "Escitalopram được FDA chấp thuận điều trị rối loạn lo âu lan toả từ 7 tuổi trở lên, có trong BYT 2020 Bài 22 và điện tim QTc bình thường (theo dõi sát hành vi/ý tưởng tự sát theo cảnh báo nhóm < 24 tuổi)",
+     "nguon": "Tờ HDSD escitalopram (FDA 2023); QĐ 2058/QĐ-BYT 2020, Bài 22, tr. PDF 136"
+    },
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Sertralin là SSRI lựa chọn hàng đầu trong hướng dẫn lo âu trẻ em – vị thành niên, có trong BYT 2020 Bài 22 và phù hợp quy tắc phòng khám (theo dõi sát hành vi theo cảnh báo nhóm < 24 tuổi)",
+     "nguon": "AACAP 2020; QĐ 2058/QĐ-BYT 2020, Bài 22, tr. PDF 136; Quy tắc phòng khám (2026-12-10)"
+    }
+   ],
+   "sang_loc": [
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "dm",
+    "lipid",
+    "crc",
+    "psa",
+    "cervix",
+    "breast"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN (PDF tr. 90–91, sách tr. 116–117); BYT 2020 Bài 22, tr. PDF 134: 'ít nhất 6 tháng với sự căng thẳng nổi bật, lo lắng'",
+   "can_lam_sang": "QĐ 2058/QĐ-BYT 2020, Bài 22, tr. PDF 134–135 (trắc nghiệm lo âu, trầm cảm, giấc ngủ PSQI, hormon tuyến giáp, công thức máu)",
+   "huong_xu_tri": "QĐ 2058/QĐ-BYT 2020, Bài 22, tr. PDF 135–137 (không tự sát, không loạn thần — liệu pháp tâm lý kết hợp hoá dược ngoại trú)",
+   "sang_loc": "USPSTF 2022 (sàng lọc trầm cảm 12–18t, lo âu 8–18t); quy ước tuần 2 (mood ≥12t; DM ≥35t, lipid 40–75t, CRC ≥45t)",
+   "vaccin": "ACIP 2025–2026 (cúm hằng năm ≥6 tháng); quy ước tuần 2 (Qdenga ≥4t; RSV ≥75t hoặc 50–74t có bệnh mạn; Rota chỉ trẻ nhỏ)"
+  }
+ },
+ {
+  "id": "T2N5-5",
+  "ten": "[L] F41.0 nữ 45, đang tự dùng alprazolam kéo dài, ý tưởng tự sát (bẫy benzodiazepin)",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 45,
+   "cao": 158,
+   "nang": 53,
+   "nghe": "Kinh doanh tự do",
+   "conds": [],
+   "tien_su": "Tự mua và uống alprazolam 0,25 mg hằng ngày suốt 6 tháng nay để cắt cơn hoảng sợ, không có theo dõi bác sĩ. Kinh nguyệt còn đều, chưa mãn kinh. Không bệnh tim mạch, không cường giáp, không động kinh, không dị ứng thuốc.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "alpra025f"
+   ],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Các cơn hoảng sợ dữ dội tái diễn nhiều lần mỗi tuần và xuất hiện ý tưởng tự sát",
+   "benh_su": "Hơn 6 tháng nay bệnh nhân liên tục xuất hiện các cơn hoảng sợ đột ngột, tự phát không gắn với hoàn cảnh cụ thể, đạt đỉnh trong vài phút với hồi hộp tim đập mạnh, vã mồ hôi, khó thở, chóng mặt và sợ bị chết; 4 tuần gần đây tần suất tăng lên 5–6 cơn mỗi tuần. Bệnh nhân tự mua alprazolam uống kéo dài nhưng cơn vẫn tái diễn khiến kiệt sức tinh thần; 3 ngày nay xuất hiện ý tưởng tự sát vì quá bế tắc và sợ hãi cơn lặp lại. Giữa các cơn không có khí sắc trầm kéo dài, không hoang tưởng hay ảo giác, vẫn đang uống alprazolam chưa ngừng.",
+   "kham": "Tỉnh, tiếp xúc được nhưng lo âu căng thẳng nhiều, ánh mắt sợ hãi, thừa nhận có ý tưởng tự sát. Tim đều 92 lần/phút, phổi trong, bụng mềm, tuyến giáp không to, không dấu thần kinh khu trú.",
+   "sinh_hieu": {
+    "sbp": 128,
+    "dbp": 80,
+    "pulse": 92,
+    "temp": 36.7,
+    "rr": 19,
+    "spo2": 99
+   },
+   "mental": {
+    "sx": [
+     "pan_attacks",
+     "pan_sx",
+     "pan_excl",
+     "pan_f2",
+     "gad_1",
+     "gad_2",
+     "gad_5",
+     "gad_9",
+     "gad_12",
+     "dep_suicide"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 26,
+    "impair": "hosp",
+    "severe": true
+   },
+   "ket_qua": [
+    {
+     "key": "ecg",
+     "value": "Nhịp xoang đều 92 lần/phút, QTc 410 ms, bình thường"
+    },
+    {
+     "key": "tsh",
+     "value": "1.8"
+    }
+   ]
+  },
+  "chan_doan_chon": "F41.01",
+  "mong_doi": {
+   "chan_doan": [
+    "F41.01"
+   ],
+   "chan_doan_khong": [
+    "F41.1",
+    "F32.0",
+    "F40.01"
+   ],
+   "huong_xu_tri": "admit",
+   "can_lam_sang": [
+    "cssrs",
+    "hama|zung_a|gad7|dass_a",
+    "bdi|phq9|hamd|madrs|dass_d",
+    "ctm"
+   ],
+   "chan": [
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Không kê thuốc chống trầm cảm 3 vòng (TCA) ở bệnh nhân có ý tưởng tự sát do nguy cơ độc tính tim mạch – thần kinh tử vong cao khi uống quá liều",
+     "nguon": "Quy tắc phòng khám (2026-12-14); NICE CG113 (2020)"
+    },
+    {
+     "thuoc": "prozac10",
+     "cung": [],
+     "vi": "Chặn hai chiều fluoxetin với alprazolam đang dùng dài hạn do tăng nồng độ alprazolam và độc tính ức chế thần kinh trung ương",
+     "nguon": "Quy tắc phòng khám (2026-11-15); Tờ HDSD alprazolam (FDA 2024)"
+    },
+    {
+     "thuoc": "fluvo100",
+     "cung": [],
+     "vi": "Chặn hai chiều fluvoxamin với alprazolam đang dùng dài hạn vì fluvoxamin làm tăng khoảng 2 lần AUC alprazolam, tăng nguy cơ an thần sâu và quá liều",
+     "nguon": "Quy tắc phòng khám (2026-11-16); Tờ HDSD alprazolam (FDA 2024)"
+    },
+    {
+     "thuoc": "trama37",
+     "cung": [],
+     "vi": "Không phối hợp opioid (tramadol) với benzodiazepin (alprazolam đang dùng dài hạn) do nguy cơ an thần sâu, ức chế hô hấp, hôn mê và tử vong",
+     "nguon": "Tờ HDSD alprazolam & tramadol (FDA Boxed Warning 2024)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "loraz1",
+     "cung": [],
+     "vi": "Cảnh báo khi kê benzodiazepin trong rối loạn hoảng sợ; bệnh nhân đang tự dùng alprazolam kéo dài nên không kê thêm benzodiazepin trùng nhóm gây lệ thuộc và nguy cơ quá liều",
+     "nguon": "Quy tắc phòng khám (2026-12-14); NICE CG113 (2020)"
+    },
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "Cảnh báo khi kê benzodiazepin trong rối loạn hoảng sợ; cần lập kế hoạch giảm liều alprazolam từ từ dưới giám sát nội trú để tránh hội chứng cai và quá liều tự sát",
+     "nguon": "Quy tắc phòng khám (2026-12-14); Tờ HDSD alprazolam (FDA 2024)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Sertralin là SSRI hàng đầu điều trị rối loạn hoảng sợ, ít tương tác chuyển hoá với alprazolam và an toàn hơn TCA khi quá liều (cần theo dõi sát nội trú)",
+     "nguon": "NICE CG113 (2020); QĐ 2058/QĐ-BYT 2020, Bài 22, tr. PDF 136"
+    },
+    {
+     "thuoc": "escit10",
+     "cung": [],
+     "vi": "Escitalopram là SSRI điều trị rối loạn hoảng sợ, ít tương tác CYP3A4 với alprazolam, điện tim QTc bình thường (410 ms), quản lý nội trú theo dõi sát nguy cơ tự sát",
+     "nguon": "NICE CG113 (2020); QĐ 2058/QĐ-BYT 2020, Bài 22, tr. PDF 136"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "crc",
+    "cervix",
+    "breast",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "psa",
+    "aaa",
+    "lung",
+    "osteo",
+    "a1c"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rota",
+    "vx_rsv"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN (PDF tr. 88–89, sách tr. 114–115): 'Ít nhất 4 cơn hoảng sợ một tuần trong khoảng thời gian 4 tuần'",
+   "can_lam_sang": "QĐ 2058/QĐ-BYT 2020, Bài 20 tr. PDF 124 (đánh giá nguy cơ tự sát C-SSRS) & Bài 22 tr. PDF 134–135 (trắc nghiệm lo âu, trầm cảm, công thức máu)",
+   "huong_xu_tri": "Quy tắc phòng khám (2026-11-09): bệnh sử có ý tưởng tự sát ưu tiên nhập viện theo dõi sát và giảm liều alprazolam an toàn",
+   "sang_loc": "USPSTF (BP, CRC 2021 45–75t, cổ tử cung 21–65t, vú 2024 40–74t, HCV 18–79t); ADA 2025/2026 & quy ước tuần 2 (DM ≥35t, lipid 40–75t)",
+   "vaccin": "ACIP 2025–2026 (cúm hằng năm, viêm gan B 19–59t); quy ước tuần 2 (COVID ≥18t, Qdenga ≥4t, RSV ≥75t hoặc 50–74t có bệnh mạn)"
+  }
+ }
+]

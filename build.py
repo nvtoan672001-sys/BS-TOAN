@@ -8,7 +8,7 @@ Không cần cài thêm gì; chỉ cần Python 3.
 import pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-JS_ORDER = ['data.js', 'engine.js', 'ui.js']   # thứ tự quan trọng: ui.js dùng hằng số/hàm của 2 file trước
+JS_ORDER = ['data.js', 'engine.js', 'arv.js', 'ui.js']   # thứ tự quan trọng: ui.js dùng hằng số/hàm của các file trước
 
 def build(out):
     html = (HERE / 'index.html').read_text(encoding='utf-8')

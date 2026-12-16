@@ -2077,6 +2077,13 @@ def main():
                 const v3 = {...V, reason: '', hpi: 'Ngáy to', orders: [], mental: {sx: ['osa_snore', 'osa_day'], hist: [], excl: []}, dx: {}};
                 return [chestPainReferReasons(P, v1).length, chestPainReferReasons(P, v2).length, psyDx(P, v1).todo.join(' ').includes('troponin'), drugBlockReasons(P, v3, drugById('seduxen5')).join(' ').includes('ngưng thở'), drugBlockReasons(P, v2, drugById('seduxen5')).join(' ').includes('ngưng thở')]; }""")
             assert r == [1, 0, True, True, False], r
+            # Zopiclon / eszopiclon × ngưng thở khi ngủ: nặng → chặn; có / nghi chưa rõ mức → cảnh báo mức 2 (2026-12-16, SmPC mục 4.3; PGV-129)
+            r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', meds: [], visits: [], job: '', birthYear: new Date().getFullYear() - 50}, V = JSON.parse(JSON.stringify(curV()));
+                const T = (id, o) => { const p = {...P, condNote: o.note || ''}, v = {...V, reason: '', hpi: o.hpi || '', orders: o.ahi != null ? [{id: 'a1', key: 'ahi', value: String(o.ahi)}] : [], dx: {icd: o.icd || ''}, mental: {sx: o.sx || [], hist: [], excl: []}, rx: [{id: 'z0', drugId: id, s: 0, tr: 0, c: 0, t: 1, days: 5}]};
+                  return (drugBlockReasons(p, v, drugById(id)).some(x => /mức độ nặng/.test(x)) ? 'C' : '') + checkAll(p, v).items.filter(i => i.kind === 'Thận trọng (SmPC)' && /ngưng thở/.test(i.title)).map(i => i.lv).join(); };
+                const A = id => [T(id, {}), T(id, {sx: ['osa_snore']}), T(id, {icd: 'G47.3 – x'}), T(id, {icd: 'G47.3 – x', ahi: 30}), T(id, {icd: 'G47.3 – x', ahi: 30.5}), T(id, {note: 'Ngưng thở khi ngủ nặng'}), T(id, {hpi: 'Ngừng thở lúc ngủ mức độ nặng.'}), T(id, {note: 'Không ngưng thở khi ngủ'})].join('|');
+                return [A('zopi7f'), A('eszopi2'), T('loraz1', {icd: 'G47.3 – x', ahi: 45})]; }""")
+            assert r == ['|2|2|2|C|C|C|', '|2|2|2|C|C|C|', ''], r
             # TCA × ý tưởng tự sát → chặn (bác sĩ đặt 2026-12-14)
             r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', meds: [], visits: [], job: '', birthYear: new Date().getFullYear() - 40}, V = JSON.parse(JSON.stringify(curV()));
                 const B = (hpi, sx) => drugBlockReasons(P, {...V, reason: '', hpi, orders: [], mental: {sx, hist: [], excl: []}}, drugById('amitri25')).join(' ').includes('tự sát'); return [B('Có ý tưởng tự sát 1 tuần', []), B('', ['dep_suicide']), B('Không có ý tưởng tự sát', [])]; }""")
@@ -2098,6 +2105,14 @@ def main():
                 const va = {...vh, mental: {sx: ['gad_a', 'gad_1', 'gad_3', 'gad_9', 'gad_15', 'gad_16'], hist: [], excl: ['organic'], weeks: 30, impair: 'marked'}};
                 return [B(vh, 'levoth50'), B(vh, 'mph5'), B(vh, 'amio200'), B(vn, 'levoth50'), B(vn, 'amio200'), Math.max(0, ...checkAll(P, vs).items.filter(i => (i.lines || []).includes('z0')).map(i => i.lv)), psyDx(P, va).sugs.some(s => s.code === 'F06.4')]; }""")
             assert r == [True, True, True, False, False, 3, True], r
+            # Cai rượu F10.30 không bị ô loại trừ "liên quan chất" chặn + nhắc CIWA-Ar / magie; QTc dài → nhắc kali, magie (2026-12-15, PGV-127; ASAM 2020, AHA/ACCF 2010)
+            r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', meds: [], visits: []}, V = JSON.parse(JSON.stringify(curV()));
+                const vw = {...V, hpi: '', dx: {}, rx: [], orders: [], mental: {sx: ['wd_alc', 'wd_g1', 'wd_g3', 'wa_1', 'wa_2', 'wa_4'], hist: [], excl: ['subst'], impair: 'marked'}};
+                const vg = {...V, hpi: '', dx: {}, rx: [], orders: [], mental: {sx: ['gad_a', 'gad_1', 'gad_3', 'gad_9', 'gad_15', 'gad_16'], hist: [], excl: ['subst'], weeks: 30, impair: 'marked'}};
+                const d = psyDx(P, vw), f = d.sugs.find(s => s.code === 'F10.30'), g = psyDx(P, vg).sugs.find(s => s.code === 'F41.1');
+                return [!!f && !f.miss.some(m => m.includes('do chất')), d.todo.join(' ').includes('CIWA-Ar') && d.todo.join(' ').includes('magie'), !!g && g.miss.some(m => m.includes('do chất')),
+                  psyDx({...P, conds: ['qt_long']}, vg).todo.join(' ').includes('kali'), psyDx(P, vg).todo.join(' ').includes('kali')]; }""")
+            assert r == [True, True, True, True, False], r
             # Rối loạn khí sắc thực tổn F06.3x + ICD E03.x (bác sĩ đặt 2026-12-12; ICD-10 bản VN tr. 58–61)
             r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), visits: []}, V = JSON.parse(JSON.stringify(curV())), D = ['dep_mood', 'dep_anhed', 'dep_energy', 'dep_conc', 'dep_appetite'], M = ['man_mood', 'man_act', 'man_talk', 'man_flight'];
                 const t = (sx, excl, weeks, hist) => psyDx(P, {...V, orders: [], mental: {sx, hist: hist || [], excl, weeks, impair: 'marked'}}).sugs.filter(s => /^F06\.3/.test(s.code)).map(s => s.code + (s.ok ? '+' : '-')).join();
@@ -2303,6 +2318,36 @@ def main():
             files = pg.evaluate(LIST)
             assert not any('/du-lieu/benh-nhan/tran-thi-binh' in f for f in files)
             assert any('/da-xoa/benh-nhan/' in f for f in files)
+
+            # 7z. Tương tác với thuốc kháng HIV, viêm gan B (bác sĩ yêu cầu 2026-12-16; arv.js) — chỉ lưu ý, không chặn
+            r = pg.evaluate("""() => {
+              const K = 'Tương tác thuốc HIV / viêm gan B', hcId = h => S.drugs.find(d => norm(d.hc).startsWith(h)).id;
+              const base = {id: 'arv', name: 'Thử ARV', sex: 'Nam', birthYear: new Date().getFullYear() - 40, dob: '', job: '', height: 168, weight: 60, conds: [], condNote: '', allergies: [], meds: [], risk: {}, visits: []};
+              const W = (o, hc, rx2) => { const p = {...base, ...o}, v = {id: 'va', date: todayISO(), kind: 'visit', hpi: '', reason: '', dx: {main: '', secondary: '', icd: o.icd || '', icd2: ''}, vitals: {}, mental: {sx: [], hist: [], excl: []}, orders: [], plan: {},
+                rx: [{id: 'z0', drugId: hcId(hc), s: 1, tr: 0, c: 0, t: 0, days: 5}]}; return checkAll(p, v).items.filter(i => (i.kind === K || i.kind === 'Viêm gan B') && i.lines.includes('z0')); };
+              const med = (...t) => ({meds: t.map((x, i) => ({id: 'm' + i, drugId: null, text: x, grp: '', dose: '', note: ''}))}), mx = l => l.reduce((m, i) => Math.max(m, i.lv), 0), tx = l => l.map(i => i.m).join(' ');
+              const hiv = {conds: ['hiv']}, hbv = {conds: ['hbv']};
+              return {
+                khong: ['simvastatin', 'metformin', 'ibuprofen', 'methylprednisolon'].map(h => W({}, h).length),
+                o: CONDS.some(c => c.k === 'hiv'),
+                hivChuaGhi: [mx(W(hiv, 'simvastatin')), /hỏi tên thuốc/.test(tx(W(hiv, 'simvastatin'))), W(hiv, 'simvastatin').length, W(hiv, 'cetirizin').length],
+                note: [{condNote: 'Nhiễm HIV từ 2019'}, {condNote: 'Không HIV'}, {condNote: 'HIV âm tính'}, {condNote: 'Xét nghiệm HIV tháng 3'}, {icd: 'B24'}].map(o => W(o, 'simvastatin').length),
+                noteB: [{condNote: 'Viêm gan B mạn'}, {condNote: 'Viêm gan virus B'}, {condNote: 'Đã tiêm vắc xin viêm gan B'}, {condNote: 'Không viêm gan B'}, {icd: 'B18.1'}].map(o => W(o, 'ibuprofen').length),
+                tld: [tx(W({...hiv, ...med('TLD')}, 'metformin')), W({...hiv, ...med('TLD')}, 'simvastatin').length, mx(W({...hiv, ...med('TLD')}, 'carbamazepin')), mx(W({...hiv, ...med('TLD')}, 'nhom'))],
+                lpv: ['simvastatin', 'amiodaron', 'rivaroxaban', 'clopidogrel', 'quetiapin', 'amlodipin', 'colchicin'].map(h => mx(W({...hiv, ...med('AZT + 3TC + LPV/r')}, h))),
+                drv: /không quá 20 mg/.test(tx(W({...hiv, ...med('Darunavir/ritonavir')}, 'atorvastatin'))),
+                hbvTaf: [mx(W({...hbv, ...med('Vemlidy 25 mg')}, 'oxcarbazepin')), W({...hbv, ...med('Entecavir 0,5 mg')}, 'oxcarbazepin').length, mx(W({...hbv, ...med('Tenofovir 300 mg')}, 'ibuprofen')), mx(W({...hbv, ...med('Tenofovir 25 mg')}, 'oxcarbazepin'))],
+                hbvCort: [W(hbv, 'methylprednisolon').some(i => /tái hoạt/.test(i.m)), W(hiv, 'methylprednisolon').some(i => /tái hoạt/.test(i.m))],
+                khongO: W(med('Efavirenz 400 mg'), 'quetiapin').length > 0,
+                code: ['Tenofovir alafenamid 25 mg', 'Tenofovir disoproxil 300 mg', 'TLE400', 'Combivir', 'Paracetamol', 'Amlodipin 5 mg', 'Lisinopril'].map(x => arvCodes(x).join('+')),
+                chan: drugBlockReasons({...base, ...hiv, ...med('LPV/r')}, {id: 'x', date: todayISO(), dx: {}, vitals: {}, mental: {sx: []}, orders: [], rx: []}, drugById(hcId('simvastatin'))).length}; }""")
+            assert r['khong'] == [0, 0, 0, 0] and r['o'], r
+            assert r['hivChuaGhi'] == [2, True, 1, 0], r
+            assert r['note'] == [1, 0, 0, 0, 1] and r['noteB'] == [1, 1, 0, 0, 1], r
+            assert '79%' in r['tld'][0] and r['tld'][1:] == [0, 3, 2], r
+            assert r['lpv'] == [3, 3, 3, 3, 3, 2, 3] and r['drv'], r
+            assert r['hbvTaf'] == [3, 0, 2, 3] and r['hbvCort'] == [True, False] and r['khongO'], r
+            assert r['code'] == ['TAF', 'TDF', 'EFV+TDF+3TC', '3TC+AZT', '', '', ''] and r['chan'] == 0, r
 
             # 8. Lỗi ghi file -> báo lỗi, giữ dữ liệu; ghi lại khi bấm thử lại
             pg.evaluate("""() => { window.__cw = FileSystemFileHandle.prototype.createWritable;
