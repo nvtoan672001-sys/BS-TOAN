@@ -772,6 +772,11 @@
     "vx_epi",
     "vx_rota",
     "vx_rsv"
+   ],
+   "tu_ke_khong": [
+    "mirta30n",
+    "olan10n",
+    "sert50"
    ]
   },
   "nguon": {
@@ -781,6 +786,8 @@
    "sang_loc": "USPSTF (bp 2021, cervix 2018, hep HCV 2020); CDC 2023 (HBV); ADA 2025/2026 & quy ước phòng khám (chưa đủ tuổi dm 35, lipid 40, breast 40, crc 45)",
    "vaccin": "CDC/ACIP 2025–2026 (vx_flu ≥ 6 tháng, vx_hbv 19–59 tuổi); CDC 2026–2027 & bác sĩ đặt 2026-12-07 (vx_covid ≥ 18 tuổi)"
   },
-  "claude_sua_dap_an": []
+  "claude_sua_dap_an": [
+   "thêm tu_ke_khong mirta30n, sert50, olan10n — bác sĩ quyết định 2026-12-16: bệnh sử có tự hại / tự sát (app tự tích nhập viện) thì không tự kê thuốc tâm thần"
+  ]
  }
 ]

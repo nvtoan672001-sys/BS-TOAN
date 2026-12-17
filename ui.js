@@ -370,11 +370,14 @@ function autoSertraline(p, v){
   const longHas = hc => ctxOf(p, v).longMeds.some(m => norm(((m.drug && m.drug.hc) || '') + ' ' + (m.name || '')).includes(hc));
   // Bác sĩ đặt 2026-12-13 (ca giả lập T2N2-5): đau ngực đủ điều kiện tự tích chuyển tuyến (chestPainReferReasons) → không tự kê thuốc tâm thần (nhóm neuro);
   // bỏ các dòng thuốc tâm thần app đã tự thêm mà bác sĩ chưa điền gì
-  const cpRefer = chestPainReferReasons(p, v).length > 0;
-  if(cpRefer){
-    const n0 = v.rx.length;
-    v.rx = v.rx.filter(l => { const d = drugById(l.drugId); return !(lines.includes(l.id) && d && d.g === 'neuro' && !(num(l.s) || num(l.tr) || num(l.c) || num(l.t)) && !l.how && !l.days); });
-    if(v.rx.length < n0) toast('Đau ngực chưa loại trừ hội chứng vành cấp: đã bỏ thuốc tâm thần app tự chọn');
+  // Bác sĩ đặt 2026-12-16 (ca giả lập T2N7-5): bệnh sử có tự hại / tự sát (app tự tích nhập viện) → cũng không tự kê mọi thuốc tâm thần; bác sĩ vẫn kê tay được
+  const cpRefer = chestPainReferReasons(p, v).length > 0, noPsy = cpRefer || selfHarmReasons(v).length > 0;
+  if(noPsy){
+    const drop = v.rx.filter(l => { const d = drugById(l.drugId); return lines.includes(l.id) && d && d.g === 'neuro' && !(num(l.s) || num(l.tr) || num(l.c) || num(l.t)) && !l.how && !l.days; });
+    v.rx = v.rx.filter(l => !drop.includes(l));
+    // thuốc app tự bỏ thì bỏ luôn dấu "đã xét" để tự chọn lại khi bác sĩ sửa bệnh sử (hết lý do)
+    drop.forEach(l => { for(let i = done.length - 1; i >= 0; i--) if(isHc(l, done[i])) done.splice(i, 1); });
+    if(drop.length) toast(`${cpRefer ? 'Đau ngực chưa loại trừ hội chứng vành cấp' : 'Bệnh sử có tự hại / tự sát, cần nhập viện'}: đã bỏ thuốc tâm thần app tự chọn`);
   }
   // Bác sĩ đặt 2026-11-15: F32 / F33 + bệnh sử mệt mỏi / giảm năng lượng mà bupropion bị chống chỉ định (quy tắc chặn kê) → chỉ chọn venlafaxin, không chọn sertralin
   const dep = codes.some(c => /^F3[23]/i.test(c)), fatigue = dep && hpiSays(['met moi', 'giam nang luong'])(p, v);
@@ -383,7 +386,7 @@ function autoSertraline(p, v){
   if(noSert){
     // bỏ dòng sertralin do app tự thêm trước đó nếu bác sĩ chưa điền gì
     v.rx = v.rx.filter(l => !(lines.includes(l.id) && isHc(l, 'sertralin') && !(num(l.s) || num(l.tr) || num(l.c) || num(l.t)) && !l.how && !l.days));
-    if(!cpRefer && !done.includes('venlafaxin')){ done.push('venlafaxin');
+    if(!noPsy && !done.includes('venlafaxin')){ done.push('venlafaxin');
       const d = pick('venla75n', 'venlafaxin');
       if(d && !v.rx.some(l => isHc(l, 'venlafaxin')) && !longHas('venlafaxin')){
         const blk = pairBlockReasons(p, v, d).concat(drugBlockReasons(p, v, d));
@@ -404,7 +407,7 @@ function autoSertraline(p, v){
       if(done.includes(hc)) return; done.push(hc);
       if(v.rx.some(l => isHc(l, hc)) || longHas(hc)) return;
       const d = pick(id, hc); if(!d) return;
-      if(cpRefer && d.g === 'neuro'){ done.splice(done.indexOf(hc), 1); return; }   // xét lại khi hết lý do chuyển tuyến
+      if(noPsy && d.g === 'neuro'){ done.splice(done.indexOf(hc), 1); return; }   // xét lại khi hết lý do chuyển tuyến / nhập viện
       const blk = pairBlockReasons(p, v, d).concat(drugBlockReasons(p, v, d));
       if(blk.length){ toast(`${r.why} — chưa tự chọn ${d.n} vì: ${blk[0]}`); return; }
       // r.full (2026-11-29): kê sẵn liều / số ngày / cách dùng mặc định của thuốc (rxLine) thay vì dòng trống
@@ -831,7 +834,7 @@ function sheetHTML(p, v){
   <div class="grid2" style="margin-top:8px"><div>Họ tên: <b>${esc(p.name)}</b></div><div>Tuổi: ${a ?? ''} &nbsp; Giới: ${esc(p.sex || '')}</div><div>Nghề nghiệp: ${esc(p.job || '')}</div><div>Điện thoại: ${esc(p.phone || '')}</div><div style="grid-column:1/-1">Địa chỉ: ${esc(p.address || '')}</div></div>`;
   if(o.reason && v.reason) h += sec('Lý do đến khám', pre(v.reason));
   if(o.dx && (v.dx.main || v.dx.secondary || v.dx.icd2)){ const code = String(v.dx.icd || '').split(' ')[0]; h += sec('Chẩn đoán', `<div><b>${esc(v.dx.main)}</b>${code ? ` (${esc(code)})` : ''}</div>${v.dx.secondary || v.dx.icd2 ? `<div>Chẩn đoán phụ: ${esc(v.dx.secondary || '')}${String(v.dx.icd2 || '').split(' ')[0] ? ` (${esc(String(v.dx.icd2).split(' ')[0])})` : ''}</div>` : ''}<div>Hướng xử trí: ${{outpatient: 'Điều trị ngoại trú', admit: 'Nhập viện', refer: 'Chuyển tuyến'}[v.dx.disp] || ''}</div>`); }
-  const labs = v.orders.filter(x => x.value != null && String(x.value).trim() !== '');
+  const labs = v.orders.filter(x => x.value != null && String(x.value).trim() !== '' && !/\bhiv\b/i.test(x.name || ''));   // kết quả HIV không in ra phiếu (2026-12-17, cùng nguyên tắc không in tiền sử HIV)
   if(o.labs && labs.length){ h += sec('Kết quả cận lâm sàng', `<table><tr><th>Xét nghiệm / thăm dò</th><th>Kết quả</th><th>Đơn vị</th><th>Tham chiếu</th></tr>${labs.map(x => { const e = x.key === 'creat' ? egfrFromOrder(p, v, x) : null; const fl = FLAG_OPTS[x.key] ? (x.flag ? ' (' + esc(x.flag) + ')' : '') : ({BT: '', Cao: ' ↑', Thấp: ' ↓', BTh: ' (bất thường)'}[x.flag] || ''); return x.type === 't' ? `<tr><td>${esc(x.name)}</td><td colspan="3" class="pre">${esc(x.value)}</td></tr>` : `<tr><td>${esc(x.name)}</td><td><b>${typeof x.value === 'number' ? fmtN(x.value, 2) : esc(x.value)}${fl}</b>${(r => r ? ' — ' + esc(r.t) : '')(scaleResult(x.key, x.value, p, v))}</td><td>${esc(x.unit || '')}</td><td>${esc(x.ref || '')}</td></tr>` + (e != null ? `<tr><td>Mức lọc cầu thận (eGFR, CKD-EPI 2021)</td><td><b>${fmtN(e)}</b> — ${ckdStage(e)}, ${EGFR_LABEL[ckdStage(e)]}</td><td>mL/phút/1,73m²</td><td>≥ 90</td></tr>` : ''); }).join('')}</table>`); }
   const rx = v.rx.map(l => ({l, d: drugById(l.drugId)})).filter(x => x.d);
   if(o.rx && rx.length){

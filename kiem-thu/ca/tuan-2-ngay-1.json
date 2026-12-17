@@ -791,6 +791,9 @@
     "vx_epi",
     "vx_rota",
     "vx_rsv"
+   ],
+   "tu_ke_khong": [
+    "sert50"
    ]
   },
   "nguon": {
@@ -800,6 +803,8 @@
    "sang_loc": "USPSTF 2021 (huyết áp ≥ 18, đại trực tràng 45–75), ADA 2025 (ĐTĐ ≥ 35), USPSTF/Quy ước (mỡ máu 40–75), USPSTF 2018 (cổ tử cung 21–65), USPSTF 2024 (nhũ ảnh 40–74), USPSTF 2020 HCV (18–79) & CDC 2023 HBV; nữ không hút thuốc không sàng lọc PSA/AAA/ung thư phổi",
    "vaccin": "CDC/ACIP 2025 (cúm hàng năm, COVID-19 ≥ 18 tuổi, viêm gan B 19–59 tuổi; 52 tuổi không có bệnh mạn tính thực thể nên không chỉ định RSV); Quy tắc phòng khám 2026-12-11 (Qdenga ≥ 4 tuổi)"
   },
-  "claude_sua_dap_an": []
+  "claude_sua_dap_an": [
+   "thêm tu_ke_khong sert50 — bác sĩ quyết định 2026-12-16: bệnh sử có tự hại / tự sát (app tự tích nhập viện) thì không tự kê thuốc tâm thần"
+  ]
  }
 ]

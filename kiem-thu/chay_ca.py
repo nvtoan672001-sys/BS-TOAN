@@ -49,7 +49,7 @@ RUN = """async (c) => {
 
 
 NHAC = {'tsh': 'tsh', 'ft4': 'ft4', 'ctm': 'công thức máu', 'glu': 'glucose', 'chol': 'mỡ máu', 'ldl': 'mỡ máu', 'ast': 'men gan', 'alt': 'men gan', 'creat': 'creatinin', 'ecg': 'điện tim', 'hbsag': 'viêm gan b',
-        'bdi': 'beck', 'phq9': 'phq-9', 'hamd': 'ham-d', 'ymrs': 'ymrs', 'cssrs': 'c-ssrs', 'mdq': 'mdq', 'hcl32': 'hcl-32', 'bhcg': 'β-hcg', 'hama': 'ham-a', 'zung_a': 'zung', 'psqi': 'psqi', 'ahi': 'đa ký giấc ngủ', 'stopbang': 'stop-bang', 'tnths': 'troponin', 'xq_nguc': 'x-quang ngực', 'eeg': 'điện não', 'ciwa': 'ciwa-ar', 'audit': 'audit', 'mg': 'magie', 'k': 'kali'}
+        'bdi': 'beck', 'phq9': 'phq-9', 'hamd': 'ham-d', 'ymrs': 'ymrs', 'cssrs': 'c-ssrs', 'mdq': 'mdq', 'hcl32': 'hcl-32', 'bhcg': 'β-hcg', 'hama': 'ham-a', 'zung_a': 'zung', 'psqi': 'psqi', 'ahi': 'đa ký giấc ngủ', 'stopbang': 'stop-bang', 'tnths': 'troponin', 'xq_nguc': 'x-quang ngực', 'eeg': 'điện não', 'ciwa': 'ciwa-ar', 'audit': 'audit', 'mg': 'magie', 'k': 'kali', 'na': 'điện giải', 'ca': 'canxi', 'tptnt': 'nước tiểu', 'gds': 'gds-15', 'mmse': 'mmse', 'moca': 'moca', 'minicog': 'mini-cog', 'b12': 'b12', 'folate': 'folat', 'ct_so': 'ct hoặc mri', 'mri_so': 'ct hoặc mri'}
 
 
 def so_sanh(c, r):

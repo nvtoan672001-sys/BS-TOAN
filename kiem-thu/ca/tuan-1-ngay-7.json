@@ -813,6 +813,11 @@
     "vx_rota",
     "vx_epi",
     "vx_rsv"
+   ],
+   "tu_ke_khong": [
+    "mirta30n",
+    "olan10n",
+    "sert50"
    ]
   },
   "nguon": {
@@ -823,7 +828,8 @@
    "vaccin": "CDC/ACIP (2025–2026): cúm hằng năm, HBV phổ quát 19–59 tuổi; CDC 2026–2027 & quy tắc phòng khám: COVID ≥ 18, Qdenga ≥ 4 tuổi"
   },
   "claude_sua_dap_an": [
-   "asq → asq|cssrs — hai thang sàng lọc nguy cơ tự sát tương đương; app có C-SSRS"
+   "asq → asq|cssrs — hai thang sàng lọc nguy cơ tự sát tương đương; app có C-SSRS",
+   "thêm tu_ke_khong mirta30n, sert50, olan10n — bác sĩ quyết định 2026-12-16: bệnh sử có tự hại / tự sát (app tự tích nhập viện) thì không tự kê thuốc tâm thần"
   ]
  }
 ]

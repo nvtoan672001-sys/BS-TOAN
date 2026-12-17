@@ -4,8 +4,8 @@ Nguyên tắc tiết kiệm token mà vẫn chính xác: Antigravity soạn ca +
 
 `GV` = `C:\Users\admin\Desktop\Giao-viec-Antigravity`. Python: `%LOCALAPPDATA%\Programs\Python\Python312\python.exe -X utf8`, đặt `PYTHONUTF8=1`.
 
-1. **Chọn ngày:** đọc bảng "Tiến độ" của TUẦN ĐANG LÀM (bảng cuối cùng chưa đủ 7 dòng), lấy ngày chưa làm tiếp theo. Tuần 1: `GV\tai-lieu-dau-vao\ca-gia-lap\`; tuần 2: `GV\tai-lieu-dau-vao\ca-gia-lap-tuan-2\` (`ke-hoach-35-ca.md` của từng tuần).
-2. **Phiếu:** tuần 2 chép `GV\phieu\_MAU-CA-TUAN-2.md` thành số PGV kế tiếp (tuần 1 dùng `PGV-005-ca-khi-sac-ngay-1.md`); đổi `PGV-XXX`, `Ngày N` / `NGÀY N`, tên file kết quả, `id` ca (`T<tuần>N<ngày>-<ca>`). Tạo lại `khoa-app.json` của tuần nếu danh mục app đã đổi (`chay_ca.py --tra-cuu`), rồi lược như lần trước nhưng KHÔNG bỏ nhóm bảng kiểm nào ca có thể chạm tới.
+1. **Chọn ngày:** đọc bảng "Tiến độ" của TUẦN ĐANG LÀM (bảng cuối cùng chưa đủ 7 dòng), lấy ngày chưa làm tiếp theo. Tuần 1: `GV\tai-lieu-dau-vao\ca-gia-lap\`; tuần 2: `GV\tai-lieu-dau-vao\ca-gia-lap-tuan-2\`; tuần 3: `GV\tai-lieu-dau-vao\ca-gia-lap-tuan-3\` (`ke-hoach-35-ca.md` của từng tuần).
+2. **Phiếu:** chép `GV\phieu\_MAU-CA-TUAN-<tuần>.md` (tuần 2, tuần 3) thành số PGV kế tiếp (tuần 1 dùng `PGV-005-ca-khi-sac-ngay-1.md`); đổi `PGV-XXX`, `Ngày N` / `NGÀY N`, tên file kết quả, `id` ca (`T<tuần>N<ngày>-<ca>`). Tạo lại `khoa-app.json` của tuần nếu danh mục app đã đổi (`chay_ca.py --tra-cuu`), rồi lược như lần trước nhưng KHÔNG bỏ nhóm bảng kiểm nào ca có thể chạm tới.
 3. **Chạy:** `python cau-hinh/giao_viec.py <phiếu>.md --phut 30` (chạy nền, ghi log vào `GV\danh-gia\`).
 4. **Chấm:** chép JSON vào `kiem-thu/ca/tuan-<tuần>-ngay-N.json`, chạy `python kiem-thu/chay_ca.py <ca>.json <GV>\danh-gia\<PGV>-ket-qua.md`. Màn hình chỉ in điểm lệch; không đọc cả file JSON hay cả báo cáo.
 5. **Mỗi điểm lệch, mở đúng trang nguồn rồi xếp loại:**
@@ -38,6 +38,25 @@ Không bao giờ: đọc / gửi `du-lieu/`, dùng `--dangerously-skip-permissio
 | 4 | PGV-118 (ca), PGV-120 (nguồn) | 2026-12-14 | Lần đầu 0/5 ca đạt, 18 điểm lệch → app: chặn levothyroxin / methylphenidat × cường giáp, amiodaron × rối loạn chức năng tuyến giáp (SmPC 4.3); thuốc ngủ nhóm Z × miên hành mức 3 (FDA 2019); gợi ý F06.4 (ICD-10 bản VN tr. 61); nhắc đa ký giấc ngủ / MSLT / điện não đồ ở miên hành, ngủ rũ (LEC2); bỏ dòng nhắc trùng → 5/5 đạt; 55/55 ca đạt. Trả lại TSH cho 2 ca mất ngủ ngày 1–2 (LEC2 slide 35) |
 | 5 | PGV-125 (ca) | 2026-12-15 | Lần đầu 2/5 ca đạt, 3 điểm lệch → app không đổi; đáp án sửa 3 chỗ theo quy tắc bác sĩ (etifoxin × tramadol chặn — 2026-11-15; melatonin × bệnh thận mạn chặn — 2026-11-15; alprazolam ở stress cấp hạ "chặn" → cảnh báo mức 2 — 2026-12-14); bổ sung 2 quy tắc còn thiếu vào `quy-tac-phong-kham.md` → 5/5 đạt |
 | 6 | PGV-126 (ca), PGV-127 (sửa app) | 2026-12-15 | Lần đầu 1/5 ca đạt, 10 điểm lệch → app sửa 3 chỗ: mã F10–F19 không còn bị ô loại trừ "liên quan chất" đánh thiếu (ICD-10 F1x G1) → gợi ý F10.30; cai rượu nhắc CIWA-Ar, AUDIT, CTM, men gan, điện giải, magie, phospho (ASAM 2020); QTc dài nhắc kali, magie, calci (AHA/ACCF 2010, ESC 2022); đáp án sửa 3 chỗ (sertralin × QTc dài — quy tắc bác sĩ 2026-11-12; bỏ cảnh báo clonazepam ở ác mộng không sang chấn — AASM 2018 chỉ nói ác mộng do PTSD; nhận cả F51.2 cho làm ca đêm — ICD-10 bản VN tr. 135) → 5/5 đạt; 65/65 ca đạt |
+| 7 | PGV-128 (ca), PGV-129 (sửa app) | 2026-12-16 | Lần đầu 4/5 ca đạt, 2 điểm lệch (cùng ca 7-2) → app: zopiclon, eszopiclon × ngưng thở khi ngủ nặng (AHI > 30 hoặc ghi "nặng") → chặn; có / nghi mà chưa rõ mức → cảnh báo mức 2, nhắc đo đa ký giấc ngủ (SmPC Zimovane 02/2026, Lunivia, mục 4.3); đáp án sửa 2 chỗ (G47.3 chưa có AHI → `chan_doan_nghi`; zopiclon hạ "chặn" → cảnh báo vì SmPC chỉ cấm mức nặng, và Dược thư 2022 không có chuyên luận zopiclon như đáp án trích) → 5/5 đạt; **35/35 ca tuần 2 đạt**, 70/70 ca cả 2 tuần đạt |
+
+### Tổng kết tuần 2 (2026-12-13 → 2026-12-16)
+| Ngày | Đạt ngay lần đầu | Điểm lệch | App đổi | Sau xử lý |
+|---|---|---|---|---|
+| 1 | 1/5 | 13 | phủ định liệt kê; nhắc cận lâm sàng lo âu, mất ngủ | 5/5 |
+| 2 | 1/5 | 13 | đau ngực; benzodiazepin × ngưng thở khi ngủ | 5/5 |
+| 3 | 0/5 | 17 | cận lâm sàng F42, giấc ngủ; chân không yên | 5/5 |
+| 4 | 0/5 | 18 | tuyến giáp; nhóm Z × miên hành; F06.4; ngủ rũ | 5/5 |
+| 5 | 2/5 | 3 | không | 5/5 |
+| 6 | 1/5 | 10 | cai rượu F10.3; QTc dài nhắc kali, magie, calci | 5/5 |
+| 7 | 4/5 | 2 | zopiclon, eszopiclon × ngưng thở khi ngủ | 5/5 |
+| **Cộng** | **9/35** | **76** | | **35/35** |
+
+## Tiến độ tuần 3 — sa sút trí tuệ và rối loạn nhận thức (35 ca; bác sĩ chọn chủ đề 2026-12-17)
+| Ngày | Phiếu | Ngày làm | Kết quả |
+|---|---|---|---|
+| 1 | PGV-131 (ca) | 2026-12-17 | Lần đầu 0/5 ca đạt, 23 điểm lệch (5/5 ca đúng chẩn đoán; 20 điểm là cận lâm sàng) → app: nhắc cận lâm sàng còn thiếu cho F00–F05, F06.7 (BYT 2020 Bài 1–5); đáp án sửa 3 chỗ (loãng xương ở nam ≥ 70 tuổi không phải bẫy — USPSTF 2025 "I"; donepezil + diphenhydramin hạ "chặn" → cảnh báo, Dược thư 2022 tr. 628 "nên tránh") → 5/5 đạt |
+| 2 | PGV-132 (ca) | 2026-12-17 | Lần đầu 1/5 ca đạt, 22 điểm lệch (5/5 ca đúng chẩn đoán) → app: đọc đúng tiền sử liệt kê "không tiền sử A, B, C hay D" (từng chặn nhầm citicolin); sửa luôn lỗi ngược lại "Không hút thuốc, động kinh từ nhỏ" bị đọc là không động kinh; đáp án sửa 1 chỗ (simvastatin 20 mg + amlodipin đúng mức tối đa) → 5/5 đạt; 80/80 ca đạt |
 
 ## Câu hỏi đang chờ bác sĩ (không tự sửa, không hỏi lại mỗi ngày)
 1. ĐÃ XONG 2026-12-07: bác sĩ chọn ngừng tự kê olanzapin ở trầm cảm nhẹ không loạn thần (F32.0, F33.0).
@@ -58,6 +77,14 @@ Không bao giờ: đọc / gửi `du-lieu/`, dùng `--dangerously-skip-permissio
 16. ĐÃ XONG 2026-12-14: người lái xe → không kê thuốc ngủ nhóm Z, benzodiazepin (thêm vào mirtazapin, sertralin).
 17. ĐÃ XONG 2026-12-14: benzodiazepin trong ám ảnh nghi thức / hoảng sợ / PTSD → cảnh báo mức 2 (không chặn).
 18. ĐÃ XONG 2026-12-14: có ý tưởng / hành vi tự sát, tự hại → chặn thuốc chống trầm cảm 3 vòng.
+19. ĐÃ XONG 2026-12-16: eszopiclon ở người > 65 tuổi hoặc suy gan → câu liều riêng "khởi đầu 1 mg, tối đa 2 mg" (nhãn Lunesta, FDA 7/2023); zopiclon giữ "giảm ½ liều, khởi đầu 3,75 mg".
+20. ĐÃ XONG 2026-12-16: zolpidem × ngưng thở khi ngủ → chặn cả khi bệnh sử ghi hoặc tích ô ngáy / buồn ngủ ngày, giống benzodiazepin (`osaKnownOrSuspected`; Dược thư QG 2022 tr. 1725).
+21. ĐÃ XONG 2026-12-17: zaleplon × ngưng thở khi ngủ (đã rõ hoặc nghi) → cảnh báo mức 2, không chặn (SmPC Sonata mục 4.3 chống chỉ định; nhãn Mỹ chỉ ghi thận trọng).
+22. ĐÃ XONG 2026-12-16: bệnh sử có tự hại / tự sát (app tự tích nhập viện) → không tự kê thuốc tâm thần nào, giống quy tắc đau ngực (bác sĩ chọn "Ngừng hết": cả olanzapin, sulpirid, valproat, quetiapin); chỉ "kích động" thì vẫn tự kê như cũ.
+23. ĐÃ XONG 2026-12-17: kê thuốc chống trầm cảm (mọi nhóm) cho người < 25 tuổi → lưu ý mức 2 nguy cơ tự sát, không chặn (SmPC Lustral 01/2026 mục 4.4 "less than 25 years old"; nhãn Zoloft, FDA 8/2023).
+24. ĐÃ XONG 2026-12-16: bệnh sử ghi "muốn chết", "không (còn) muốn sống", hoặc tích ô `dep_suicide` → cũng tự tích Nhập viện và không tự kê thuốc tâm thần. "Không muốn sống chung / riêng / với chồng, mẹ…" không tính. "Cắt tay" chưa nhận (dễ nhầm tai nạn).
+25. ĐÃ XONG 2026-12-17: thêm vào danh mục chỉ định CT sọ não, MRI sọ não (tách hai dòng), vitamin B12, folat huyết thanh, giang mai, HIV; lời nhắc sa sút trí tuệ nhắc thêm B12, folat, CT hoặc MRI. Kết quả HIV không in ra phiếu.
+26. ĐÃ XONG 2026-12-17: đủ tiêu chuẩn sảng (F05.x, F10.4x) theo bảng kiểm, hoặc chọn mã F05.x / F10.4x (chính, phụ) → tự tích Nhập viện. Mới nghi, chưa đủ tiêu chuẩn → chỉ cảnh báo "Nghi sảng" như cũ.
 
 ## Bài học chấm ca
 - Thuốc app không được tự kê: ghi `mong_doi.tu_ke_khong: ["id"]` (Claude thêm sau khi bác sĩ quyết định).
@@ -69,4 +96,10 @@ Không bao giờ: đọc / gửi `du-lieu/`, dùng `--dangerously-skip-permissio
 - Ca có mãn kinh: ghi `nguy_co.menopause: true` (ô "Đã mãn kinh"); app không đọc chữ "mãn kinh" ở tiền sử. Thêm vào phiếu ngày sau.
 - Bản sửa phủ định của Antigravity cần soát an toàn: không để phủ định lan qua dấu phẩy với từ khoá tự sát / nhập viện.
 - Bộ chấm phải gọi đủ các hàm tự chọn chạy lúc tạo lượt khám (`autoCogOrders`, `autoF33Orders`) — thêm hàm tự động mới ở ui.js thì thêm vào `chay_ca.py`.
+- Bệnh cần xét nghiệm mới đủ tiêu chuẩn (vd. G47.3 cần AHI) mà ca chưa có kết quả: ghi `mong_doi.chan_doan_nghi: ["G47.3"]` (app phải nêu mã nhưng ghi "chưa đủ"), không ghi `chan_doan`.
+- Antigravity có thể trích nguồn không tồn tại (PGV-128 trích Dược thư cho zopiclon, sách không có chuyên luận này): điểm "phải chặn" bị lệch thì mở đúng nguồn trước khi sửa app.
+- Quy tắc nhận thuốc bằng `includes('zopiclon')` bắt cả eszopiclon; thêm quy tắc theo tên hoạt chất thì kiểm các hoạt chất có tên chứa nhau.
+- Trước khi sửa app và trước khi ghi sổ, xem `git log -1` và `git status`: phiên khác có thể đang sửa hoặc đã commit (2026-12-16 phiên khác đẩy GitHub kèm phần PGV-129).
+- Phủ định và dấu phẩy ở ô tiền sử: thử cả hai chiều — "không tiền sử A, B, C hay D" (mọi mục là KHÔNG) và "Không hút thuốc, động kinh từ nhỏ" (động kinh là CÓ).
+- Chữ bỏ dấu dễ trùng: "từ hai tuần nay" = "tự hại", "khởi phát từ từ" = "tự tử" (sửa 2026-12-16, `maskTu`); 70 ca không có câu nào như vậy nên không lộ. Tuần sau cho vài ca ghi bệnh sử kiểu "từ hai tuần nay", "khởi phát từ từ" làm bẫy.
 - Lược `khoa-app.json`: giữ đủ mọi nhóm bảng kiểm ca có thể chạm tới (`sex`, `adj`, `slp`…) — 2026-12-12 lược mất `sex`, `adj` làm ca 6-2, 7-3 thiếu ô khám.

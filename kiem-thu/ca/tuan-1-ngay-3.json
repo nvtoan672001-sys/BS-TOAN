@@ -807,6 +807,11 @@
    "vaccin_khong": [
     "vx_rota",
     "vx_epi"
+   ],
+   "tu_ke_khong": [
+    "mirta30n",
+    "olan10n",
+    "venla75n"
    ]
   },
   "nguon": {
@@ -818,7 +823,8 @@
   },
   "claude_sua_dap_an": [
    "gds gộp vào nhóm thang trầm cảm — BYT 2020 Bài 20 mục 3.3.3 liệt kê Beck, Hamilton, GDS, PHQ-9 ngang nhau; app tự chọn MADRS theo quy tắc bác sĩ; nhắc GDS ở ≥ 65 tuổi khi không có HAM-D: chờ bác sĩ",
-   "bỏ vaccin_khong vx_vzv — bác sĩ soạn 2026-11-30 (BYT 5642/2015): người lớn chưa có kháng thể tiêm 2 liều; mốc \"sinh trước 1980\" là của ACIP Mỹ"
+   "bỏ vaccin_khong vx_vzv — bác sĩ soạn 2026-11-30 (BYT 5642/2015): người lớn chưa có kháng thể tiêm 2 liều; mốc \"sinh trước 1980\" là của ACIP Mỹ",
+   "thêm tu_ke_khong venla75n, mirta30n, olan10n — bác sĩ quyết định 2026-12-16: bệnh sử có tự hại / tự sát (app tự tích nhập viện) thì không tự kê thuốc tâm thần"
   ]
  }
 ]

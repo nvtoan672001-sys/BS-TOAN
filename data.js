@@ -1580,6 +1580,11 @@ const LABS = [
   ['Máu','pct','Procalcitonin','ng/mL','< 0,05 bình thường; < 0,25 ít nghĩ nhiễm khuẩn; ≥ 0,5 gợi ý nhiễm khuẩn toàn thân; ≥ 2 nguy cơ nhiễm khuẩn huyết nặng (tham khảo)','n'],   // bác sĩ yêu cầu 2026-11-29
   ['Máu','hbsag','HBsAg','','Âm tính','t'],
   ['Máu','antihcv','Anti-HCV','','Âm tính','t'],
+  // 6 mục bác sĩ thêm 2026-12-17 (BYT 2020 Bài 1–3 liệt kê cho sa sút trí tuệ). B12, folat: khoảng tham chiếu ABIM 12/2025. Kết quả HIV KHÔNG in ra phiếu (sheetHTML)
+  ['Máu','hiv_ab','Xét nghiệm HIV','','Âm tính (kết quả không in ra phiếu)','t'],
+  ['Máu','giang_mai','Giang mai (RPR / VDRL, TPHA)','','Âm tính','t'],
+  ['Máu','b12','Vitamin B12','pg/mL','200–800 (tham khảo, tuỳ phòng xét nghiệm)','n'],
+  ['Máu','folate','Folat huyết thanh','ng/mL','1,8–9,0 (tham khảo, tuỳ phòng xét nghiệm)','n'],
   ['Máu','tsh','TSH','mIU/L','0,4–4,0','n'],
   ['Máu','ft4','FT4','pmol/L','12–22 (tuỳ phòng xét nghiệm)','n'],
   ['Máu','bhcg','β-hCG máu','mIU/mL','< 5: không mang thai','n'],
@@ -1611,6 +1616,8 @@ const LABS = [
   ['Hình ảnh','ecg','Điện tim (ECG)','','','t'],
   ['Hình ảnh','sa_tim','Siêu âm tim','','','t'],
   ['Hình ảnh','eeg','Điện não đồ (EEG)','','','t'],
+  ['Hình ảnh','ct_so','CT sọ não','','','t'],
+  ['Hình ảnh','mri_so','MRI sọ não','','','t'],
   ['Hình ảnh','thinh_luc','Đo thính lực','dB','Ngưỡng nghe trung bình tai tốt hơn: < 20 bình thường; 20–34 nhẹ; 35–49 vừa; 50–64 vừa – nặng; 65–79 nặng; 80–94 sâu; ≥ 95 điếc hoàn toàn (WHO 2021, tham khảo)','t'],
   ['Hình ảnh','thi_luc','Đo thị lực','','Mỗi mắt, có / không kính: 10/10 bình thường (tham khảo)','t'],
   ['Hình ảnh','ahi','Đa ký giấc ngủ – chỉ số ngưng thở giảm thở (AHI)','lần/giờ','< 5 bình thường; 5–14 nhẹ; 15–30 trung bình; > 30 nặng (LEC2)','n'],

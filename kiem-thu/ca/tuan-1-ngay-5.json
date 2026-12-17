@@ -820,6 +820,10 @@
     "vx_rsv",
     "vx_rota",
     "vx_epi"
+   ],
+   "tu_ke_khong": [
+    "quet100n",
+    "valp500n"
    ]
   },
   "nguon": {
@@ -829,6 +833,8 @@
    "sang_loc": "USPSTF 2021 (bp ≥ 18t; crc 45–75t; lung 50–80t); USPSTF 2019 (aaa nam 65–75t); USPSTF 2020/2023 (hep 18–79t; mood ≥ 18t); ADA 2025 & quy ước (dm ≥ 35t; lipid 40–75t)",
    "vaccin": "CDC/ACIP 2025 (vx_flu; vx_hbv 19–59t; vx_rsv chỉ ≥ 75t hoặc 50–74t nguy cơ cao); CDC 2026–2027 & quy ước BS 2026-12-07 (vx_covid ≥ 18t)"
   },
-  "claude_sua_dap_an": []
+  "claude_sua_dap_an": [
+   "thêm tu_ke_khong valp500n, quet100n — bác sĩ quyết định 2026-12-16: bệnh sử có tự hại / tự sát (app tự tích nhập viện) thì không tự kê thuốc tâm thần"
+  ]
  }
 ]

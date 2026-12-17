@@ -2082,8 +2082,26 @@ def main():
                 const T = (id, o) => { const p = {...P, condNote: o.note || ''}, v = {...V, reason: '', hpi: o.hpi || '', orders: o.ahi != null ? [{id: 'a1', key: 'ahi', value: String(o.ahi)}] : [], dx: {icd: o.icd || ''}, mental: {sx: o.sx || [], hist: [], excl: []}, rx: [{id: 'z0', drugId: id, s: 0, tr: 0, c: 0, t: 1, days: 5}]};
                   return (drugBlockReasons(p, v, drugById(id)).some(x => /mức độ nặng/.test(x)) ? 'C' : '') + checkAll(p, v).items.filter(i => i.kind === 'Thận trọng (SmPC)' && /ngưng thở/.test(i.title)).map(i => i.lv).join(); };
                 const A = id => [T(id, {}), T(id, {sx: ['osa_snore']}), T(id, {icd: 'G47.3 – x'}), T(id, {icd: 'G47.3 – x', ahi: 30}), T(id, {icd: 'G47.3 – x', ahi: 30.5}), T(id, {note: 'Ngưng thở khi ngủ nặng'}), T(id, {hpi: 'Ngừng thở lúc ngủ mức độ nặng.'}), T(id, {note: 'Không ngưng thở khi ngủ'})].join('|');
-                return [A('zopi7f'), A('eszopi2'), T('loraz1', {icd: 'G47.3 – x', ahi: 45})]; }""")
-            assert r == ['|2|2|2|C|C|C|', '|2|2|2|C|C|C|', ''], r
+                return [A('zopi7f'), A('eszopi2'), T('loraz1', {icd: 'G47.3 – x', ahi: 45}), A('zale10')]; }""")
+            assert r == ['|2|2|2|C|C|C|', '|2|2|2|C|C|C|', '', '|2|2|2|2|2|2|'], r   # zaleplon: chỉ cảnh báo mức 2, không chặn (bác sĩ đặt 2026-12-17)
+            # Zolpidem × ngưng thở khi ngủ đã rõ hoặc nghi → chặn, giống benzodiazepin (bác sĩ đặt 2026-12-16; Dược thư QG 2022 tr. 1725)
+            r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', meds: [], visits: [], job: ''}, V = JSON.parse(JSON.stringify(curV()));
+                const B = (o, id) => drugBlockReasons({...P, condNote: o.note || ''}, {...V, reason: '', hpi: o.hpi || '', orders: [], rx: [], dx: {icd: o.icd || ''}, mental: {sx: o.sx || [], hist: [], excl: []}}, drugById(id)).some(x => /ngưng thở/.test(x));
+                return ['zolpi10', 'seduxen5'].map(id => [{}, {sx: ['osa_snore']}, {sx: ['osa_day']}, {hpi: 'Vợ thấy có ngưng thở khi ngủ.'}, {note: 'Ngưng thở khi ngủ'}, {icd: 'G47.3 – x'}, {hpi: 'Mất ngủ, không ngưng thở khi ngủ.'}].map(o => B(o, id) ? 1 : 0).join('')); }""")
+            assert r == ['0111110', '0111110'], r
+            # Liều ở người > 65 tuổi / suy gan: zopiclon 3,75 mg, eszopiclon 1 mg – tối đa 2 mg (bác sĩ đặt 2026-12-16)
+            r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', dob: '', meds: [], visits: [], job: ''}, V = JSON.parse(JSON.stringify(curV())), Y = +V.date.slice(0, 4);
+                const L = (id, tuoi, note) => { const p = {...P, birthYear: Y - tuoi, condNote: note}, v = {...V, reason: '', hpi: '', orders: [], dx: {}, mental: {sx: [], hist: [], excl: []}, rx: [{id: 'z0', drugId: id, s: 0, tr: 0, c: 0, t: 1, days: 5}]};
+                  const m = checkAll(p, v).items.filter(i => i.kind === 'Liều (quy tắc phòng khám)' && / — giảm (½ )?liều$/.test(i.title)).map(i => i.m).join(' | ');
+                  return (m.includes('3,75 mg') ? 'Z' : '') + (m.includes('eszopiclon 1 mg') && m.includes('tối đa 2 mg') ? 'E' : ''); };
+                return ['zopi7n', 'zopi7f', 'eszopi2'].map(id => [L(id, 40, ''), L(id, 70, ''), L(id, 40, 'suy gan')].join('|')); }""")
+            assert r == ['|Z|Z', '|Z|Z', '|E|E'], r
+            # Thuốc chống trầm cảm ở người < 25 tuổi → lưu ý mức 2 nguy cơ tự sát, không chặn (bác sĩ đặt 2026-12-17; SmPC 4.4, FDA)
+            r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), sex: 'Nam', conds: [], condNote: '', dob: '', meds: [], visits: [], job: '', allergies: []}, V = JSON.parse(JSON.stringify(curV())), Y = +V.date.slice(0, 4);
+                const L = (id, tuoi, dai) => { const p = {...P, birthYear: Y - tuoi, meds: dai ? [{id: 'm1', drugId: id}] : []}, v = {...V, reason: '', hpi: '', orders: [], dx: {}, mental: {sx: [], hist: [], excl: []}, rx: dai ? [] : [{id: 'z0', drugId: id, s: 1, tr: 0, c: 0, t: 0, days: 7}]};
+                  return checkAll(p, v).items.filter(i => / — dưới 25 tuổi$/.test(i.title) && /tự sát/.test(i.m)).map(i => i.lv).join(); };
+                return [['sert50', 'venla75n', 'mirta30n', 'amitri25', 'bupro150', 'agome25'].map(id => L(id, 24)).join('|'), L('sert50', 15), L('sert50', 25), L('sert50', 60), L('olan10n', 20), L('para500', 20), L('sert50', 20, true)]; }""")
+            assert r == ['2|2|2|2|2|2', '2', '', '', '', '', ''], r
             # TCA × ý tưởng tự sát → chặn (bác sĩ đặt 2026-12-14)
             r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', meds: [], visits: [], job: '', birthYear: new Date().getFullYear() - 40}, V = JSON.parse(JSON.stringify(curV()));
                 const B = (hpi, sx) => drugBlockReasons(P, {...V, reason: '', hpi, orders: [], mental: {sx, hist: [], excl: []}}, drugById('amitri25')).join(' ').includes('tự sát'); return [B('Có ý tưởng tự sát 1 tuần', []), B('', ['dep_suicide']), B('Không có ý tưởng tự sát', [])]; }""")
@@ -2150,6 +2168,64 @@ def main():
                 const B = (icd, sx) => R(icd, sx, 'Mệt mỏi nhiều').includes('bupropion');
                 return [R('F32.0', []), R('F33.0', []), R('F32.1', []), R('F32.0', ['psy_delus']), B('F32.2', []), B('F32.3', []), B('F33.3', []), B('F32.2', ['psy_halluc'])]; }""")
             assert r == ['sertralin', 'sertralin', 'olanzapin,sertralin', 'olanzapin,sertralin', True, False, False, False], r   # có loạn thần → không tự kê bupropion (bác sĩ đặt 2026-12-07)
+
+            # Tự hại / tự sát (app tự tích nhập viện) → không tự kê thuốc tâm thần nào (bác sĩ đặt 2026-12-16); chỉ kích động, hoặc "từ hai" / "từ từ" thì vẫn tự kê
+            r = pg.evaluate("""() => { const p = demoPatient(); Object.assign(p, {id: 'shx', job: '', sex: 'Nam', birthYear: 1990, dob: '', height: 165, weight: 55, conds: [], condNote: '', meds: [], allergies: [], risk: {smoke: 'never', alcohol: 'no'}, visits: []}); delete p.renalManual;
+                const H = v => v.rx.map(l => drugById(l.drugId).hc).sort().join(), N = (icd, hpi) => { const v = newVisitObj(p, 'clinic'); p.visits = [v]; v.hpi = hpi; v.dx.icd = icd + ' – x'; autoSertraline(p, v); return v; }, R = (icd, hpi) => H(N(icd, hpi));
+                const a = [R('F32.2', 'Buồn chán, mất ngủ, có ý tưởng tự sát.'), R('F41.2', 'Lo âu, tự hại bằng dao lam.'), R('F31.4', 'Buồn chán, ý định tự tử.'), R('F32.2', 'Mệt mỏi nhiều, tự gây thương tích ở tay.')];
+                const b = [R('F32.1', 'Buồn chán, mất ngủ từ hai tuần nay.'), R('F32.1', 'Buồn chán, mất ngủ, không có ý tưởng tự sát.'), R('F32.1', 'Buồn chán, mất ngủ, khởi phát từ từ.')], k = R('F31.1', 'Nói nhiều, kích động.');
+                const flu = N('F32.2', 'Sốt, có ý tưởng tự sát.'); flu.dx.icd2 = 'J10.1 – x'; autoSertraline(p, flu);
+                const v = N('F32.1', 'Buồn chán, mất ngủ.'), c0 = H(v); v.rx.find(l => drugById(l.drugId).hc === 'sertralin').s = 1;   // bác sĩ đã điền liều sertralin
+                v.hpi = 'Buồn chán, mất ngủ, có ý tưởng tự sát.'; autoSertraline(p, v); const c1 = H(v); v.hpi = 'Buồn chán, mất ngủ, không có ý tưởng tự sát.'; autoSertraline(p, v);
+                return [a, b, k, H(flu), [c0, c1, H(v)]]; }""")
+            assert r[0] == ['', '', '', ''] and r[1] == ['mirtazapin,olanzapin,sertralin'] * 3, r
+            assert 'risperidon' in r[2] and r[3] == 'oseltamivir' and r[4] == ['mirtazapin,olanzapin,sertralin', 'sertralin', 'mirtazapin,olanzapin,sertralin'], r
+            # "từ hai", "từ từ" không phải tự hại / tự tử (2026-12-16); gõ không dấu, sai dấu vẫn tính là có (an toàn)
+            r = pg.evaluate("""() => ['Mất ngủ từ hai tuần nay', 'Từ hai tháng nay buồn chán', 'Khởi phát từ từ', 'Nặng dần từ từ từ hai năm nay', 'Mất ngủ từ hai tuần nay'.normalize('NFD'), 'Từ hai tháng nay có ý tưởng tự sát', 'Lúc đầu từ từ, sau tự tử', 'Tự hại', 'Có ý định tự tử'.normalize('NFD'), 'co y dinh tu tu', 'hay tu hai', 'từ hại bản thân', 'từ tử']
+                .map(h => admitReasons({hpi: h, dx: {}}, null).length ? 1 : 0).join('')""")
+            assert r == '0000011111111', r
+            # "muốn chết", "không (còn) muốn sống", ô dep_suicide → cũng tự tích nhập viện, không tự kê thuốc tâm thần (bác sĩ đặt 2026-12-16)
+            r = pg.evaluate("""() => ['Nói muốn chết', 'Không muốn sống nữa', 'Buồn, không còn muốn sống', 'Không muốn sống với căn bệnh này', 'Không muốn sống chung với bệnh tật', 'khong muon song',
+                'Không muốn chết', 'Không có ý nghĩ muốn chết', 'Không muốn sống chung với mẹ chồng', 'Không còn muốn sống với chồng', 'Muốn sống khoẻ', 'Buồn chán']
+                .map(h => admitReasons({hpi: h, dx: {}}, null).length ? 1 : 0).join('') + '|' + [['dep_suicide'], ['dep_mood']].map(sx => admitReasons({hpi: 'Buồn chán', mental: {sx}, dx: {}}, null).length).join('')""")
+            assert r == '111111000000|10', r
+            r = pg.evaluate("""() => { const p = demoPatient(); Object.assign(p, {id: 'shy', job: '', sex: 'Nam', birthYear: 1990, dob: '', height: 165, weight: 55, conds: [], condNote: '', meds: [], allergies: [], risk: {smoke: 'never', alcohol: 'no'}, visits: []}); delete p.renalManual;
+                const keep = [S.patients, S.view], R = (hpi, sx, tay) => { const v = newVisitObj(p, 'clinic'); p.visits = [v]; S.patients = [p]; S.view = {name: 'visit', pid: p.id, vid: v.id, step: 1}; if(tay){ v.dx.dispManual = true; v.dx.disp = 'outpatient'; }
+                  v.hpi = hpi; v.mental.sx = sx; afterChange('v.hpi'); afterChange('v.mental.sx'); v.dx.icd = 'F32.1 – x'; afterChange('v.dx.icd'); const a = v.dx.disp + ':' + v.rx.length; v.mental.sx = ['dep_mood']; v.hpi = 'Buồn chán.'; afterChange('v.mental.sx'); afterChange('v.hpi'); return a + '>' + v.dx.disp + ':' + v.rx.length; };
+                const o = [R('Buồn chán.', ['dep_mood', 'dep_suicide']), R('Buồn chán, muốn chết.', ['dep_mood']), R('Buồn chán, không muốn sống.', ['dep_mood']), R('Buồn chán.', ['dep_mood']), R('Buồn chán.', ['dep_suicide'], true)];
+                clearTimeout(timers[p.id]); delete timers[p.id]; [S.patients, S.view] = keep; return o; }""")
+            assert r == ['admit:0>outpatient:2', 'admit:0>outpatient:2', 'admit:0>outpatient:2', 'outpatient:2>outpatient:2', 'outpatient:0>outpatient:2'], r
+
+            # Tiền sử liệt kê "không tiền sử A, B, C hay D" → mọi mục là phủ định (2026-12-17, ca giả lập T3N2-1); câu mơ hồ vẫn tính là có
+            r = pg.evaluate("""() => [['Không tiền sử tăng huyết áp, đái tháo đường, bệnh gan, động kinh hay rối loạn tâm thần trước đây.', 'dong kinh'], ['Không tiền sử tăng huyết áp, loét dạ dày, xơ gan hoặc hen.', 'xo gan'], ['Không có tiền sử bệnh cơ tim, loét dạ dày, động kinh hay hen', 'dong kinh'], ['Không mắc hen, động kinh, suy gan hay đột quỵ', 'suy gan'],
+                ['Hen phế quản 10 năm. Không tiền sử động kinh, suy gan hay đột quỵ', 'hen phe quan'], ['Không tiền sử dị ứng, động kinh từ nhỏ', 'dong kinh'], ['Không tiền sử dị ứng, động kinh từ nhỏ hay lên cơn', 'dong kinh'], ['Không tiền sử dị ứng, động kinh hay lên cơn', 'dong kinh'],
+                ['Không hút thuốc, hen phế quản hay khó thở', 'hen phe quan'], ['Không tiền sử bệnh gan nhưng có động kinh, hen hay viêm loét', 'dong kinh'], ['Không tiền sử dị ứng, động kinh', 'dong kinh'], ['Không tiền sử dị ứng, động kinh đang uống valproat hay quên thuốc', 'dong kinh'],
+                ['Không hút thuốc, hen phế quản 10 năm', 'hen phe quan'], ['Không hút thuốc, động kinh từ nhỏ', 'dong kinh'], ['Không dị ứng, xơ gan đang điều trị', 'xo gan'], ['Không sốt, tiêu chảy 3 lần hôm nay', 'tieu chay'],
+                ['Không sốt, nôn, tiêu chảy', 'tieu chay'], ['Không nôn, tiêu chảy trong 2 tuần nay', 'tieu chay'], ['Không sốt, hết tiêu chảy 2 ngày', 'tieu chay'], ['Không sốt, không tiêu chảy 3 ngày nay', 'tieu chay']].map(([t, k]) => mentionsSymptom(t, k) ? 1 : 0).join('')
+                + '|' + [saysNotNeg('Không tiền sử tăng huyết áp, đái tháo đường, bệnh gan hay động kinh', 'dai thao duong'), saysNotNeg('Không có tiền sử bệnh tâm thần, tự sát hay tự hại', 'tu sat')].map(Number).join('')""")
+            assert r == '00001111111111110000|01', r
+            # Nhóm nhận thức: nhắc cận lâm sàng còn thiếu (BYT 2020 Bài 1–5; 2026-12-17)
+            r = pg.evaluate("""() => { const p = {...demoPatient(), id: 'cogx', sex: 'Nữ', birthYear: 1950, dob: '', conds: [], condNote: '', meds: [], visits: []}; delete p.renalManual;
+                const T = (sx, ks) => { const v = newVisitObj(p, 'clinic'); v.hpi = ''; v.mental = {sx, hist: [], excl: [], weeks: 60, impair: 'marked'}; v.orders = (ks || []).map(k => ({id: k, key: k, value: ''})); return psyDx(p, v).todo.join(' | '); };
+                const D = ['dem_mem', 'dem_cog', 'dem_func', 'dem_clear', 'dem_emo', 'dem_6m', 'dem_ad_excl', 'dem_slow'], a = T(D), b = T(D, ['ctm', 'glu', 'na', 'ast', 'creat', 'tsh', 'ca', 'chol', 'ecg', 'mmse', 'gds', 'b12', 'folate', 'mri_so']), c = T(['del_cons', 'del_cog', 'del_psymo', 'del_sleep', 'del_acute', 'del_cause']), d = T(['ins_compl', 'ins_freq', 'slp_impair', 'slp_excl']);
+                return [['công thức máu', 'điện giải', 'men gan', 'creatinin', 'TSH', 'canxi', 'điện tim', 'vitamin B12', 'folat', 'CT hoặc MRI sọ não', 'MMSE', 'GDS-15', 'Bài 1–3'].every(x => a.includes(x)), b.includes('tìm nguyên nhân') || b.includes('trắc nghiệm nhận thức') || b.includes('GDS-15'), ['glucose', 'nước tiểu', 'X-quang ngực', 'Bài 4'].every(x => c.includes(x)) && !c.includes('GDS-15'), d.includes('tìm nguyên nhân')]; }""")
+            assert r == [True, False, True, False], r
+            # 6 mục chỉ định mới (2026-12-17); chỉ định gõ tay "MRI sọ não" tính là đã có; kết quả HIV không in ra phiếu
+            r = pg.evaluate("""() => { const p = {...demoPatient(), id: 'lab6', conds: [], condNote: '', visits: []}, v = newVisitObj(p, 'clinic'); p.visits = [v]; v.mental = {sx: ['dem_mem', 'dem_cog', 'dem_func', 'dem_clear', 'dem_emo', 'dem_6m'], hist: [], excl: [], weeks: 60, impair: 'marked'};
+                v.orders = [{id: 'c1', key: 'custom', name: 'Cộng hưởng từ sọ não', type: 't', value: ''}]; const a = psyDx(p, v).todo.join(' | ');
+                const O = (k, val) => { const l = LABS.find(x => x[1] === k); return {id: k, key: k, name: l[2], unit: l[3], ref: l[4], type: l[5], value: val}; };
+                v.orders = [O('hiv_ab', 'Dương tính (xem riêng)'), O('b12', 150), O('giang_mai', 'Âm tính'), O('mri_so', 'Teo hồi hải mã')]; const h = sheetHTML(p, v);
+                return [['hiv_ab', 'giang_mai', 'b12', 'folate', 'ct_so', 'mri_so'].every(k => LABS.filter(x => x[1] === k).length === 1), a.includes('vitamin B12') && !a.includes('MRI sọ não'), /HIV|xem riêng/.test(h), h.includes('Vitamin B12') && h.includes('Teo hồi hải mã') && h.includes('Giang mai')]; }""")
+            assert r == [True, True, False, True], r
+
+            # Sảng đủ tiêu chuẩn (F05.x, F10.4x) hoặc chọn mã đó → tự tích nhập viện; mới nghi thì không (bác sĩ đặt 2026-12-17)
+            r = pg.evaluate("""() => { const p = demoPatient(); Object.assign(p, {id: 'shd', job: '', sex: 'Nữ', birthYear: 1946, dob: '', height: 155, weight: 50, conds: [], condNote: '', meds: [], allergies: [], risk: {smoke: 'never', alcohol: 'no'}, visits: []}); delete p.renalManual;
+                const keep = [S.patients, S.view], R = (sx, icd, icd2, tay) => { const v = newVisitObj(p, 'clinic'); p.visits = [v]; S.patients = [p]; S.view = {name: 'visit', pid: p.id, vid: v.id, step: 1}; if(tay){ v.dx.dispManual = true; v.dx.disp = 'outpatient'; }
+                  v.hpi = 'Lơ mơ 2 ngày nay.'; afterChange('v.hpi'); v.mental.sx = sx; afterChange('v.mental.sx'); if(icd) v.dx.icd = icd + ' – x'; if(icd2) v.dx.icd2 = icd2 + ' – x'; afterChange('v.dx.icd'); const a = v.dx.disp; v.mental.sx = []; v.dx.icd = ''; v.dx.icd2 = ''; afterChange('v.mental.sx'); afterChange('v.dx.icd'); return a + '>' + v.dx.disp; };
+                const D = ['del_cons', 'del_cog', 'del_psymo', 'del_sleep', 'del_acute'], W = ['wd_alc', 'wd_g1', 'wd_g3', 'wa_1', 'wa_2', 'wa_4'];
+                const o = [R(D.concat('del_cause')), R(D), R([], 'F05.1'), R([], 'N39.0', 'F10.41'), R(W.concat('wd_delir', D)), R(W), R(D.concat('del_cause'), '', '', true)];
+                clearTimeout(timers[p.id]); delete timers[p.id]; [S.patients, S.view] = keep; return o; }""")
+            assert r == ['admit>outpatient', 'outpatient>outpatient', 'admit>outpatient', 'admit>outpatient', 'admit>outpatient', 'outpatient>outpatient', 'outpatient>outpatient'], r
 
             # Khám lâm sàng theo cơ quan (bác sĩ đặt 2026-11-12)
             r = pg.evaluate("""() => { const v = curV(), s0 = S.view.step, e0 = JSON.stringify(v.examSys || {}); v.examSys = {};

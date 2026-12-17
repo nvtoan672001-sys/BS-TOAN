@@ -319,12 +319,25 @@ function rubellaPregNote(p, v){ return p && v && p.sex !== 'Nam' && dxCodes(v).s
 // Tự tích "Nhập viện" (bác sĩ đặt 2026-11-09): bệnh sử ghi ý tưởng tự hại, tự gây thương tích, tự sát, kích động (bỏ câu phủ định cách ≤ 4 từ) — ưu tiên hơn chuyển tuyến
 // Phủ định chỉ xét trong cùng một câu (cắt ở . ; ! ? xuống dòng) — "Không sốt. Tiêu chảy 3 lần" vẫn tính có tiêu chảy (ca giả lập ngày 3, 2026-12-09).
 // saysNotNeg (tự sát, nhập viện, sốt…) cắt thêm ở dấu phẩy: "Không muốn sống, ý tưởng tự sát" trước đây bị coi là phủ định → không tự tích nhập viện.
-const negSentences = (text, comma) => String(text || '').split(comma ? /[.,;!?\r\n]+/ : /[.;!?\r\n]+/).map(s => ' ' + norm(s).replace(/[^a-z0-9]+/g, ' ') + ' ');
+// Tiền sử liệt kê "Không (có) tiền sử / bệnh / mắc A, B, C hay D" — "hay / hoặc" đóng danh sách nên MỌI mục là phủ định; chèn "khong" trước từng mục (2026-12-17, ca giả lập T3N2-1:
+// "không tiền sử …, bệnh gan, động kinh hay rối loạn tâm thần" từng bị đọc là có động kinh → chặn nhầm citicolin). An toàn: không có "hay / hoặc" đóng danh sách, mục có chữ thời gian /
+// điều trị / đối lập (từ nhỏ, đang, năm, nhưng…), "hay" nghĩa là thường (hay lên cơn), hoặc danh sách có từ khoá tự sát / tự hại → để nguyên, vẫn tính là CÓ.
+const HX_ITEM = '(?: (?!(?:nhung|tuy|song|co(?! tim| xuong)|bi|con|thi|lai|ma(?! tuy)|va|tu|dang|da(?! day| lieu)|nam|thang|tuan|ngay|nay|hien|dieu|uong|dung|cach|sau|khong|chua|hay|hoac)\\b)[a-z0-9/()-]+){1,6}';
+const HX_LIST = new RegExp('\\b((?:khong|chua)(?: (?:co|tung|ghi nhan|phat hien)){0,2} (?:tien su|mac|benh))((?:' + HX_ITEM + ' ,)+' + HX_ITEM + ' (?:hay|hoac))(?= (?!(?:len con|tai phat|bi|gap|dau|met|quen|kho|cau|lo|khoc|co giat|nga)\\b)[a-z])', 'g');
+const _hxMemo = new Map();
+function expandHx(text){
+  const t0 = String(text || ''); let r = _hxMemo.get(t0); if(r != null) return r;
+  r = /,/.test(t0) ? norm(t0).replace(/[ \t\u00a0]+/g, ' ').replace(/ ?, ?/g, ' , ').replace(HX_LIST, (m, a, b) => /\b(tu sat|tu tu|tu hai|muon chet|muon song|thuong tich)\b/.test(m) ? m : a + b.replace(/ ,/g, ' , khong')) : t0;
+  if(_hxMemo.size > 200) _hxMemo.clear(); _hxMemo.set(t0, r); return r;
+}
 // Phủ định qua liệt kê kết thúc bằng "hay / hoặc" (2026-12-12, ca giả lập tuần 2 ngày 1): "không hoang tưởng, ảo giác hay ý nghĩ tự sát" = không có tự sát.
 // Chỉ khi ngay trước từ khoá là "hay / hoặc" (cho phép chen "ý nghĩ / ý tưởng / hành vi"); mỗi mục ≤ 4 từ, không qua từ đối lập. "Không muốn sống, ý tưởng tự sát",
 // "…, hay nghĩ đến tự sát" (hay = thường), "không còn thiết sống hay ý nghĩ tự sát" vẫn tính là CÓ.
 const NEG_CLIST = /\b(khong|ko|chua|phu nhan)\b(\s+(co|bi))?((\s+(?!(?:nhung|tuy|song|co|bi|con|thi|lai|ma|nen|va|hay|hoac)\b)\w+){1,4}\s+,)*(\s+(?!(?:nhung|tuy|song|co|bi|con|thi|lai|ma|nen|va|hay|hoac)\b)\w+){1,4}\s+(hay|hoac)(\s+(y nghi|y tuong|hanh vi))?\s*$/;
-const negSentencesC = text => String(text || '').split(/[.;!?\r\n]+/).map(s => ' ' + norm(s).replace(/,/g, ' , ').replace(/[^a-z0-9,]+/g, ' ') + ' ');
+// "từ hai (tuần nay)", "từ từ" bỏ dấu thành "tu hai", "tu tu" → từng bị đọc nhầm là tự hại / tự tử, tự tích nhập viện và chặn TCA (2026-12-16).
+// Chỉ thay khi chữ gốc đúng là "từ hai" / "từ từ" (dấu huyền); "tự hại", "tự tử", chữ gõ không dấu hoặc sai dấu vẫn tính là CÓ (an toàn).
+const maskTu = text => String(text || '').normalize('NFC').replace(/(?<!\p{L})từ[^\S\r\n]+hai(?!\p{L})/giu, 'từ 2').replace(/(?<!\p{L})từ[^\S\r\n]+từ(?!\p{L})/giu, 'dần dần');
+const negSentencesC = text => expandHx(maskTu(text)).split(/[.;!?\r\n]+/).map(s => ' ' + norm(s).replace(/,/g, ' , ').replace(/[^a-z0-9,]+/g, ' ') + ' ');
 function saysNotNeg(text, kw){
   return negSentencesC(text).some(t => {
     let i = t.indexOf(' ' + kw + ' ');
@@ -339,9 +352,26 @@ function saysNotNeg(text, kw){
 // Sốt → tự chọn cận lâm sàng (bác sĩ đặt 2026-11-29): lý do khám hoặc bệnh sử có "sốt" (bỏ câu phủ định, bỏ "sốt ruột")
 const FEVER_LABS = ['ctm', 'na', 'k', 'cl', 'ure', 'ast', 'alt', 'creat', 'crp', 'rt_covid', 'rt_flu', 'xq_nguc'];   // + X-quang ngực thẳng (bác sĩ bổ sung 2026-11-29)
 function feverText(v){ const f = s => saysNotNeg(norm(s || '').replace(/sot ruot/g, ' '), 'sot'); return !!v && (f(v.reason) || f(v.hpi)); }
+// Bệnh sử ghi tự hại / tự sát (không phủ định) — dùng cho tự tích nhập viện và ngừng tự kê thuốc tâm thần (autoSertraline, bác sĩ đặt 2026-12-16)
+// Bác sĩ đặt thêm 2026-12-16: cả khi bệnh sử ghi "muốn chết", "không (còn) muốn sống", hoặc khám tâm thần tích ô dep_suicide.
+// "không muốn sống chung / riêng / với chồng, mẹ…" là chuyện chỗ ở → không tính (trừ "sống chung với bệnh / cơn đau…"); chữ gõ không dấu vẫn tính là CÓ (an toàn)
+const maskSong = t => String(t || '').normalize('NFC').replace(/(muốn\s+)sống(?=\s+(?:chung(?!\s+với\s+(?:căn\s+)?(?:bệnh|đau|cơn|nỗi))|riêng|(?:với|cùng)\s+(?:chồng|vợ|bố|mẹ|cha|ba|má|con|gia đình|nhà|anh|chị|em|ông|bà|bạn|người))(?!\p{L}))/giu, '$1ở');
+function selfHarmReasons(v){
+  const h = maskSong((v && v.hpi) || '');
+  const r = [['tu hai', 'ý tưởng tự hại'], ['tu gay thuong tich', 'tự gây thương tích'], ['tu sat', 'tự sát'], ['tu tu', 'tự sát'], ['muon chet', 'muốn chết'], ['khong muon song', 'không muốn sống'], ['khong con muon song', 'không muốn sống']].filter(([k]) => saysNotNeg(h, k)).map(([, l]) => l);
+  if((((v && v.mental) || {}).sx || []).includes('dep_suicide')) r.push('khám tâm thần tích ý tưởng / hành vi tự sát');
+  return [...new Set(r)];
+}
+// Sảng (bác sĩ đặt 2026-12-17): chẩn đoán chính / phụ F05.x, F10.4x, hoặc bảng kiểm đủ tiêu chuẩn F05.x / F10.4x (psyDx) → nhập viện. Mới nghi, chưa đủ tiêu chuẩn → chỉ cảnh báo "Nghi sảng" như cũ
+const DELIRIUM_ICD = /^(F05|F10\.4)/i;
+function deliriumAdmitReasons(v, p){
+  const c = dxCodes(v).find(x => DELIRIUM_ICD.test(x)); if(c) return [`chẩn đoán sảng (${c})`];
+  if(!p || !v || !(((v.mental || {}).sx) || []).includes('del_cons')) return [];
+  const s = psyDx(p, v).sugs.find(x => x.ok && DELIRIUM_ICD.test(x.code)); return s ? [`đủ tiêu chuẩn sảng (${s.code})`] : [];
+}
 function admitReasons(v, p){
   const hpi = (v && v.hpi) || '';
-  const out = [['tu hai', 'ý tưởng tự hại'], ['tu gay thuong tich', 'tự gây thương tích'], ['tu sat', 'tự sát'], ['tu tu', 'tự sát'], ['kich dong', 'kích động']].filter(([k]) => saysNotNeg(hpi, k)).map(([, l]) => l);
+  const out = selfHarmReasons(v).concat(saysNotNeg(hpi, 'kich dong') ? ['kích động'] : [], deliriumAdmitReasons(v, p));
   // Chán ăn tâm thần (bác sĩ đặt 2026-11-09; F50.0, F50.1 hoặc chẩn đoán ghi "chán ăn tâm thần"): chỉ cần một dấu hiệu
   if(p && v && ctxOf(p, v).conds.has('anorexia')){
     const ctx = ctxOf(p, v), vt = v.vitals || {}, pulse = num(vt.pulse), sbp = num(vt.sbp), temp = num(vt.temp), fat = num(p.bodyFat), bmi = bmiOf(num(vt.weight) || p.weight, num(vt.height) || p.height);
@@ -524,10 +554,18 @@ const LONG_KW_LABEL = {nsaid: 'NSAID', anticoag: 'thuốc kháng đông', antipl
 // Phủ định lan qua liệt kê "hay / hoặc" trong cùng câu, ≤ 6 từ, không qua từ đối lập: "không buồn nôn hay tiêu chảy" = không có tiêu chảy
 // (ca giả lập ngày 3, 2026-12-09; PGV-012 — Claude thu hẹp bản sửa của Antigravity: không lan qua dấu phẩy / "và" cho an toàn)
 const NEG_NEAR = /\b(khong|ko|chua|het)\b(\s+\w+){0,2}\s*$/, NEG_LIST = /\b(khong|ko|chua|het)(\s+(co|bi|con))?(\s+(?!(?:nhung|tuy|song|co|bi|con|thi|lai|ma)\b)\w+){1,5}\s+(hay|hoac)\s*$/;
+// Phủ định ở mục TRƯỚC dấu phẩy không lan sang mục có số, "từ nhỏ", "đang", "đã", "điều trị", "nhiều", "hay lên cơn"…: "Không hút thuốc, động kinh từ nhỏ", "Không sốt, tiêu chảy 3 lần" = CÓ
+// (2026-12-17 — trước đây bị đọc là không, có thể bỏ sót chống chỉ định). Liệt kê trần "Không sốt, nôn, tiêu chảy" vẫn là phủ định như cũ.
+const POS_ITEM = /^(?!(?: [a-z]+){0,2} trong )(?: [a-z]+){0,2} (?:\d|tu (?:nho|be|khi|nam|thang|luc|hoi|may|lau)\b|dang\b|da\b(?! day| lieu)|dieu tri\b|nhieu\b|hay (?:len con|tai phat|bi|gap|dau|met|kho|co giat|nga)\b)/;
 function mentionsSymptom(text, kw){
-  return negSentences(text).some(t => {
+  return negSentencesC(text).some(t => {
     let i = t.indexOf(' ' + kw + ' ');
-    while(i >= 0){ const b = t.slice(0, i); if(!NEG_NEAR.test(b.slice(-20)) && !NEG_LIST.test(b.slice(-60))) return true; i = t.indexOf(' ' + kw + ' ', i + 1); }
+    while(i >= 0){
+      const raw = t.slice(0, i), b = raw.replace(/ ,/g, ''), c = raw.lastIndexOf(','), near = NEG_NEAR.test(b.slice(-20));
+      if(!near && !NEG_LIST.test(b.slice(-60))) return true;
+      if(near && c >= 0 && !/\b(khong|ko|chua|het)\b/.test(raw.slice(c)) && POS_ITEM.test(t.slice(i + kw.length + 1).split(',')[0])) return true;
+      i = t.indexOf(' ' + kw + ' ', i + 1);
+    }
     return false;
   });
 }
@@ -1462,7 +1500,8 @@ function drugBlockReasons(p, v, d, ctx, line){
     if(['chong mat'].some(k => mentionsSymptom(hx, k))) r.push('tiền sử / bệnh sử ghi chóng mặt (nguy cơ té ngã)');
     if(['suy gan'].some(k => mentionsSymptom(note, k))) r.push('suy gan');
     if(['nhuoc co'].some(k => mentionsSymptom(note, k))) r.push('nhược cơ');
-    if(['ngung tho khi ngu', 'ngung tho luc ngu'].some(k => mentionsSymptom(note, k)) || dxCodes(v).some(c => /^G47\.3/.test(c))) r.push('ngưng thở khi ngủ (ức chế hô hấp)');
+    // bác sĩ đặt thêm 2026-12-16: cả khi bệnh sử ghi hoặc tích ô ngáy / buồn ngủ ngày, giống benzodiazepin (Dược thư QG 2022 tr. 1725: chống chỉ định "chứng ngừng thở khi ngủ")
+    if(osaKnownOrSuspected(p, v)) r.push('ngưng thở khi ngủ hoặc nghi ngưng thở khi ngủ (ức chế hô hấp; chống chỉ định — Dược thư QG 2022)');
     if(r.length) out.push('zolpidem: ' + r.join('; '));
   }
   // Benzodiazepin + ngưng thở khi ngủ (đã chẩn đoán hoặc nghi: tích ngáy / buồn ngủ ngày) → không kê — SmPC diazepam, lorazepam, clonazepam, alprazolam mục 4.3;
@@ -1578,7 +1617,7 @@ function zolpidemLowStart(p, v, d){
   if(b != null && b < 19) out.push(`BMI ${fmtN(b, 1)} (< 19)`);
   return out;
 }
-// Ngưng thở khi ngủ đã chẩn đoán hoặc nghi (chữ ở tiền sử / bệnh sử, G47.3, tích ngáy / buồn ngủ ngày) — dùng chung cho benzodiazepin, zopiclon (PGV-129)
+// Ngưng thở khi ngủ đã chẩn đoán hoặc nghi (chữ ở tiền sử / bệnh sử, G47.3, tích ngáy / buồn ngủ ngày) — dùng chung cho benzodiazepin, zolpidem, zopiclon (PGV-129)
 function osaKnownOrSuspected(p, v){
   const t = ((p && p.condNote) || '') + ' . ' + ((v && v.hpi) || ''), sx = ((v && v.mental) || {}).sx || [];
   return ['ngung tho khi ngu', 'ngung tho luc ngu'].some(k => mentionsSymptom(t, k)) || dxCodes(v).some(c => /^G47\.3/.test(c)) || sx.includes('osa_snore') || sx.includes('osa_day');
@@ -1787,9 +1826,17 @@ function checkAll(p, v, entries){
       const zl = zolpidemLowStart(p, v, e.drug);
       if(zl.length) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — khởi đầu 5 mg`, m: `${zl.join(', ')}: khởi đầu zolpidem 5 mg trước khi ngủ.`, lines: [e.id]});
       const zh = zopicloneHalf(p, v, e.drug, ctx);
-      if(zh.length) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — giảm ½ liều`, m: `${zh.join(' và ')}: giảm ½ liều zopiclon (khởi đầu 3,75 mg trước khi ngủ).`, lines: [e.id]});
+      // Eszopiclon có liều riêng (bác sĩ đặt 2026-12-16; nhãn Lunesta, FDA 7/2023): khởi đầu 1 mg, tối đa 2 mg — không dùng câu 3,75 mg của zopiclon
+      const esz = norm(e.drug.hc || '').includes('eszopiclon');
+      if(zh.length) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — ${esz ? 'giảm liều' : 'giảm ½ liều'}`, m: `${zh.join(' và ')}: ` + (esz ? 'khởi đầu eszopiclon 1 mg trước khi ngủ, tối đa 2 mg.' : 'giảm ½ liều zopiclon (khởi đầu 3,75 mg trước khi ngủ).'), lines: [e.id]});
+      // Zaleplon + có / nghi ngưng thở khi ngủ → cảnh báo, không chặn (bác sĩ đặt 2026-12-17): nguồn trái nhau — SmPC Sonata (EMA, rút phép 2015) mục 4.3 chống chỉ định, nhãn Mỹ chỉ ghi thận trọng khi suy giảm hô hấp
+      if(norm(e.drug.hc || '').includes('zaleplon') && osaKnownOrSuspected(p, v))
+        items.push({lv: 2, kind: 'Thận trọng (SmPC)', title: `${e.name} — ngưng thở khi ngủ`, m: 'Nhãn châu Âu (SmPC Sonata mục 4.3) chống chỉ định zaleplon khi ngưng thở khi ngủ; nhãn Mỹ ghi thận trọng khi suy giảm hô hấp. Cân nhắc thuốc khác; chưa có AHI thì đo đa ký giấc ngủ trước.', lines: [e.id]});
       if(norm(e.drug.hc || '').includes('zopiclon') && osaKnownOrSuspected(p, v) && !osaSevere(p, v))
         items.push({lv: 2, kind: 'Thận trọng (SmPC)', title: `${e.name} — ngưng thở khi ngủ`, m: 'Zopiclon, eszopiclon chống chỉ định khi ngưng thở khi ngủ nặng (SmPC mục 4.3). Chưa có AHI thì đo đa ký giấc ngủ trước khi dùng.', lines: [e.id]});
+      // Thuốc chống trầm cảm (mọi nhóm) ở người < 25 tuổi → lưu ý nguy cơ tự sát, không chặn (bác sĩ đặt 2026-12-17; SmPC Lustral, emc 01/2026, mục 4.4: "less than 25 years old"; nhãn Zoloft, FDA 8/2023, mục 5.1)
+      const tre = ageOf(p, v.date);
+      if(tre != null && tre < 25 && isAntidep(e.drug)) items.push({lv: 2, kind: 'Thận trọng (FDA, SmPC)', title: `${e.name} — dưới 25 tuổi`, m: `Bệnh nhân ${tre} tuổi: thuốc chống trầm cảm làm tăng nguy cơ ý nghĩ, hành vi tự sát ở người dưới 25 tuổi (cảnh báo đóng khung FDA; SmPC mục 4.4). Hỏi ý nghĩ tự sát trước khi kê; theo dõi sát, nhất là vài tháng đầu và khi đổi liều; dặn người nhà báo ngay khi thấy thay đổi hành vi.`, lines: [e.id]});
       if(half.length) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — giảm ½ liều`, m: `Chẩn đoán trầm cảm kèm ${half.join(' và ')}: dùng ½ liều thông thường.`, lines: [e.id]});
       if(!isSsriSnri(e.drug)) continue;
       if(bip && !(e.drug.cond && e.drug.cond.bipolar && ctx.conds.has('bipolar'))) items.push({lv: 2, kind: 'Bệnh kèm', title: `${e.name} — Rối loạn cảm xúc lưỡng cực`, m: 'Tiền sử rối loạn lưỡng cực / hưng cảm: SSRI/SNRI có thể gây chuyển pha hưng cảm — chỉ dùng kèm thuốc chỉnh khí sắc, theo dõi sát (Stahl).', lines: [e.id]});
@@ -2884,6 +2931,20 @@ function psyDx(p, v){
       const f412 = [['ctm', 'công thức máu'], ['ecg', 'điện tim']].filter(([k]) => !hasLab([k], 90)).map(([, l]) => l);
       if(f412.length) todo.push(`Xét nghiệm còn thiếu: ${f412.join(', ')} (BYT 2020, Bài 23).`);
     }
+  }
+  // Sa sút trí tuệ, hội chứng quên, nhận thức nhẹ, sảng (F00–F05, F06.7): nhắc cận lâm sàng CÒN THIẾU — BYT 2020 Bài 1–5 mục cận lâm sàng (ca giả lập tuần 3 ngày 1–2, 2026-12-17). Chỉ nhắc.
+  const cogDem = out.some(s => /^F0[0-4]|^F06\.7/.test(s.code)), cogDel = out.some(s => /^F05/.test(s.code));
+  if(cogDem || cogDel){
+    const ordC = new Set((v.orders || []).map(x => x.key)), dC = v.date || todayISO();
+    // chỉ định gõ tay ở ô "Chỉ định khác" (trước khi có mục riêng) cũng tính là đã có
+    const TAY = {b12: /b12/, folate: /folat|folic/, ct_so: /(\bct\b|cat lop|clvt).*(so nao|nao)/, mri_so: /(mri|cong huong tu).*(so nao|nao)/}, tay = (v.orders || []).filter(x => x.key === 'custom').map(x => norm(x.name || ''));
+    const daCo = ks => ks.some(k => ordC.has(k) || (TAY[k] && tay.some(n => TAY[k].test(n))) || ((p && p.visits) || []).some(x => x !== v && x.date && x.date <= dC && daysBetween(x.date, dC) < 90 && (x.orders || []).some(o => o.key === k && o.value != null && String(o.value).trim())));
+    const want = [[['ctm'], 'công thức máu'], [['glu', 'hba1c'], 'glucose'], [['na', 'k'], 'điện giải'], [['ast', 'alt'], 'men gan'], [['creat', 'ure'], 'creatinin'], [['tsh', 'ft4'], 'TSH']]
+      .concat(cogDem ? [[['ca'], 'canxi'], [['chol', 'ldl'], 'mỡ máu'], [['b12'], 'vitamin B12'], [['folate'], 'folat']] : [], cogDel ? [[['tptnt'], 'nước tiểu'], [['xq_nguc'], 'X-quang ngực']] : [], [[['ecg'], 'điện tim']], cogDem ? [[['ct_so', 'mri_so'], 'CT hoặc MRI sọ não']] : []);
+    const thieu = want.filter(([ks]) => !daCo(ks)).map(([, l]) => l), srcC = cogDem && cogDel ? 'Bài 1–5' : cogDel ? 'Bài 4' : out.some(s => /^F0[0-3]/.test(s.code)) ? 'Bài 1–3' : 'Bài 5';
+    if(thieu.length && !todo.some(t => /^Xét nghiệm thường quy còn thiếu/.test(t))) todo.push(`Cận lâm sàng còn thiếu để tìm nguyên nhân: ${thieu.join(', ')} (BYT 2020 ${srcC}).`);
+    if(cogDem && !daCo(['mmse', 'moca', 'minicog', 'gpcog', 'clock', 'adascog'])) todo.push('Làm một trắc nghiệm nhận thức: MMSE, MoCA hoặc Mini-Cog (BYT 2020 Bài 1–3).');
+    if(cogDem && !mood && !daCo(['gds', 'bdi', 'hamd', 'phq9', 'madrs', 'dass_d', 'zung_d', 'hads_d'])) todo.push('Làm một thang trầm cảm để phân biệt giả sa sút trí tuệ: GDS-15 (người cao tuổi), Beck hoặc HAM-D (BYT 2020 Bài 1–3).');
   }
   // --- Đối chiếu ICD-11 (ICD11_MAP + ghi chú tính từ bảng kiểm) ---
   const vw2 = num(((v.vitals || {}).weight)) ?? num(p.weight), vh2 = num(((v.vitals || {}).height)) ?? num(p.height), bmi2 = bmiOf(vw2, vh2);

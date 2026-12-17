@@ -741,6 +741,9 @@
         "vx_rsv",
         "vx_rota",
         "vx_epi"
+      ],
+      "tu_ke_khong": [
+        "sert50"
       ]
     },
     "nguon": {
@@ -749,6 +752,9 @@
       "huong_xu_tri": "Quy tắc phòng khám (2026-11-09): bệnh sử có tự hại / tự gây thương tích (tự cắt tay) → ưu tiên chỉ định nhập viện hơn chuyển tuyến",
       "sang_loc": "USPSTF (bp ≥ 18t, 2021; hep 18–79t, 2020; cervix từ 21t — không sàng lọc < 21t, 2018; breast từ 40t, 2024; lipid từ 40t, 2022; crc từ 45t, 2021); ADA 2025 (dm từ 35t)",
       "vaccin": "ACIP/CDC 2025 (vx_flu, vx_covid ≥ 18t, vx_hbv 19–59t, vx_rsv ≥ 75t hoặc 50–74t có bệnh mạn); Quy tắc phòng khám 2026-12-11 (vx_dengue ≥ 4t)"
-    }
+    },
+    "claude_sua_dap_an": [
+      "thêm tu_ke_khong sert50 — bác sĩ quyết định 2026-12-16: bệnh sử có tự hại / tự sát (app tự tích nhập viện) thì không tự kê thuốc tâm thần"
+    ]
   }
 ]
