@@ -54,7 +54,7 @@ const TAGS = {
   polyvalent:'Chứa ion đa hoá trị (Al, Mg, Ca, Fe, Bi)', chelate_sensitive:'Bị giảm hấp thu bởi ion đa hoá trị', iron:'Sắt',
   ssri:'SSRI', serotonergic:'Tăng serotonin', corticoid:'Corticoid', raas:'Ức chế hệ RAA', acei:'Ức chế men chuyển', arb:'Chẹn thụ thể angiotensin',
   k_sparing:'Lợi tiểu giữ kali', potassium:'Kali', diuretic:'Lợi tiểu thải kali (quai / thiazid)', metformin:'Metformin',
-  sulfonylurea:'Sulfonylurea', antidiabetic:'Thuốc hạ đường huyết', statin:'Statin', statin_3a4:'Statin chuyển hoá qua CYP3A4', simvastatin:'Simvastatin',
+  sulfonylurea:'Sulfonylurea', antidiabetic:'Thuốc hạ đường huyết', statin:'Statin', statin_3a4:'Statin chuyển hoá qua CYP3A4', simvastatin:'Simvastatin', rosuvastatin:'Rosuvastatin',
   amlodipine:'Amlodipin', lercanidipine:'Lercanidipin', strong_3a4_inh:'Ức chế mạnh CYP3A4', macrolide:'Macrolid', qt:'Kéo dài khoảng QT', domperidone:'Domperidon',
   quinolone:'Quinolon', metronidazole:'Metronidazol', cotrimoxazole:'Cotrimoxazol', fluconazole:'Fluconazol', colchicine:'Colchicin',
   digoxin:'Digoxin', amiodarone:'Amiodaron', beta_blocker:'Chẹn beta', nitrate:'Nitrat (nitroglycerin, isosorbid)', pde5:'Ức chế PDE5 (sildenafil)', trazodone:'Trazodon', ccb:'Chẹn kênh canxi', thiazide:'Lợi tiểu thiazid / giống thiazid', levothyroxine:'Levothyroxin', paracetamol:'Paracetamol',
@@ -114,7 +114,9 @@ const RULES = [
   {a:'domperidone', b:'strong_3a4_inh', lv:3, m:'Chống chỉ định: tăng nồng độ domperidon, kéo dài QT.'},
   {a:'polyvalent', b:'chelate_sensitive', lv:2, m:'Ion đa hoá trị (nhôm, magnesi, calci, sắt, bismuth, sucralfat) làm giảm hấp thu. Uống quinolon trước 2 giờ hoặc sau 6 giờ; levothyroxin cách ≥ 4 giờ.'},
   {a:'antacid', b:'iron', lv:1, m:'Antacid làm giảm hấp thu sắt. Uống cách nhau ≥ 2 giờ.'},
+  {a:'antacid', b:'rosuvastatin', lv:2, m:'Antacid nhôm + magnesi hydroxyd làm giảm nồng độ rosuvastatin khoảng 50%. Uống rosuvastatin trước antacid ít nhất 2 giờ (nhãn FDA Crestor, mục 7).'},
   {a:'ppi', b:'iron', lv:1, m:'Giảm acid dạ dày kéo dài làm giảm hấp thu sắt.'},
+  {a:'ppi', b:'levothyroxine', lv:2, m:'Thuốc ức chế bơm proton làm giảm acid dạ dày, giảm hấp thu levothyroxin: theo dõi TSH, chỉnh liều khi cần (nhãn FDA levothyroxin mục 7.1; 2026-12-18, ca giả lập T3N3-5).'},
   {a:'sulfonylurea', b:'fluconazole', lv:2, m:'Fluconazol làm tăng nồng độ sulfonylurea → hạ đường huyết.'},
   {a:'sulfonylurea', b:'macrolide', lv:2, m:'Macrolid (nhất là clarithromycin) có thể gây hạ đường huyết khi dùng cùng sulfonylurea.'},
   {a:'sulfonylurea', b:'cotrimoxazole', lv:2, m:'Cotrimoxazol làm tăng tác dụng hạ đường huyết của sulfonylurea.'},
@@ -309,6 +311,23 @@ const DRUGS_SEED = [
  ae:'Đau đầu, mệt mỏi, sốt, chán ăn, buồn nôn, tiêu chảy, đau cơ, mất ngủ, ngứa, rụng tóc, giảm hemoglobin', warn:'Da xanh, mệt nhiều, khó thở, đau ngực, hồi hộp; chảy máu, sốt cao; buồn chán, ý nghĩ tự sát; nghi có thai',
  con:'Mẫn cảm với ribavirin; mang thai, có ý định mang thai (cả người có quan hệ tình dục với đối tượng này); cho con bú; thiếu máu cơ tim, bệnh tim nặng hoặc chưa ổn định trong 6 tháng; CrCl < 50 mL/phút, lọc máu; thiếu máu, thalassemia, hồng cầu hình liềm; dùng cùng didanosin (DTQG 3).',
  preg:{lv:3, m:'Chống chỉ định: độc với thai, gây quái thai. Xét nghiệm loại trừ có thai trước khi dùng; tránh thai trong điều trị và 6 tháng sau khi ngừng (DTQG 3).'}, lact:{lv:3, m:'Không dùng khi cho con bú; ngừng cho bú trước khi bắt đầu thuốc (DTQG 3).'}},
+// Tenofovir alafenamid (TAF) 25 mg (bác sĩ thêm 2026-12-18; đối chiếu nguồn PGV-153): cách dùng, lưu ý do bác sĩ soạn (giữ nguyên lời, "TDP" viết đủ "Tác dụng phụ"). Chặn < 6 tuổi / < 25 kg / eGFR < 15 (drugBlockReasons)
+{id:'taf25', n:'Tenofovir alafenamid (TAF) 25 mg', hc:'tenofovir alafenamid', o:'Nội', u:'viên', p:0, cls:'Kháng virus viêm gan B', g:'abx', tags:[], dose:[1,0,0,0], how:'', howOpts:['Ngày dùng 1 viên sau ăn'],
+ dnote:'Không cần giảm liều khi suy thận nhẹ, vừa, nặng hoặc chạy thận; có thể chỉ định cho xơ gan mất bù. Tác dụng phụ: tăng cân, tăng cholesterol, nhiễm toan lactic. Ít ảnh hưởng thận, xương.'},
+// Tenofovir disoproxil fumarat (TDF) 300 mg (bác sĩ thêm 2026-12-18): cách dùng, lưu ý, liều theo CrCl do bác sĩ soạn (giữ nguyên lời). Chặn < 12 tuổi / < 25 kg và kê cùng adefovir, aciclovir, ganciclovir, valaciclovir, valganciclovir (drugBlockReasons)
+{id:'tdf300', n:'Tenofovir disoproxil fumarat (TDF) 300 mg', hc:'tenofovir disoproxil', o:'Nội', u:'viên', p:0, cls:'Kháng virus viêm gan B', g:'abx', tags:[], dose:[1,0,0,0], how:'', howOpts:['Ngày uống 1 lần 1 viên trong bữa ăn, quên liều quá 12 giờ thì bỏ qua'],
+ dnote:'≥ 12 tuổi và > 35 kg: 300 mg/ngày; uống lúc no hay đói đều được; quên liều quá 12 giờ thì bỏ qua. Suy gan không cần chỉnh liều. QĐ 1740/2026 cho phép TDF ở trẻ ≥ 2 tuổi (8 mg/kg/ngày, tối đa 300 mg). TDF đơn – CrCl 30–49: 300 mg mỗi 48 giờ; 10–29: 300 mg mỗi 72–96 giờ; thẩm tách máu: 300 mg mỗi 7 ngày hoặc sau ~12 giờ lọc máu. Đồng nhiễm HIV/HBV phải dùng trong phác đồ kháng HIV ở liều điều trị HIV. Ngừng thuốc khi men gan tăng nhanh, gan to dần, gan nhiễm mỡ, nhiễm toan lactic. Theo dõi xương sau điều trị, phosphat máu trước điều trị. Phosphat giảm nhiều hoặc CrCl < 50 → đánh giá thận trong 1 tuần, giãn liều hoặc ngừng.',
+ renal:[{lt:50, lv:2, m:'TDF đơn – CrCl 30–49: 300 mg mỗi 48 giờ. Phosphat giảm nhiều hoặc CrCl < 50 → đánh giá thận trong 1 tuần, giãn liều hoặc ngừng.'},
+        {lt:30, lv:2, m:'TDF đơn – CrCl 10–29: 300 mg mỗi 72–96 giờ.'},
+        {lt:10, lv:2, m:'Thẩm tách máu: 300 mg mỗi 7 ngày hoặc sau ~12 giờ lọc máu.'}]},
+// Entecavir 0,5 mg (bác sĩ thêm 2026-12-18): cách dùng, lưu ý, bảng liều theo CrCl do bác sĩ cung cấp (giữ nguyên lời). Chặn khi mang thai (drugBlockReasons).
+// Dấu * trong bảng: liều lẻ không chia được từ viên 0,5 mg; tờ hướng dẫn Baraclude dùng dạng dung dịch uống cho các liều này — với viên, dùng cách giãn khoảng cách
+{id:'etv05', n:'Entecavir 0,5 mg', hc:'entecavir', o:'Nội', u:'viên', p:0, cls:'Kháng virus viêm gan B', g:'abx', tags:[], dose:[0,1,0,0], how:'', howOpts:['Uống 1 viên lúc đói trước ăn trưa 2h'],
+ dnote:'Thức ăn làm chậm và giảm hấp thu → uống lúc đói (ít nhất 2 giờ sau ăn và 2 giờ trước bữa kế tiếp). Ngừng thuốc nếu nhiễm toan lactic hoặc độc gan (gan to, nhiễm mỡ). Mất bù/từng dùng lamivudin 1 mg/ngày. Người cao tuổi không cần chỉnh liều; suy gan không cần chỉnh liều. Liều theo CrCl (mL/phút) — liều thông thường 0,5 mg / bệnh gan mất bù hoặc kháng lamivudin 1 mg: ≥ 50: 0,5 mg × 1 lần/ngày / 1 mg × 1 lần/ngày; 30 – < 50: 0,25 mg/ngày* hoặc 0,5 mg mỗi 48 giờ / 0,5 mg/ngày hoặc 1 mg mỗi 48 giờ; 10 – < 30: 0,15 mg/ngày* hoặc 0,5 mg mỗi 72 giờ / 0,3 mg/ngày* hoặc 1 mg mỗi 72 giờ; < 10, chạy thận hoặc thẩm phân phúc mạc: 0,05 mg/ngày* hoặc 0,5 mg mỗi 7 ngày / 0,1 mg/ngày* hoặc 1 mg mỗi 7 ngày. (* liều lẻ: dạng dung dịch uống; với viên 0,5 mg dùng cách giãn khoảng cách.)',
+ renal:[{lt:50, lv:2, m:'CrCl 30 – < 50: 0,25 mg/ngày* hoặc 0,5 mg mỗi 48 giờ (bệnh gan mất bù hoặc kháng lamivudin: 0,5 mg/ngày hoặc 1 mg mỗi 48 giờ).'},
+        {lt:30, lv:2, m:'CrCl 10 – < 30: 0,15 mg/ngày* hoặc 0,5 mg mỗi 72 giờ (bệnh gan mất bù hoặc kháng lamivudin: 0,3 mg/ngày* hoặc 1 mg mỗi 72 giờ).'},
+        {lt:10, lv:2, m:'CrCl < 10, chạy thận hoặc thẩm phân phúc mạc: 0,05 mg/ngày* hoặc 0,5 mg mỗi 7 ngày (bệnh gan mất bù hoặc kháng lamivudin: 0,1 mg/ngày* hoặc 1 mg mỗi 7 ngày).'}],
+ preg:{lv:3, m:'Bác sĩ đặt: không kê entecavir khi mang thai.'}},
 // Molnupiravir 400 mg (bác sĩ yêu cầu 2026-11-29): liều theo tờ HDSD / hướng dẫn BYT điều trị COVID-19 — 800 mg mỗi 12 giờ × 5 ngày, bắt đầu trong 5 ngày đầu có triệu chứng
 {id:'molnu400', n:'Molnupiravir 400 mg', hc:'molnupiravir', o:'Nội', u:'viên', p:0, cls:'Kháng virus SARS-CoV-2', g:'abx', tags:[], dose:[2,0,0,2], defDays:5, how:'',
  howOpts:['Uống 2 viên sau ăn, ngày dùng 2 lần sau ăn sáng tối'],   // bác sĩ soạn 2026-11-30
@@ -1111,6 +1130,7 @@ const PSY_EXTRA_TAGS = {
   duloxetin: ['cyp1a2_mod', 'cyp2d6_sub'], atomoxetin: ['maob_avoid', 'cyp2d6_sub'], oxcarbazepin: ['maob_avoid'], carbamazepin: ['maob_avoid'],
   zolpidem: ['zolpidem'], alprazolam: ['alprazolam', 'bzd_olanz'], diazepam: ['bzd_olanz'], lorazepam: ['lorazepam'], clonazepam: ['clonazepam'], clonidin: ['clonidine'], donepezil: ['cbz_lower'],
   diltiazem: ['alp_inh', 'cbz_raise'], amiodaron: ['alp_inh'], nifedipin: ['alp_inh'], fluconazol: ['cbz_raise'], omeprazol: ['cbz_raise'], esomeprazol: ['cbz_raise'], loratadin: ['cbz_raise'], metoprolol: ['metoprolol'],
+  rosuvastatin: ['rosuvastatin'],   // 2026-12-19: antacid × rosuvastatin (nhãn FDA Crestor mục 7)
 };
 DRUGS_SEED.forEach(d => { const x = PSY_EXTRA_TAGS[d.hc]; if(x) d.tags = [...new Set((d.tags || []).concat(x))]; });
 
@@ -1580,6 +1600,24 @@ const LABS = [
   ['Máu','pct','Procalcitonin','ng/mL','< 0,05 bình thường; < 0,25 ít nghĩ nhiễm khuẩn; ≥ 0,5 gợi ý nhiễm khuẩn toàn thân; ≥ 2 nguy cơ nhiễm khuẩn huyết nặng (tham khảo)','n'],   // bác sĩ yêu cầu 2026-11-29
   ['Máu','hbsag','HBsAg','','Âm tính','t'],
   ['Máu','antihcv','Anti-HCV','','Âm tính','t'],
+  ['Máu','antihbs','Anti-HBs (định lượng)','mIU/mL','≥ 10 mIU/mL (= 10 IU/L): có miễn dịch; < 10: chưa có miễn dịch','n'],   // bác sĩ thêm 2026-12-18: sàng lọc viêm gan B
+  ['Máu','antihbc_igm','Anti-HBc IgM','','Âm tính','t'],
+  ['Máu','antihbc_igg','Anti-HBc IgG','','Âm tính','t'],   // bác sĩ thêm 2026-12-18: làm thêm khi HBsAg dương tính
+  // Bác sĩ thêm 2026-12-18: tự chọn khi tiền sử viêm gan B mạn. Khoảng tham chiếu albumin, bilirubin: giá trị thường dùng, tuỳ phòng xét nghiệm
+  ['Máu','hbeag','HBeAg','','Âm tính','t'],
+  ['Máu','hbvdna','HBV DNA (tải lượng virus)','IU/mL','Không phát hiện','t'],
+  ['Máu','alb','Albumin máu','g/L','35–50 (tham khảo, tuỳ phòng xét nghiệm)','n'],
+  ['Máu','bili_tp','Bilirubin toàn phần','µmol/L','≤ 17 (tham khảo, tuỳ phòng xét nghiệm)','n'],
+  ['Máu','pt','PT (thời gian prothrombin)','','Ghi giây và tỷ lệ prothrombin % (tham khảo ≥ 70%)','t'],
+  // Bác sĩ thêm 2026-12-18: tự chọn khi vàng da. Khoảng tham chiếu: giá trị thường dùng, tuỳ phòng xét nghiệm
+  ['Máu','bili_tt','Bilirubin trực tiếp','µmol/L','≤ 5 (tham khảo, tuỳ phòng xét nghiệm)','n'],
+  ['Máu','ggt','GGT','U/L','Nam < 55; nữ < 38 (tham khảo, tuỳ phòng xét nghiệm)','n'],
+  ['Máu','alp','ALP (phosphatase kiềm)','U/L','Người lớn 40–130; trẻ em cao hơn (tham khảo, tuỳ phòng xét nghiệm)','n'],
+  ['Máu','antihav_igm','Anti-HAV IgM','','Âm tính','t'],
+  ['Máu','antihev_igm','Anti-HEV IgM','','Âm tính','t'],
+  ['Máu','anticmv_igm','Anti-CMV IgM','','Âm tính','t'],
+  ['Máu','hcvrna','HCV-RNA (tải lượng virus)','IU/mL','Không phát hiện','t'],   // bác sĩ thêm 2026-12-18: khẳng định khi anti-HCV dương tính
+  ['Máu','afp','AFP (alpha-fetoprotein)','ng/mL','< 7 (tham khảo, tuỳ phòng xét nghiệm)','n'],   // bác sĩ thêm 2026-12-18: tự chọn khi tiền sử viêm gan B, C
   // 6 mục bác sĩ thêm 2026-12-17 (BYT 2020 Bài 1–3 liệt kê cho sa sút trí tuệ). B12, folat: khoảng tham chiếu ABIM 12/2025. Kết quả HIV KHÔNG in ra phiếu (sheetHTML)
   ['Máu','hiv_ab','Xét nghiệm HIV','','Âm tính (kết quả không in ra phiếu)','t'],
   ['Máu','giang_mai','Giang mai (RPR / VDRL, TPHA)','','Âm tính','t'],
@@ -1611,6 +1649,7 @@ const LABS = [
   ['H. pylori','hp_ubt','Test thở H. pylori (UBT)','','Âm tính','t'],
   ['H. pylori','hp_stool','Kháng nguyên H. pylori trong phân','','Âm tính','t'],
   ['Hình ảnh','sa_bung','Siêu âm ổ bụng','','','t'],
+  ['Hình ảnh','fibroscan','FibroScan (đo độ đàn hồi gan)','','Ghi độ cứng gan (kPa) và CAP (dB/m)','t'],   // bác sĩ thêm 2026-12-18: tự chọn khi tiền sử viêm gan B, C
   ['Hình ảnh','sa_tc','Siêu âm tử cung – phần phụ','','','t'],
   ['Hình ảnh','xq_nguc','X-quang ngực','','','t'],
   ['Hình ảnh','ecg','Điện tim (ECG)','','','t'],
@@ -2353,7 +2392,7 @@ const MENTAL_SX = [
     ['dem_lbd_rbd','F02.8 thể Lewy – rối loạn hành vi giấc ngủ REM (la hét, vung tay chân khi mơ)'],
     ['dem_lbd_pk','F02.8 thể Lewy – ≥ 1 dấu parkinson (run khi nghỉ, cứng cơ, chậm vận động)'],
     ['dem_hiv','F02.4 đã chẩn đoán nhiễm HIV'],
-    ['dem_f02_excl','F02.3, F02.4 không có nguyên nhân mất trí khác: bệnh não khác, suy giáp, thiếu B12 / folic, tăng canxi, rượu, ma tuý'],
+    ['dem_f02_excl','F02.3, F02.4, F02.8 thể Lewy: không có nguyên nhân mất trí khác: bệnh não khác, suy giáp, thiếu B12 / folic, tăng canxi, rượu, ma tuý'],
     ['dem_other','F02.8 mất trí do bệnh khác đã biết – chấn thương sọ não, não úng thuỷ áp lực bình thường, ngộ độc CO, động kinh, Wilson, tăng canxi, suy giáp, xơ cứng rải rác, giang mai thần kinh, pellagra, lupus, thiếu B12… — ghi thêm mã bệnh gây ra']]},
   {g:'del', t:'Sảng (F05)', src:'ICD-10 (bản VN) tr. 57–58; BYT 2020 Bài 4; ICD-11 6D70', heads:{del_cons: 'Sảng không do rượu, chất (F05) — cần đủ A–F'}, items:[
     ['del_cons','A. Ý thức u ám: giảm tỉnh táo, giảm khả năng tập trung, duy trì, chuyển chú ý'],
@@ -2679,7 +2718,7 @@ const MENTAL_LAYOUT = {
     heads: {dem_mem: 'Tiêu chuẩn chung G1–G4 (bắt buộc)', dem_sev1: ['Mức độ và triệu chứng phụ thêm', '>Mức độ (chữ số thứ 6; ICD-10 + ICD-11)'], dem_x1: '>Triệu chứng phụ thêm (chữ số thứ 5)',
       ad_rf1: ['Mất trí trong bệnh Alzheimer (F00)', '>⚑ Cờ đỏ'], dem_ad_excl: '>Tiêu chuẩn loại trừ', dem_early: '>Thể F00.0 khởi phát sớm', dem_slow: '>Thể F00.1 khởi phát muộn', dem_mixad: '>Thể F00.2 hỗn hợp',
       dem_uneven: 'Mất trí trong bệnh mạch máu (F01) — G2–G4 + thể', dem_vasc_img: '>Hỗ trợ chẩn đoán (BYT 2020 Bài 2)', dem_step: '>Thể F01.0–F01.3',
-      dem_front: ['Mất trí trong các bệnh khác (F02)', '>F02.0 Bệnh Pick'], dem_cjd: '>F02.1 Bệnh Creutzfeldt-Jakob', dem_hd: '>F02.2 Bệnh Huntington', dem_pd: '>F02.3 Bệnh Parkinson', dem_hiv: '>F02.4 Bệnh do HIV', dem_f02_excl: '>Loại trừ của F02.3, F02.4', dem_lbd_vh: '>F02.8 Thể Lewy — cần ≥ 2 đặc điểm', dem_other: '>F02.8 Bệnh khác đã biết'}},
+      dem_front: ['Mất trí trong các bệnh khác (F02)', '>F02.0 Bệnh Pick'], dem_cjd: '>F02.1 Bệnh Creutzfeldt-Jakob', dem_hd: '>F02.2 Bệnh Huntington', dem_pd: '>F02.3 Bệnh Parkinson', dem_hiv: '>F02.4 Bệnh do HIV', dem_f02_excl: '>Loại trừ của F02.3, F02.4, thể Lewy', dem_lbd_vh: '>F02.8 Thể Lewy — cần ≥ 2 đặc điểm', dem_other: '>F02.8 Bệnh khác đã biết'}},
   mci: {heads: {mci_f06: 'Rối loạn nhận thức nhẹ (F06.7) — cần đủ A–D', mci_mem: '>Lĩnh vực suy giảm của B (≥ 1)', mci_test: '-', mci_sys: '>Chữ số thứ 5 (F06.70 / F06.71)'}},
   slp: {order: ['slp_impair', 'slp_excl', 'ins_compl', 'ins_freq', 'hyp_day', 'hyp_nonarco', 'cir_mismatch', 'sw_walk', 'nt_terror', 'nm_dream'],   // tiêu chuẩn chung F51 lên đầu (bác sĩ đặt 2026-11-16)
     heads: {ins_compl: 'Mất ngủ không thực tổn (F51.0)', hyp_day: 'Ngủ nhiều không thực tổn (F51.1)', cir_mismatch: 'Rối loạn nhịp thức – ngủ không thực tổn (F51.2)', sw_walk: 'Đi trong khi ngủ (F51.3)', nt_terror: 'Hoảng sợ ban đêm (F51.4)', nm_dream: 'Ác mộng (F51.5)', slp_impair: 'Tiêu chuẩn dùng chung cho F51', osa_snore: 'Ngưng thở khi ngủ (G47.3)', nar_attack: 'Cơn ngủ rũ (G47.4)', rls_urge: 'Hội chứng chân không yên (G25.8) — IRLSSG 2014: cần đủ 5 tiêu chuẩn'}},

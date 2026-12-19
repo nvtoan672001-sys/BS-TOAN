@@ -68,6 +68,10 @@ function afterChange(path){
       else if(/^v\.(mental|hpi$|exam$|examSys\.|vitals\.|dx\.(icd2?|main|secondary)$|orders\.)|^p\.(conds|condNote|bodyFat|weight|height)$/.test(path)) autoRefer(v, p);
       if(/^v\.(hpi$|mental\.sx)/.test(path)) autoPsyOrders(p, v);
       if(/^v\.(hpi|reason)$/.test(path)) autoFeverOrders(p, v);
+      if(/^v\.(hpi|reason)$/.test(path)) autoJaundiceOrders(p, v);
+      if(/^v\.(hpi$|dx\.icd2?$)|^p\.(conds|condNote|meds)/.test(path) && autoTdfOrders(p, v) && S.view.step === 2) setTimeout(() => renderMain(true), 400);
+      if(/^v\.dx\.icd2?$|^p\.(conds|condNote)$/.test(path) && autoHepOrders(p, v) && S.view.step === 2) setTimeout(() => renderMain(true), 400);
+      if(/^v\.dx\.icd2?$|^p\.(conds|condNote|famNote|birthYear|dob)$/.test(path) && autoHbvScreen(p, v) && S.view.step === 2) setTimeout(() => renderMain(true), 400);
       if(/^v\.(hpi$|exam$|examSys\.|orders\.|dx\.icd2?$)/.test(path) && autoDengueWarn(p, v) && S.view.step === 3) setTimeout(() => renderMain(true), 400);
       if(/^v\.(hpi$|dx\.icd2?$|vitals\.(weight|height)$|mental\.sx|orders\.)|^p\.(conds|condNote)$/.test(path) && autoSertraline(p, v) && S.view.step === 3) setTimeout(() => renderMain(true), 400); }
     if(p) savePatient(p);
@@ -80,7 +84,7 @@ const CHRONIC = ['ckd','htn','diabetes','dyslipid','af','heart_failure','gout','
 function autoRefer(v, p){
   if(!v.dx) v.dx = {};
   if(v.dx.dispManual) return;
-  const adm = admitReasons(v, p), ref = adm.length ? [] : referReasons(p, v).concat(measlesReferReasons(p, v), chestPainReferReasons(p, v)), want = adm.length ? 'admit' : ref.length ? 'refer' : '';
+  const adm = admitReasons(v, p), ref = adm.length ? [] : referReasons(p, v).concat(measlesReferReasons(p, v), chestPainReferReasons(p, v), hbsagReferReasons(p, v), hcvReferReasons(p, v), dementiaReferReasons(p, v)), want = adm.length ? 'admit' : ref.length ? 'refer' : '';
   if(want && v.dx.disp !== want){ if(!v.dx.dispAuto) v.dx.dispPrev = v.dx.disp || ''; v.dx.disp = want; v.dx.dispAuto = true; toast(`Đã tự tích "${want === 'admit' ? 'Nhập viện' : 'Chuyển tuyến'}": ` + (adm.length ? adm : ref).join('; ')); }
   else if(!want && v.dx.dispAuto){ v.dx.disp = v.dx.dispPrev || ''; v.dx.dispAuto = false; }
   $$('input[name="v.dx.disp"]').forEach(el => { el.checked = el.value === v.dx.disp; });
@@ -93,7 +97,7 @@ function getChk(){ if(!_chk){ const p = curP(), v = curV(); _chk = p && v ? chec
 function updateLive(){ _chk = null; $$('[data-live]').forEach(el => { const f = LIVE[el.dataset.live]; if(f){ try { el.innerHTML = f(el); } catch(e){ console.error(e); el.innerHTML = '<span class="muted">—</span>'; } } }); }
 
 const LIVE = {
-  referWhy: () => { const p = curP(), v = curV(); if(!p || !v) return ''; const a = admitReasons(v, p), w = a.length ? a : referReasons(p, v), lbl = a.length ? 'nhập viện' : 'chuyển tuyến', code = a.length ? 'admit' : 'refer'; return w.length ? `<div class="small" style="color:var(--r3, #b42318)">⚑ Gợi ý ${lbl}: ${esc(w.join('; '))}${v.dx.dispManual && v.dx.disp !== code ? ' — bác sĩ đã chọn hướng xử trí khác' : ''}</div>` : ''; },
+  referWhy: () => { const p = curP(), v = curV(); if(!p || !v) return ''; const a = admitReasons(v, p), w = a.length ? a : referReasons(p, v).concat(hbsagReferReasons(p, v), hcvReferReasons(p, v), dementiaReferReasons(p, v)), lbl = a.length ? 'nhập viện' : 'chuyển tuyến', code = a.length ? 'admit' : 'refer'; return w.length ? `<div class="small" style="color:var(--r3, #b42318)">⚑ Gợi ý ${lbl}: ${esc(w.join('; '))}${v.dx.dispManual && v.dx.disp !== code ? ' — bác sĩ đã chọn hướng xử trí khác' : ''}</div>` : ''; },
   phead: () => pheadHTML(curP()),
   ctx: () => ctxHTML(),
   warn: () => warnHTML(),
@@ -101,6 +105,13 @@ const LIVE = {
   rxqty: el => { const l = curV().rx.find(x => x.id === el.dataset.id); if(!l) return ''; const d = drugById(l.drugId), q = rxQty(l); return `<b>${fmtN(q.give)}</b> ${esc(d ? d.u : '')}`; },
   rxcost: el => { const l = curV().rx.find(x => x.id === el.dataset.id); return l ? money(rxCost(l)) : ''; },
   rxtotal: () => { const v = curV(); const t = (v.rx || []).reduce((a, l) => a + rxCost(l), 0); return `Tổng tiền thuốc (giá mẫu): <b>${money(t)}</b>`; },
+  hbvDrugCI: () => [...hbvCirrhosisWarn(curP(), curV()), ...hcvPregWarn(curP(), curV()), ...hbvDrugCI(curP(), curV())].map(t => `<div class="banner info small" style="margin-bottom:8px;color:var(--r3, #b42318);font-weight:600">⚠ ${esc(t)}</div>`).join(''),   // bác sĩ đặt 2026-12-18
+  ctp: () => { const r = ctpScore(curP(), curV());
+    const rows = r.parts.map(([n, val, pt]) => `<tr><td>${esc(n)}</td><td>${esc(val)}</td><td class="num">${pt}</td></tr>`).join('');
+    return `<table class="t"><thead><tr><th>Tiêu chí</th><th>Giá trị</th><th class="num">Điểm</th></tr></thead><tbody>${rows}</tbody></table>`
+      + (r.miss.length ? `<div class="small muted" style="margin-top:6px">Chưa đủ để xếp loại — còn thiếu: ${esc(r.miss.join(', '))}. Tạm tính ${r.pts} điểm.</div>` : `<div style="margin-top:6px"><b>Tổng ${r.pts} điểm — Child-Pugh ${r.cls}</b> <span class="small muted">(A: 5–6, B: 7–9, C: 10–15)</span></div>`); },
+  hcvScrNote: () => { const p = curP(), v = curV(); return [hcvScreenNote(p, v), ...hcvMotherNote(p, v)].filter(Boolean).map(t => `<div class="banner info small" style="margin-bottom:8px">${esc(t)}</div>`).join(''); },   // bác sĩ đặt 2026-12-18
+  hbvVaxNote: () => { const p = curP(), v = curV(), t = [tbHcvNote(p, v), hbvVaxNote(p, v), hbsagReferReasons(p, v).length ? HBC_IGM_NOTE : '', antiHcvPosNew(p, v) ? HCV_RNA_NOTE : ''].filter(Boolean).join(' '); return t ? `<div class="banner info small" style="margin-top:4px">${esc(t)}</div>` : ''; },   // bác sĩ đặt 2026-12-18
   rubellaNote: () => { const t = rubellaPregNote(curP(), curV()); return t ? `<div class="banner info small" style="margin-top:4px">${esc(t)}</div>` : ''; },
   dengueNote: el => { const o = curV().orders.find(x => x.id === el.dataset.id); return o && o.value === 'Dương tính' ? `<div class="banner info small" style="margin-top:4px">${esc(DENGUE_POS_NOTE)}</div>` : ''; },   // bác sĩ soạn 2026-11-30
   scale: el => { const o = curV().orders.find(x => x.id === el.dataset.id); if(!o) return ''; const r = scaleResult(o.key, o.value, curP(), curV()); return r ? chip(r.t, ['ok', 'r1', 'r2', 'r3'][r.lv]) : '<span class="small muted">Nhập tổng điểm để có kết luận.</span>'; },
@@ -287,6 +298,47 @@ function autoFeverOrders(p, v){
   const keys = FEVER_LABS.filter(k => !v.orders.some(o => o.key === k) && LABS.some(x => x[1] === k));
   keys.forEach(k => { const l = LABS.find(x => x[1] === k); v.orders.push({id: uid('o'), key: k, name: l[2], unit: l[3], ref: l[4], type: l[5], value: '', flag: '', note: ''}); });
   if(keys.length) toast('Có sốt: đã tự chọn công thức máu, điện giải đồ, ure, AST, ALT, creatinin, CRP, test nhanh COVID-19, cúm A/B, X-quang ngực thẳng — anh kiểm tra lại');
+  return keys.length;
+}
+// Vàng da ở lý do khám / bệnh sử (jaundiceText, arv.js) → tự chọn JAUNDICE_LABS một lần mỗi lượt khám (v.jaundiceAuto); không áp cho hồ sơ cũ (bác sĩ đặt 2026-12-18)
+function autoJaundiceOrders(p, v){
+  if(!v || v.kind === 'old' || v.jaundiceAuto || !jaundiceText(v)) return 0;
+  v.jaundiceAuto = true;
+  const keys = JAUNDICE_LABS.filter(k => !v.orders.some(o => o.key === k) && LABS.some(x => x[1] === k));
+  keys.forEach(k => { const l = LABS.find(x => x[1] === k); v.orders.push({id: uid('o'), key: k, name: l[2], unit: l[3], ref: l[4], type: l[5], value: '', flag: '', note: ''}); });
+  if(keys.length) setTimeout(() => toast(`Vàng da: đã tự chọn ${keys.map(k => LABS.find(x => x[1] === k)[2]).join(', ')} — anh kiểm tra lại`), 150);
+  return keys.length;
+}
+// Viêm gan B đang điều trị TDF (onTdfHbv, arv.js) → tự chọn TDF_LABS một lần mỗi lượt (v.tdfAuto); amylase thêm một lần khi bệnh sử có "đau bụng" (v.tdfAmy) (bác sĩ đặt 2026-12-18)
+function autoTdfOrders(p, v){
+  if(!v || v.kind === 'old' || !onTdfHbv(p, v)) return 0;
+  let keys = [];
+  if(!v.tdfAuto){ v.tdfAuto = true; keys = TDF_LABS.slice(); }
+  if(!v.tdfAmy && saysNotNeg(norm(v.hpi || ''), 'dau bung')){ v.tdfAmy = true; keys.push('amylase'); }
+  keys = keys.filter(k => !v.orders.some(o => o.key === k) && LABS.some(x => x[1] === k));
+  keys.forEach(k => { const l = LABS.find(x => x[1] === k); v.orders.push({id: uid('o'), key: k, name: l[2], unit: l[3], ref: l[4], type: l[5], value: '', flag: '', note: ''}); });
+  if(keys.length) setTimeout(() => toast(`Viêm gan B đang điều trị TDF: đã tự chọn ${keys.map(k => LABS.find(x => x[1] === k)[2]).join(', ')} — anh kiểm tra lại`), 250);
+  return keys.length;
+}
+// Tiền sử viêm gan B mạn / viêm gan C (hepHistory, arv.js) → tự chọn HEP_LABS một lần mỗi lượt khám (v.hepAuto) — bác sĩ bỏ bớt thì không thêm lại; không áp cho hồ sơ cũ (bác sĩ đặt 2026-12-18)
+function autoHepOrders(p, v){
+  if(!v || v.kind === 'old' || v.hepAuto) return 0;
+  const why = hepHistory(p, v); if(!why.length) return 0;
+  v.hepAuto = true;
+  const keys = HEP_LABS.concat(hepCrossLabs(p, v)).filter(k => !v.orders.some(o => o.key === k) && LABS.some(x => x[1] === k));
+  keys.forEach(k => { const l = LABS.find(x => x[1] === k); v.orders.push({id: uid('o'), key: k, name: l[2], unit: l[3], ref: l[4], type: l[5], value: '', flag: '', note: ''}); });
+  if(keys.length) setTimeout(() => toast(`Tiền sử ${why.join(', ')}: đã tự chọn ${keys.map(k => LABS.find(x => x[1] === k)[2]).join(', ')} — anh kiểm tra lại`), 120);
+  return keys.length;
+}
+// Sàng lọc viêm gan B (hbvScreenWhy, arv.js) → tự chọn HBsAg, anti-HBs một lần mỗi lượt khám (v.hbvScrAuto); bỏ mục đã có kết quả ở lượt trước; không áp cho hồ sơ cũ (bác sĩ đặt 2026-12-18)
+function autoHbvScreen(p, v){
+  if(!v || v.kind === 'old' || v.hbvScrAuto) return 0;
+  const why = hbvScreenWhy(p, v); if(!why.length) return 0;
+  v.hbvScrAuto = true;
+  const done = k => (p.visits || []).some(x => x !== v && (x.orders || []).some(o => o.key === k && String(o.value ?? '').trim() !== ''));
+  const keys = HBV_SCREEN_LABS.filter(k => !done(k) && !v.orders.some(o => o.key === k) && LABS.some(x => x[1] === k));
+  keys.forEach(k => { const l = LABS.find(x => x[1] === k); v.orders.push({id: uid('o'), key: k, name: l[2], unit: l[3], ref: l[4], type: l[5], value: '', flag: '', note: ''}); });
+  if(keys.length) setTimeout(() => toast(`Sàng lọc viêm gan B (${why.join(', ')}): đã tự chọn ${keys.map(k => LABS.find(x => x[1] === k)[2]).join(', ')} — anh kiểm tra lại`), 200);
   return keys.length;
 }
 // Tự chọn trắc nghiệm tâm lý theo psyAutoPlan: mỗi trắc nghiệm chỉ tự thêm một lần mỗi lượt khám (v.psyAutoKeys) — bác sĩ bỏ bớt thì không thêm lại; không áp cho hồ sơ cũ
@@ -683,8 +735,10 @@ function step2(p, v){
     : `<tr><td style="width:30%"><b>${esc(o.name)}</b>${o.ref ? `<div class="tiny muted">Tham chiếu: ${esc(o.ref)}</div>` : ''}${scaleLinkHTML(o.key)}</td><td style="width:150px">${U(`v.orders.#${o.id}.value`, o.value, o.unit || '')}</td><td style="width:140px">${SEL(`v.orders.#${o.id}.flag`, o.flag, [['', '— đánh giá —']].concat(FLAG_OPTS[o.key] ? FLAG_OPTS[o.key].map(x => [x, x]) : [['BT', 'Bình thường'], ['Cao', 'Cao'], ['Thấp', 'Thấp'], ['BTh', 'Bất thường']]))}</td><td>${I(`v.orders.#${o.id}.note`, o.note, {ph: 'Ghi chú'})}</td><td><button class="btn xs danger" data-act="ordDel" data-id="${o.id}">✕</button></td></tr>`
       + (SCALE_BANDS[o.key] ? `<tr class="scale-row"><td><b>Kết quả</b><div class="tiny muted">tự diễn giải theo tổng điểm</div></td><td colspan="3" data-live="scale" data-id="${o.id}"></td><td></td></tr>` : '')
       + (o.key === 'creat' ? `<tr class="egfr-row"><td><b>Mức lọc cầu thận (eGFR)</b><div class="tiny muted">CKD-EPI 2021 · tự tính từ creatinin, tuổi, giới</div></td><td colspan="3" data-live="egfr" data-id="${o.id}"></td><td></td></tr>` : '')).join('');
-  return `<div class="card"><h3>2. Chỉ định cận lâm sàng</h3>${ordered}</div>
-  <div class="card"><h3>Kết quả</h3>${v.orders.length ? `<div class="tscroll"><table class="t"><tbody>${rows}</tbody></table></div>` : '<div class="empty small">Chọn chỉ định ở trên, kết quả sẽ nhập tại đây.</div>'}</div>
+  if(hepHistory(p, v).length && !v.ctp) v.ctp = {};
+  return `<div class="card"><h3>2. Chỉ định cận lâm sàng</h3><div data-live="hbvDrugCI"></div><div data-live="hcvScrNote"></div>${ordered}</div>
+  <div class="card"><h3>Kết quả</h3><div data-live="hbvVaxNote"></div>${v.orders.length ? `<div class="tscroll"><table class="t"><tbody>${rows}</tbody></table></div>` : '<div class="empty small">Chọn chỉ định ở trên, kết quả sẽ nhập tại đây.</div>'}</div>
+  ${v.ctp ? `<div class="card"><h3>Điểm Child-Turcotte-Pugh <span class="small muted">(tiền sử viêm gan B, C)</span></h3><div class="g2" style="margin-bottom:8px">${F('Cổ trướng', SEL('v.ctp.asc', v.ctp.asc, [['', '— chọn —'], ['1', 'Không'], ['2', 'Nhẹ'], ['3', 'Vừa – nặng']]))}${F('Bệnh não gan', SEL('v.ctp.enc', v.ctp.enc, [['', '— chọn —'], ['1', 'Không'], ['2', 'Độ 1–2'], ['3', 'Độ 3–4']]))}</div><div data-live="ctp"></div><div class="tiny muted">Bilirubin, albumin, INR lấy từ kết quả mới nhất (lượt này trước). Thang Child-Turcotte-Pugh (Pugh 1973).</div></div>` : ''}
   <div class="card"><div class="ch"><h3>Ảnh, file kết quả</h3><label class="btn sm">+ Đính kèm ảnh / PDF<input type="file" id="fileUp" accept="image/*,application/pdf" multiple hidden></label></div>
   ${(v.files || []).length ? `<div class="row">${v.files.map(f => `<span class="chip">${esc(f.name)} <button class="btn xs ghost" data-act="fileOpen" data-id="${f.id}">Mở</button><button class="btn xs ghost" data-act="fileDel" data-id="${f.id}">✕</button></span>`).join('')}</div>` : '<div class="small muted">Chụp phiếu kết quả, ảnh siêu âm, nội soi… (tối đa ' + (Store.mode === 'dir' ? 50 : 8) + ' MB mỗi file).</div>'}</div>`;
 }
@@ -704,6 +758,8 @@ function step3(p, v){
     <div class="dxcol">${F('Mã ICD-10 chẩn đoán chính (gõ để chọn nhanh)', I('v.dx.icd', v.dx.icd, {list: 'dlIcd', ph: 'vd. K29.7 hoặc "viêm dạ dày"'}))}${F('Chẩn đoán chính', T('v.dx.main', v.dx.main, {rows: 2}))}</div>
     <div class="dxcol">${F('Mã ICD-10 chẩn đoán phụ', I('v.dx.icd2', v.dx.icd2, {list: 'dlIcd', ph: 'vd. I10 hoặc "tăng huyết áp"'}))}${F('Chẩn đoán phụ', T('v.dx.secondary', v.dx.secondary, {rows: 2}))}</div>
     <div class="spanall" data-live="rubellaNote"></div>
+    <div class="spanall" data-live="hbvVaxNote"></div>
+    <div class="spanall" data-live="hbvDrugCI"></div>
     <div class="field spanall"><label>Hướng xử trí</label><div class="row">${RAD('v.dx.disp', v.dx.disp, 'outpatient', 'Điều trị ngoại trú')}${RAD('v.dx.disp', v.dx.disp, 'admit', 'Nhập viện')}${RAD('v.dx.disp', v.dx.disp, 'refer', 'Chuyển tuyến')}</div><div data-live="referWhy"></div></div>
   </div></div>
   ${hasMental(v) ? '<div class="card"><h3>Gợi ý chẩn đoán tâm thần</h3><div data-live="dxsug"></div></div>' : ''}
@@ -1010,12 +1066,12 @@ const ACT = {
       conds: [], allergies: [], meds: [], risk: {smoke: 'never', alcohol: 'no'}, fam: [], screen: {}, recalls: [], visits: [], activity: 'sedentary'};
     S.patients.push(p);
     if(a.dataset.only){ savePatient(p); go({name: 'patient', pid: p.id, tab: 'profile'}); return; }
-    const v = newVisitObj(p, 'clinic'); v.reason = n.reason || ''; p.visits.push(v); const nAuto = autoCogOrders(p, v), nF33 = autoF33Orders(p, v); autoFeverOrders(p, v); savePatient(p);
+    const v = newVisitObj(p, 'clinic'); v.reason = n.reason || ''; p.visits.push(v); const nAuto = autoCogOrders(p, v), nF33 = autoF33Orders(p, v); autoFeverOrders(p, v); autoJaundiceOrders(p, v); autoHbvScreen(p, v); savePatient(p);
     go({name: 'visit', pid: p.id, vid: v.id, step: 1}); if(nAuto) toast(`Tiền sử rối loạn nhận thức: đã tự chọn ${nAuto} chỉ định cận lâm sàng`);
   },
   openP: a => go({name: 'patient', pid: a.dataset.id, tab: a.dataset.tab || 'visits'}),
   ptab: a => { S.view.tab = a.dataset.tab; renderMain(); },
-  newVisit: a => { const p = curP(), v = newVisitObj(p, a.dataset.kind); if(a.dataset.kind === 'old'){ v.status = 'done'; v.print.reason = false; } p.visits.push(v); const nAuto = a.dataset.kind === 'clinic' ? autoCogOrders(p, v) : 0, nF33 = a.dataset.kind === 'clinic' ? autoF33Orders(p, v) : 0; if(nAuto) setTimeout(() => toast(`Tiền sử rối loạn nhận thức: đã tự chọn ${nAuto} chỉ định cận lâm sàng`), 50); savePatient(p); go({name: 'visit', pid: p.id, vid: v.id, step: 1}); if(a.dataset.kind === 'old') toast('Nhập ngày khám, nơi khám, chẩn đoán, xét nghiệm, đơn thuốc cũ'); },
+  newVisit: a => { const p = curP(), v = newVisitObj(p, a.dataset.kind); if(a.dataset.kind === 'old'){ v.status = 'done'; v.print.reason = false; } p.visits.push(v); const nAuto = a.dataset.kind === 'clinic' ? autoCogOrders(p, v) : 0, nF33 = a.dataset.kind === 'clinic' ? autoF33Orders(p, v) : 0; if(a.dataset.kind === 'clinic'){ autoHepOrders(p, v); autoHbvScreen(p, v); autoTdfOrders(p, v); } if(nAuto) setTimeout(() => toast(`Tiền sử rối loạn nhận thức: đã tự chọn ${nAuto} chỉ định cận lâm sàng`), 50); savePatient(p); go({name: 'visit', pid: p.id, vid: v.id, step: 1}); if(a.dataset.kind === 'old') toast('Nhập ngày khám, nơi khám, chẩn đoán, xét nghiệm, đơn thuốc cũ'); },
   openV: a => go({name: 'visit', pid: S.view.pid, vid: a.dataset.id, step: 1}),
   step: a => { const n = Number(a.dataset.step), m = n >= 4 && rxGate(curV());
     if(m){ toast(m); if((S.view.step || 1) !== 3){ S.view.step = 3; renderMain(); } updateLive(); const c = $('#norxCard'); if(c) c.scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
@@ -1279,7 +1335,7 @@ const SEED_ADDED = ['gavis10',
   // Risperdal 1 mg — 2026-11-07
   'risperdal1',
   // alprazolam 0,25 mg thay 0,5 mg — 2026-11-09
-  'alpra025n', 'alpra025f', 'prozac10', 'bupro150', 'seduxen5', 'buspi5', 'stresam50', 'eszopi2', 'doxep3', 'diphen25', 'moda200', 'flib100', 'milna25', 'naltrex25', 'varen05', 'osel75', 'molnu400', 'acic800', 'vita5000', 'riba200'];
+  'alpra025n', 'alpra025f', 'prozac10', 'bupro150', 'seduxen5', 'buspi5', 'stresam50', 'eszopi2', 'doxep3', 'diphen25', 'moda200', 'flib100', 'milna25', 'naltrex25', 'varen05', 'osel75', 'molnu400', 'acic800', 'vita5000', 'riba200', 'etv05', 'tdf300', 'taf25'];
 async function addNewSeedDrugs(){
   const done = S.settings.seedAdded || [], todo = SEED_ADDED.filter(id => !done.includes(id));
   if(!todo.length) return;
@@ -1335,6 +1391,7 @@ const SEED_UPDATES = [{ver: 'stahl-2026-10', ids: SEED_ADDED.slice(1)},   // 44 
   {ver: 'aciclovir-2026-12-06', ids: ['acic800'], only: ['howOpts', 'dose', 'defDays']},   // cách dùng 5 lần/ngày, kê sẵn 5 viên × 7 ngày   // chống chỉ định, thai, cho bú theo DTQG 3   // thêm bảng hiệu chỉnh liều theo ClCr do bác sĩ gửi
   {ver: 'tuong-tac-tam-than-2026-11-09', ids: DRUGS_SEED.filter(d => PSY_EXTRA_TAGS[d.hc]).map(d => d.id), only: ['tags']},
   {ver: 'lercanidipin-cyp3a4-2026-12-07', ids: ['lerca10'], only: ['tags']},
+  {ver: 'rosuvastatin-antacid-2026-12-19', ids: ['rosu10'], only: ['tags']},
   {ver: 'methylpred-loang-xuong-2026-12-09', ids: ['methyl16'], only: ['cond']}];   // loãng xương: mức 1 → 2 (bác sĩ đặt 2026-12-09)                          // ưu tiên khuyến cáo mới hơn Stahl 2004 (LactMed, FDA/EMA, SmPC)
 const SEED_CLIN = ['tags', 'how', 'howOpts', 'dnote', 'ae', 'warn', 'pro', 'con', 'renal', 'hep', 'old', 'preg', 'lact', 'cond'];
 async function updateSeedDrugs(){

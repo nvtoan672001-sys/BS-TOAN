@@ -486,6 +486,22 @@ function measlesReferReasons(p, v){
   [['duc giac mac', 'đục giác mạc'], ['loet mieng', 'loét miệng'], ['rit thanh quan', 'rít thanh quản']].forEach(([k, t]) => { if(saysNotNeg(ex, k)) r.push('khám: ' + t); });
   return r.length ? ['sởi kèm ' + r.join(', ')] : [];
 }
+// Sa sút trí tuệ cần chuyên khoa sâu → tự tích "Chuyển tuyến" (bác sĩ đặt 2026-12-19, câu hỏi 27; ca T3N5-3, T3N6-2):
+// Huntington — ô dem_hd, mã F02.2 / G10, hoặc ghi chữ "Huntington" (xét nghiệm gen, quản lý đa chuyên khoa);
+// não úng thuỷ áp lực bình thường — ghi chữ "não úng thuỷ / NPH", mã G91.2, hoặc sa sút trí tuệ kèm rối loạn dáng đi + tiểu không tự chủ (tam chứng Hakim; cần ngoại thần kinh: rút dịch não tuỷ, dẫn lưu).
+function dementiaReferReasons(p, v){
+  if(!v) return [];
+  const sx = (v.mental || {}).sx || [], codes = dxCodes(v), r = [];
+  const txt = [p.condNote, v.reason, v.hpi, (v.dx || {}).main, (v.dx || {}).secondary].filter(Boolean).join('. ');
+  const all = txt + '. ' + examText(v), say = k => saysNotNeg(all, k);
+  if(sx.includes('dem_hd') || codes.some(c => /^(F02\.2|G10)/i.test(c)) || say('huntington')) r.push('sa sút trí tuệ trong bệnh Huntington — cần chuyên khoa sâu (xét nghiệm gen)');
+  const dem = sx.some(k => /^dem_/.test(k)) || codes.some(c => /^F0[0-3]/i.test(c)) || ((p.conds || []).includes('dementia'));
+  const gait = ['dang di le', 'di le', 'roi loan dang di', 'dang di bat thuong', 'dang di khong vung', 'buoc ngan', 'di lai kho khan', 'kho di lai', 'roi loan di lai'].some(say);   // không dùng "dáng đi" trơn: bỏ dấu trùng "đang đi"
+  const urine = ['tieu khong tu chu', 'tieu khong kiem soat', 'son tieu', 'dai dam', 'tieu dam'].some(say);
+  if(['ung thuy', 'ung thuy ap luc', 'nph'].some(say) || codes.some(c => /^G91\.2/i.test(c))) r.push('não úng thuỷ áp lực bình thường — cần ngoại thần kinh (rút dịch não tuỷ, dẫn lưu)');
+  else if(dem && gait && urine) r.push('nghi não úng thuỷ áp lực bình thường (sa sút trí tuệ + rối loạn dáng đi + tiểu không tự chủ) — cần ngoại thần kinh đánh giá');
+  return r;
+}
 // Sốt xuất huyết Dengue có dấu hiệu cảnh báo (bác sĩ đặt 2026-11-30): chẩn đoán A90 / A91 / A97.0 / A97.9 (chính hoặc phụ) VÀ một trong:
 // bệnh sử đau bụng, chảy máu chân răng / mũi, nôn ra máu, phân đen / có máu, ra máu âm đạo, tiểu máu, tiểu ít; khám gan to;
 // X-quang / siêu âm có tràn dịch màng phổi / màng bụng; AST hoặc ALT ≥ 400 U/L (lượt khám này) → lý do để tự đổi sang A97.1
@@ -753,6 +769,8 @@ function drugBlockReasons(p, v, d, ctx, line){
   const out = [];
   // Valproat: bệnh nhân NỮ chưa có kết quả β-hCG (trong 7 ngày gần nhất) hoặc β-hCG > 5 mIU/mL → không kê (bác sĩ đặt 2026-10-25)
   const H = norm(d.hc || '') + ' ' + norm(d.n || ''), C = (ctx || ctxOf(p, v)).conds;
+  // Corticoid (toàn thân) + tiền sử viêm gan B, C → không kê (bác sĩ đặt 2026-12-18; arv.js: systemicCorticoid, hbvHistory, hcvHistory)
+  if(systemicCorticoid(d)){ const hb = hbvHistory(p, v), hc = hcvHistory(p, v); if(hb || hc) out.push(`corticoid: tiền sử ${[hb && 'viêm gan B', hc && 'viêm gan C'].filter(Boolean).join(', ')} (bác sĩ đặt: không kê corticoid)`); }
   // Bệnh gan mạn / xơ gan → không kê agomelatin, duloxetin, valproat, nefazodon (bác sĩ đặt 2026-10-25; độc gan)
   if(C.has('liver')){ const k = ['agomelatin', 'duloxetin', 'valpro', 'nefazodon'].find(x => H.includes(x)); if(k) out.push('bệnh nền bệnh gan mạn / xơ gan (thuốc có độc tính gan hoặc chống chỉ định khi bệnh gan)'); }
   // Động kinh → không kê bupropion, clomipramin; thuốc chống trầm cảm 3 vòng liều cao (> TCA_EPI_MAX mg/ngày) (bác sĩ đặt 2026-10-25; hạ ngưỡng co giật)
@@ -1324,6 +1342,14 @@ function drugBlockReasons(p, v, d, ctx, line){
   }
   // Ribavirin (bác sĩ đặt 2026-12-07): bệnh mạch vành, rối loạn nhịp, suy tim, xơ gan (ô / chữ tiền sử / ICD), mang thai, CrCl < 50 (chưa có CrCl thì dùng eGFR),
   // thiếu máu (chữ tiền sử, ICD D50–D64, hemoglobin mới nhất thấp theo ngưỡng WHO). "Thiếu máu cơ tim / não / cục bộ…" không tính là thiếu máu
+  // TDF (bác sĩ đặt 2026-12-18): < 12 tuổi hoặc < 25 kg → không kê; không kê cùng adefovir, aciclovir, ganciclovir, valaciclovir, valganciclovir (hai chiều, arv.js: tdfPairBlock)
+  if(isTdfDrug(d)){ const a = ageOf(p, v.date || todayISO()), w = num(v.vitals && v.vitals.weight) ?? num(p.weight), r = [a != null && a < 12 && `${a} tuổi (< 12)`, w != null && w < 25 && `${fmtN(w)} kg (< 25)`].filter(Boolean); if(r.length) out.push('TDF: ' + r.join(', ') + ' — bác sĩ đặt: không kê'); }
+  out.push(...tdfPairBlock(p, v, d, line));
+  // TAF (bác sĩ đặt 2026-12-18): < 6 tuổi, < 25 kg hoặc eGFR < 15 → không kê; eGFR < 15 nhưng đang chạy thận nhân tạo → không chặn (bác sĩ chọn, theo nhãn FDA/EMA)
+  if(arvCodes([d.n, d.hc].filter(Boolean).join(' ')).includes('TAF')){ const a = ageOf(p, v.date || todayISO()), w = num(v.vitals && v.vitals.weight) ?? num(p.weight), eg = (ctx || ctxOf(p, v)).egfr;
+    const r = [a != null && a < 6 && `${a} tuổi (< 6)`, w != null && w < 25 && `${fmtN(w)} kg (< 25)`, eg != null && eg < 15 && !onDialysis(p, v) && `eGFR ≈ ${fmtN(eg)} (< 15, không chạy thận)`].filter(Boolean); if(r.length) out.push('TAF: ' + r.join(', ') + ' — bác sĩ đặt: không kê'); }
+  // Entecavir + mang thai (ô bệnh nền / tiền sử ghi mang thai, hoặc β-hCG) → không kê (bác sĩ đặt 2026-12-18)
+  if(norm(d.hc || '').includes('entecavir')){ const pr = pregnancyReason(p, v, ctx); if(pr || pregnantNow(p)) out.push('entecavir: mang thai' + (pr ? ' (' + pr + ')' : '') + ' — bác sĩ đặt: không kê'); }
   if(norm(d.hc || '').includes('ribavirin')){
     const r = [], note = p.condNote || '', cs = (ctx || ctxOf(p, v)).conds, say = k => saysNotNeg(note, k), rn = renalOf(p), pr = pregnancyReason(p, v, ctx);
     if(cs.has('cvd') || ['benh mach vanh', 'dau that nguc', 'thieu mau co tim', 'nhoi mau co tim', 'dat stent'].some(say)) r.push('tiền sử bệnh mạch vành');
@@ -1823,6 +1849,20 @@ function checkAll(p, v, entries){
       }
       const htnC = htnCautions(p, v, e.drug, ctx);
       if(htnC.length) items.push({lv: 2, kind: 'Thận trọng (VNHA 2026)', title: `${e.name} — ${HTN_GNAME[htnGroup(e.drug)]}`, m: 'Thận trọng: ' + htnC.join('; ') + '.', lines: [e.id]});
+      // Ức chế cholinesterase × nhịp chậm (mạch < 60 ở lượt khám, hoặc điện tim mới nhất ghi nhịp chậm / block nhĩ thất) → thận trọng mức 2: Dược thư QG 2022 tr. 628
+      // "nhịp tim chậm được coi là một chống chỉ định tương đối" (2026-12-18, ca giả lập T3N3-5). Ô rung nhĩ / rối loạn nhịp vẫn chặn theo quy tắc bác sĩ.
+      if((e.drug.tags || []).includes('ache_inh') || e.drug.cls === 'Ức chế cholinesterase'){
+        const mach = num((v.vitals || {}).pulse), ecgC = latestEcg(p, v), r = [];
+        if(mach != null && mach < 60) r.push(`mạch ${fmtN(mach)} lần/phút`);
+        if(ecgC && (avBlockText(ecgC.text) || mentionsSymptom(ecgC.text, 'nhip cham') || mentionsSymptom(ecgC.text, 'suy nut xoang'))) r.push('điện tim ghi nhịp chậm / block');
+        if(r.length) items.push({lv: 2, kind: 'Thận trọng (Dược thư)', title: `${e.name} — nhịp chậm`, m: `${r.join(', ')}: nhịp tim chậm là chống chỉ định tương đối của thuốc ức chế cholinesterase (Dược thư QG 2022 tr. 628). Làm điện tim, cân nhắc thuốc khác.`, lines: [e.id]});
+      }
+      // Rivastigmin × cân nặng < 50 kg → thận trọng mức 2 (EMA SmPC Exelon mục 4.2, 4.4; nhãn FDA Exelon: dò liều thận trọng, theo dõi độc tính) — 2026-12-19, ca giả lập T3N6-3.
+      // Không thay quy tắc bác sĩ chặn rivastigmin 1,5 mg khi BMI < 19.
+      if(/rivastigmin/i.test(e.drug.hc || e.drug.n || '')){
+        const kg = num((v.vitals || {}).weight) ?? num(p.weight);
+        if(kg != null && kg < 50) items.push({lv: 2, kind: 'Thận trọng (SmPC, FDA)', title: `${e.name} — cân nặng thấp`, m: `Cân nặng ${fmtN(kg)} kg (< 50 kg): dễ gặp tác dụng không mong muốn (buồn nôn, nôn, sụt cân) và phải ngừng thuốc hơn. Tăng liều chậm, theo dõi cân nặng (EMA SmPC Exelon mục 4.4; nhãn FDA Exelon).`, lines: [e.id]});
+      }
       const zl = zolpidemLowStart(p, v, e.drug);
       if(zl.length) items.push({lv: 2, kind: 'Liều (quy tắc phòng khám)', title: `${e.name} — khởi đầu 5 mg`, m: `${zl.join(', ')}: khởi đầu zolpidem 5 mg trước khi ngủ.`, lines: [e.id]});
       const zh = zopicloneHalf(p, v, e.drug, ctx);
@@ -2456,7 +2496,7 @@ function psyDx(p, v){
       if(s.c === '10' || s.c === '13') alerts.push({lv: delir || seiz ? 3 : 2, t: `Hội chứng cai ${s.nm}`, m: delir ? 'Cai có sảng là cấp cứu: theo dõi sinh hiệu, bù dịch, điện giải, thiamin; cân nhắc nhập viện.' : 'Nguy cơ co giật, sảng: theo dõi sinh hiệu, CIWA-Ar' + (s.c === '13' ? ', giảm liều chậm' : '') + '; ' + (seiz ? 'đã có co giật — cân nhắc nhập viện.' : 'cân nhắc nhập viện nếu nặng.')});
       // Cai rượu: nhắc thang đánh giá và cận lâm sàng (ASAM 2020 — khuyến cáo II.16, VII.7, V.9, V.10; PGV-127)
       if(s.c === '10'){
-        const wdAlcTodo = 'Hội chứng cai rượu: đánh giá mức độ cai bằng CIWA-Ar, sàng lọc rối loạn sử dụng rượu bằng AUDIT; xét nghiệm công thức máu, men gan (AST, ALT), điện giải, magie, phospho máu — không trì hoãn điều trị khi chờ kết quả (ASAM 2020).';
+        const wdAlcTodo = 'Hội chứng cai rượu: đánh giá mức độ cai bằng CIWA-Ar, sàng lọc rối loạn sử dụng rượu bằng AUDIT; xét nghiệm công thức máu, men gan (AST, ALT), điện giải, magie, phospho máu (ASAM 2020), glucose, ure, creatinin máu (BYT 2020 Bài 7) — không trì hoãn điều trị khi chờ kết quả.';
         if(!todo.includes(wdAlcTodo)) todo.push(wdAlcTodo);
       }
     });

@@ -189,7 +189,7 @@ def main():
             r = pg.evaluate("""async () => { const d = S.drugs.find(x => x.id === 'tiane12'); d.p = 9999; delete d.preg; d.warn = 'cũ';
                 await Store.put('drugs', d); S.settings.seedUpdated = []; await saveSettings(); await loadAll();
                 const e = S.drugs.find(x => x.id === 'tiane12'); return {p: e.p, preg: e.preg && e.preg.lv, warn: e.warn, ver: S.settings.seedUpdated}; }""")
-            assert r['p'] == 9999 and r['preg'] == 3 and r['warn'] != 'cũ' and r['ver'] == ['stahl-2026-10', 'moi-2026-10', 'tha-abcd-2026-10-30', 'zolpidem-2026-11-02', 'trazodon-2026-11-02', 'mirtazapin-2026-11-02', 'tca-2026-11-02', 'diazepam-2026-11-02', 'piracetam-2026-11-05', 'donepezil-2026-11-07', 'piracetam400-2026-11-07', 'amitriptylin-2026-11-09', 'alprazolam-bo-05-2026-11-09', 'fluoxetin-bo-20-2026-11-12', 'sertralin-2026-11-12', 'fluvoxamin-2026-11-12', 'venlafaxin-2026-11-12', 'mirtazapin-2026-11-12', 'amitriptylin-luu-y-2026-11-12', 'valproat-2026-11-12', 'olanzapin-2026-11-12', 'quetiapin-2026-11-12', 'risperidon-luu-y-2026-11-12', 'sulpirid-2026-11-12', 'sulpirid-than-2026-11-12', 'escitalopram-2026-11-14', 'paroxetin-2026-11-14', 'duloxetin-2026-11-14', 'propranolol-2026-11-14', 'diazepam-bo-2026-11-15', 'pregabalin-2026-11-15', 'hydroxyzin-2026-11-15', 'etifoxin-bo-2026-11-15', 'zopiclon-2026-11-15', 'melatonin-2026-11-15', 'zolpidem-2026-11-15', 'zaleplon-2026-11-15', 'sildenafil-2026-11-15', 'trazodon-2026-11-16', 'lamotrigin-2026-11-16', 'oseltamivir-2026-11-29', 'molnupiravir-2026-11-30', 'molnupiravir-2026-11-30b', 'aciclovir-2026-11-30', 'vitamin-a-2026-12-06', 'aciclovir-2026-12-06', 'tuong-tac-tam-than-2026-11-09', 'lercanidipin-cyp3a4-2026-12-07', 'methylpred-loang-xuong-2026-12-09'], r
+            assert r['p'] == 9999 and r['preg'] == 3 and r['warn'] != 'cũ' and r['ver'] == ['stahl-2026-10', 'moi-2026-10', 'tha-abcd-2026-10-30', 'zolpidem-2026-11-02', 'trazodon-2026-11-02', 'mirtazapin-2026-11-02', 'tca-2026-11-02', 'diazepam-2026-11-02', 'piracetam-2026-11-05', 'donepezil-2026-11-07', 'piracetam400-2026-11-07', 'amitriptylin-2026-11-09', 'alprazolam-bo-05-2026-11-09', 'fluoxetin-bo-20-2026-11-12', 'sertralin-2026-11-12', 'fluvoxamin-2026-11-12', 'venlafaxin-2026-11-12', 'mirtazapin-2026-11-12', 'amitriptylin-luu-y-2026-11-12', 'valproat-2026-11-12', 'olanzapin-2026-11-12', 'quetiapin-2026-11-12', 'risperidon-luu-y-2026-11-12', 'sulpirid-2026-11-12', 'sulpirid-than-2026-11-12', 'escitalopram-2026-11-14', 'paroxetin-2026-11-14', 'duloxetin-2026-11-14', 'propranolol-2026-11-14', 'diazepam-bo-2026-11-15', 'pregabalin-2026-11-15', 'hydroxyzin-2026-11-15', 'etifoxin-bo-2026-11-15', 'zopiclon-2026-11-15', 'melatonin-2026-11-15', 'zolpidem-2026-11-15', 'zaleplon-2026-11-15', 'sildenafil-2026-11-15', 'trazodon-2026-11-16', 'lamotrigin-2026-11-16', 'oseltamivir-2026-11-29', 'molnupiravir-2026-11-30', 'molnupiravir-2026-11-30b', 'aciclovir-2026-11-30', 'vitamin-a-2026-12-06', 'aciclovir-2026-12-06', 'tuong-tac-tam-than-2026-11-09', 'lercanidipin-cyp3a4-2026-12-07', 'rosuvastatin-antacid-2026-12-19', 'methylpred-loang-xuong-2026-12-09'], r
             assert pg.evaluate("S.drugs.find(x => x.id === 'quet100n').lact.lv") == 1, 'quetiapin cho con bú phải theo LactMed (mức lưu ý)'
             # Methylphenidat (bác sĩ đặt 2026-11-05): chặn theo tiền sử; cách dùng chọn sẵn; lưu ý chỉnh liều
             MB = "([id, o]) => { const p = JSON.parse(JSON.stringify(curP())), v = JSON.parse(JSON.stringify(curV())); Object.assign(p, o); v.hpi = ''; v.dx = {icd: '', text: ''}; p.meds = []; return drugBlockReasons(p, v, drugById(id)).join(' | '); }"
@@ -2227,6 +2227,27 @@ def main():
                 clearTimeout(timers[p.id]); delete timers[p.id]; [S.patients, S.view] = keep; return o; }""")
             assert r == ['admit>outpatient', 'outpatient>outpatient', 'admit>outpatient', 'admit>outpatient', 'admit>outpatient', 'outpatient>outpatient', 'outpatient>outpatient'], r
 
+            # Ức chế cholinesterase × nhịp chậm → mức 2 (Dược thư 2022 tr. 628); PPI × levothyroxin → mức 2 (nhãn FDA levothyroxin 7.1) — 2026-12-18
+            r = pg.evaluate("""() => { const P = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', meds: [], visits: [], job: '', birthYear: new Date().getFullYear() - 75}, V = JSON.parse(JSON.stringify(curV()));
+                const L = (id, o) => { const v = {...V, hpi: '', dx: {}, orders: o.ecg ? [{id: 'e1', key: 'ecg', value: o.ecg}] : [], vitals: {...(V.vitals || {}), pulse: o.mach}, mental: {sx: [], hist: [], excl: []}, rx: [{id: 'z0', drugId: id, s: 1, tr: 0, c: 0, t: 0, days: 7}].concat(o.them ? [{id: 'z1', drugId: o.them, s: 1, tr: 0, c: 0, t: 0, days: 7}] : [])}; P.visits = [v];
+                  return checkAll(P, v).items.filter(i => (/nhịp chậm$/.test(i.title) || /levothyroxin/.test(i.m) && /bơm proton/.test(i.m))).map(i => i.lv).join(); };
+                return [L('done5n', {mach: 58}), L('gala4', {mach: 72, ecg: 'Nhịp xoang chậm, block nhĩ thất độ I'}), L('done5n', {mach: 72, ecg: 'Nhịp xoang 72, không block'}), L('mema5', {mach: 50}), L('levoth50', {mach: 70, them: 'omep20n'}), L('levoth50', {mach: 70, them: 'para500'})]; }""")
+            assert r == ['2', '2', '', '', '2', ''], r
+
+            # Sa sút trí tuệ Huntington / não úng thuỷ áp lực bình thường → tự chuyển tuyến (bác sĩ đặt 2026-12-19, câu 27)
+            r = pg.evaluate("""() => { const P0 = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', meds: [], visits: []}, V = JSON.parse(JSON.stringify(curV()));
+                const L = (o) => { const P = {...P0, condNote: o.tien || ''}, v = {...V, reason: o.ly || '', hpi: o.hpi || '', exam: '', examSys: {}, dx: {icd: o.icd || ''}, orders: [], mental: {sx: o.sx || [], hist: [], excl: []}}; P.visits = [v]; return dementiaReferReasons(P, v).length; };
+                return [L({sx: ['dem_mem', 'dem_hd']}), L({icd: 'F02.2 – Huntington'}), L({tien: 'Đã chẩn đoán não úng thủy áp lực bình thường'}), L({sx: ['dem_mem', 'dem_other'], hpi: 'Dáng đi lê, bước ngắn, tiểu không tự chủ từ 1 năm'}),
+                  L({sx: ['dem_mem'], hpi: 'Đang đi làm, không tiểu không tự chủ'}), L({hpi: 'Dáng đi lê, tiểu không tự chủ'}), L({sx: ['dem_mem'], hpi: 'Không bệnh Huntington trong gia đình'})]; }""")
+            assert r == [1, 1, 1, 1, 0, 0, 0], r
+
+            # Rivastigmin × cân nặng < 50 kg → mức 2 (EMA SmPC Exelon 4.4); antacid × rosuvastatin dài hạn → mức 2 (nhãn FDA Crestor mục 7) — 2026-12-19
+            r = pg.evaluate("""() => { const P0 = {...JSON.parse(JSON.stringify(curP())), conds: [], condNote: '', visits: [], job: '', birthYear: new Date().getFullYear() - 80}, V = JSON.parse(JSON.stringify(curV()));
+                const L = (id, kg, meds) => { const P = {...P0, weight: kg, meds: meds || []}, v = {...V, hpi: '', dx: {}, orders: [], vitals: {pulse: 72, weight: kg}, mental: {sx: [], hist: [], excl: []}, rx: [{id: 'z0', drugId: id, s: 1, tr: 0, c: 1, t: 0, days: 7}]}; P.visits = [v];
+                  return checkAll(P, v).items.filter(i => /cân nặng thấp$/.test(i.title) || /rosuvastatin/.test(i.m) && /Antacid/.test(i.m)).map(i => i.lv).join(); };
+                return [L('riva3', 46), L('riva15', 46), L('riva3', 55), L('done5n', 46), L('almg', 60, [{id: 'm1', drugId: 'rosu10', dose: '', note: ''}]), L('almg', 60, [{id: 'm1', drugId: 'ator20', dose: '', note: ''}])]; }""")
+            assert r == ['2', '2', '', '', '2', ''], r
+
             # Khám lâm sàng theo cơ quan (bác sĩ đặt 2026-11-12)
             r = pg.evaluate("""() => { const v = curV(), s0 = S.view.step, e0 = JSON.stringify(v.examSys || {}); v.examSys = {};
               go({name: 'visit', pid: S.view.pid, vid: v.id, step: 1}); const sel = document.querySelector('select.howpick[data-for="v.examSys.cv"]');
@@ -2424,6 +2445,190 @@ def main():
             assert r['lpv'] == [3, 3, 3, 3, 3, 2, 3] and r['drv'], r
             assert r['hbvTaf'] == [3, 0, 2, 3] and r['hbvCort'] == [True, False] and r['khongO'], r
             assert r['code'] == ['TAF', 'TDF', 'EFV+TDF+3TC', '3TC+AZT', '', '', ''] and r['chan'] == 0, r
+
+            # 7z2. Tiền sử viêm gan B mạn / viêm gan C → tự chọn glucose, siêu âm ổ bụng, FibroScan, nội soi dạ dày, triglycerid, HDL, LDL, cholesterol, AFP (bác sĩ đặt 2026-12-18)
+            r = pg.evaluate("""() => {
+              const base = {id: 'hep', name: 'Thử viêm gan', sex: 'Nam', birthYear: 1980, conds: [], condNote: '', allergies: [], meds: [], risk: {}, visits: []};
+              const run = (o, kind, pre) => { const p = {...base, ...o, visits: []}; if(o.oldIcd) p.visits.push({id: 'o1', date: '2025-01-01', kind: 'clinic', dx: {icd: o.oldIcd}, orders: []});
+                const v = newVisitObj(p, kind || 'clinic'); (pre || []).forEach(k => v.orders.push({id: 'x' + k, key: k, value: ''})); p.visits.push(v); const n = autoHepOrders(p, v);
+                return [n, v.orders.map(o => o.key).sort().join(), autoHepOrders(p, v)]; };
+              const want = [...HEP_LABS].sort().join();
+              return {
+                tich: [run({conds: ['hcv']}), run({conds: ['hbv']}), run({conds: ['hbv', 'hcv']})], cu: run({conds: ['hcv']}, 'old')[0], trung: run({conds: ['hbv']}, 'clinic', ['glu', 'afp'])[0],
+                note: ['Viêm gan C đã điều trị khỏi 2020', 'Viêm gan virus C mạn', 'HCV', 'Không viêm gan C', 'Anti-HCV âm tính', 'Xét nghiệm viêm gan C năm 2023',
+                       'Viêm gan B mạn', 'Viêm gan virus B', 'Đã tiêm vắc xin viêm gan B', 'Không viêm gan B', 'HBsAg âm tính', 'Viêm gan B cấp'].map(t => run({condNote: t})[0]),
+                icd: ['B18.2 – Viêm gan virus C mạn', 'B18.1 – Viêm gan virus B mạn'].map(c => run({oldIcd: c})[0]), khong: run({})[0], want,
+                afp: LABS.some(x => x[1] === 'afp'), why: hepHistory({...base, conds: ['hbv', 'hcv']}, null).join()};
+            }""")
+            assert [t[0] for t in r['tich']] == [11, 18, 17] and all(k in r['tich'][2][1].split(',') for k in r['want'].split(',') + ['hbeag', 'hbvdna', 'pt', 'bili_tp', 'alb', 'ctm']) and all(t[2] == 0 for t in r['tich']) and 'antihcv' in r['tich'][1][1] and 'antihbs' in r['tich'][0][1] and r['afp'] and 'fibroscan' in r['want'] and 'ns_dd' in r['want'] and r['why'] == 'viêm gan B,viêm gan C', r
+            assert r['cu'] == 0 and r['trung'] == 16 and r['icd'] == [11, 18] and r['khong'] == 0, r
+            assert r['note'] == [11, 11, 11, 0, 0, 0, 18, 18, 0, 0, 0, 0], r
+
+            # 7z3. Sàng lọc viêm gan B → tự chọn HBsAg, anti-HBs; HBsAg (+) → gợi ý chuyển tuyến (bác sĩ đặt 2026-12-18)
+            r = pg.evaluate("""() => {
+              const Y = new Date().getFullYear(), base = {id: 'scr', name: 'Thử sàng lọc', sex: 'Nam', birthYear: 2005, dob: '', conds: [], condNote: '', famNote: '', allergies: [], meds: [], risk: {}, visits: []};
+              const run = (o, prev) => { const p = {...base, ...o, visits: []}; if(prev) p.visits.push({id: 'o1', date: '2025-01-01', kind: 'clinic', dx: {}, orders: prev});
+                const v = newVisitObj(p, 'clinic'); p.visits.push(v); const n = autoHbvScreen(p, v); return n + ':' + v.orders.map(o => o.key).filter(k => /hbsag|antihbs/.test(k)).join('+'); };
+              const ref = val => { const p = {...base}, v = newVisitObj(p, 'clinic'); v.orders.push({id: 'h', key: 'hbsag', value: val}); return hbsagReferReasons(p, v).length; };
+              return {
+                tre: run({}), gia: run({birthYear: 1990}), dob: run({birthYear: null, dob: '2002-12-31'}), dob2: run({birthYear: null, dob: '2003-01-01'}),
+                ly: [{conds: ['hiv']}, {conds: ['hcv']}, {condNote: 'Viêm gan A năm 2010'}, {condNote: 'Chạy thận nhân tạo 3 lần/tuần'}, {condNote: 'Truyền máu năm 2015'}, {condNote: 'Ung thư vú đã mổ'}, {famNote: 'Mẹ viêm gan B'}].map(o => run(o)),
+                khong: [{condNote: 'Không truyền máu'}, {condNote: 'Đã tiêm vắc xin viêm gan A'}, {famNote: 'Không ai viêm gan B'}, {conds: ['hbv']}, {birthYear: 1990, conds: ['hbv']}].map(o => run(o)),
+                daCo: run({birthYear: 1980}, [{id: 'x', key: 'hbsag', value: 'Âm tính'}]),
+                why: hbvScreenWhy({...base, birthYear: 1970, conds: ['hiv'], condNote: 'Truyền máu 2001'}, null).join('|'),
+                anti: LABS.some(x => x[1] === 'antihbs'),
+                ref: ['Dương tính', '(+)', '+', 'Positive', 'Âm tính', '(-)', 'Negative', '0,3'].map(ref)};
+            }""")
+            assert r['tre'] == '0:' and r['gia'] == '2:hbsag+antihbs' and r['dob'] == '2:hbsag+antihbs' and r['dob2'] == '0:', r
+            assert all(x == '2:hbsag+antihbs' for x in r['ly']) and all(x == '0:' for x in r['khong']) and r['daCo'] == '1:antihbs', r
+            assert r['why'] == 'HIV|sinh năm 1970 (trước 2003)|truyền máu' and r['anti'] and r['ref'] == [1, 1, 1, 1, 0, 0, 0, 0], r
+            pg.evaluate("""() => { const p = S.patients.find(x => x.id === 'p_demoA'); go({name: 'patient', pid: p.id, tab: 'visits'}); }""")
+            r = pg.evaluate("""() => { const p = curP(), v = newVisitObj(p, 'clinic'); p.visits.push(v); v.orders.push({id: 'hb', key: 'hbsag', value: ''}); v.dx = v.dx || {};
+              v.orders[v.orders.length - 1].value = 'Dương tính'; autoRefer(v, p); const a = v.dx.disp; v.orders[v.orders.length - 1].value = 'Âm tính'; autoRefer(v, p); const b = v.dx.disp;
+              p.visits = p.visits.filter(x => x !== v); return [a, b || '']; }""")
+            assert r[0] == 'refer' and r[1] != 'refer', r
+            r = pg.evaluate("""async () => { const p = curP(), v = newVisitObj(p, 'clinic'); p.visits.push(v); v.orders.push({id: 'b1', key: 'hbsag', value: 'Dương tính'});
+              go({name: 'visit', pid: p.id, vid: v.id, step: 3}); await new Promise(r => setTimeout(r, 300));
+              const k = [...document.querySelectorAll('[data-live="hbvVaxNote"]')].some(e => /anti-HBc IgM\/IgG/.test(e.textContent));
+              p.visits = p.visits.filter(x => x !== v); go({name: 'patient', pid: p.id, tab: 'visits'}); return [k, LABS.some(x => x[1] === 'antihbc_igm') && LABS.some(x => x[1] === 'antihbc_igg')]; }""")
+            assert r == [True, True], r
+            r = pg.evaluate("""() => { const base = {id: 'k', sex: 'Nam', birthYear: 1980, conds: [], condNote: '', visits: []};
+              const R = (o, prev, icd) => { const p = {...base, ...o, visits: []}; if(prev) p.visits.push({id: 'o', date: '2025-01-01', dx: {icd: prev.icd || ''}, orders: prev.orders || []});
+                const v = {id: 'v', date: todayISO(), dx: {icd: icd || ''}, orders: [{key: 'hbsag', value: 'Dương tính'}]}; p.visits.push(v); return hbsagReferReasons(p, v).length; };
+              return [R({}), R({conds: ['hbv']}), R({condNote: 'Viêm gan B mạn 10 năm'}), R({}, {icd: 'B18.1 – Viêm gan virus B mạn'}), R({}, {orders: [{key: 'hbsag', value: '(+)'}]}),
+                      R({conds: ['hbv']}, null, 'B18.1 – Viêm gan virus B mạn'), R({}, {orders: [{key: 'hbsag', value: 'Âm tính'}]}), R({condNote: 'Đã tiêm vắc xin viêm gan B'})]; }""")
+            assert r == [1, 0, 0, 0, 0, 1, 1, 1], r
+
+            # 7z4. Anti-HBs < 10 + HBsAg âm tính → lưu ý tiêm vắc xin viêm gan B (bác sĩ đặt 2026-12-18)
+            r = pg.evaluate("""() => {
+              const T = (hb, ab, prevHb) => { const p = {id: 'vx', sex: 'Nam', birthYear: 1990, conds: [], visits: []}; if(prevHb) p.visits.push({id: 'o', date: '2025-01-01', orders: [{key: 'hbsag', value: prevHb}]});
+                const v = {id: 'v', date: todayISO(), orders: []}; if(hb != null) v.orders.push({key: 'hbsag', value: hb}); if(ab != null) v.orders.push({key: 'antihbs', value: ab}); p.visits.push(v); return hbvVaxNote(p, v) ? 1 : 0; };
+              return [T('Âm tính', 3), T('Âm tính', '< 2'), T('(-)', 9.9), T('Âm tính', 10), T('Âm tính', 150), T('Dương tính', 3), T(null, 3), T('Âm tính', null), T(null, 5, 'Âm tính'), T('Negative', '<10')]; }""")
+            assert r == [1, 1, 1, 0, 0, 0, 0, 0, 1, 1], r
+            pg.evaluate("go({name: 'patient', pid: 'p_demoA', tab: 'visits'})")
+            n = pg.evaluate("""async () => { const p = curP(), v = newVisitObj(p, 'clinic'); p.visits.push(v); v.orders.push({id: 'h1', key: 'hbsag', value: 'Âm tính'}, {id: 'h2', key: 'antihbs', value: 4});
+              go({name: 'visit', pid: p.id, vid: v.id, step: 2}); await new Promise(r => setTimeout(r, 300)); const k = [...document.querySelectorAll('[data-live="hbvVaxNote"]')].filter(e => /tiêm vắc xin viêm gan B/.test(e.textContent)).length;
+              p.visits = p.visits.filter(x => x !== v); go({name: 'patient', pid: p.id, tab: 'visits'}); return k; }""")
+            assert n == 1, n
+
+            # 7z5. Người ≥ 18 tuổi → lưu ý khuyến cáo sàng lọc HCV (bác sĩ đặt 2026-12-18)
+            r = pg.evaluate("""() => { const Y = new Date().getFullYear();
+              const N = (o, cur, prev) => { const p = {id: 'h', sex: 'Nữ', birthYear: Y - 30, dob: '', conds: [], condNote: '', visits: [], ...o}; if(prev) p.visits.push({id: 'o', date: '2024-01-01', orders: [{key: 'antihcv', value: prev}]});
+                const v = {id: 'v', date: todayISO(), dx: {}, orders: cur ? [{key: 'antihcv', value: ''}] : []}; p.visits.push(v); return hcvScreenNote(p, v) ? 1 : 0; };
+              return [N({}), N({birthYear: Y - 17}), N({birthYear: Y - 18}), N({conds: ['hcv']}), N({}, true), N({}, false, 'Âm tính'), N({birthYear: null})]; }""")
+            assert r == [1, 0, 1, 0, 0, 0, 0], r
+
+            # 7z6. Anti-HCV (+) mới phát hiện → chuyển tuyến + lưu ý HCV-RNA (bác sĩ đặt 2026-12-18)
+            r = pg.evaluate("""() => { const base = {id: 'c', sex: 'Nam', birthYear: 1980, conds: [], condNote: '', visits: []};
+              const R = (o, val, prev) => { const p = {...base, ...o, visits: []}; if(prev) p.visits.push({id: 'o', date: '2025-01-01', dx: {icd: prev.icd || ''}, orders: prev.orders || []});
+                const v = {id: 'v', date: todayISO(), dx: {}, orders: [{key: 'antihcv', value: val}]}; p.visits.push(v); return hcvReferReasons(p, v).length; };
+              return {r: [R({}, 'Dương tính'), R({}, '(+)'), R({}, 'Âm tính'), R({conds: ['hcv']}, 'Dương tính'), R({condNote: 'Viêm gan C đã điều trị'}, 'Dương tính'),
+                          R({}, 'Dương tính', {orders: [{key: 'antihcv', value: 'Dương tính'}]}), R({}, 'Dương tính', {icd: 'B18.2 – Viêm gan virus C mạn'}), R({}, '')],
+                      lab: LABS.some(x => x[1] === 'hcvrna')}; }""")
+            assert r['r'] == [1, 1, 0, 0, 0, 0, 0, 0] and r['lab'], r
+            pg.evaluate("go({name: 'patient', pid: 'p_demoA', tab: 'visits'})")
+            r = pg.evaluate("""async () => { const p = curP(), v = newVisitObj(p, 'clinic'); p.visits.push(v); v.orders.push({id: 'c1', key: 'antihcv', value: 'Dương tính'}); autoRefer(v, p);
+              go({name: 'visit', pid: p.id, vid: v.id, step: 2}); await new Promise(r => setTimeout(r, 300));
+              const k = [...document.querySelectorAll('[data-live="hbvVaxNote"]')].some(e => /HCV-RNA để khẳng định/.test(e.textContent)), d = v.dx.disp;
+              p.visits = p.visits.filter(x => x !== v); go({name: 'patient', pid: p.id, tab: 'visits'}); return [d, k]; }""")
+            assert r == ['refer', True], r
+
+            # 7z7. Mẹ viêm gan C: < 18 tháng → HCV RNA lúc 6, 12 tháng; ≥ 18 tháng → anti-HCV, (+) → HCV RNA sau 3 tuổi (bác sĩ đặt 2026-12-18)
+            r = pg.evaluate("""() => { const d = n => { const x = new Date(); x.setMonth(x.getMonth() - n); x.setDate(x.getDate() - 2); return x.toISOString().slice(0, 10); }, Y = new Date().getFullYear();
+              const M = (o) => { const p = {id: 't', sex: 'Nam', dob: '', birthYear: null, conds: [], condNote: '', famNote: '', visits: [], ...o}; return hcvMotherNote(p, {date: todayISO()}).map(t => /< 18 tháng/.test(t) ? 'U' : 'O').join(''); };
+              return [M({dob: d(5), famNote: 'Mẹ viêm gan C'}), M({dob: d(17), famNote: 'Mẹ bị viêm gan virus C, bố khoẻ'}), M({dob: d(18), famNote: 'Mẹ HCV'}), M({dob: d(40), condNote: 'Mẹ nhiễm viêm gan C lúc mang thai'}),
+                      M({dob: d(5), famNote: 'Mẹ không viêm gan C'}), M({dob: d(5), famNote: 'Bố viêm gan C'}), M({dob: d(5)}), M({birthYear: Y - 1, famNote: 'Mẹ viêm gan C'}), M({birthYear: Y - 30, famNote: 'Mẹ viêm gan C'})]; }""")
+            assert r == ['U', 'U', 'O', 'O', '', '', '', 'UO', 'O'], r
+
+            # 7z8. Vàng da → tự chọn 11 cận lâm sàng; Child-Turcotte-Pugh; chống chỉ định ETV, TAF, TDF (bác sĩ đặt 2026-12-18)
+            r = pg.evaluate("""() => { const Y = new Date().getFullYear(), base = {id: 'j', sex: 'Nam', birthYear: 1980, dob: '', conds: [], condNote: '', meds: [], visits: []};
+              const J = (reason, hpi, kind) => { const p = {...base, visits: []}, v = newVisitObj(p, kind || 'clinic'); v.reason = reason; v.hpi = hpi; p.visits.push(v); const n = autoJaundiceOrders(p, v); return [n, autoJaundiceOrders(p, v)].join(); };
+              const C = (vals, asc, enc) => { const p = {...base, conds: ['hbv'], visits: []}, v = {id: 'v', date: todayISO(), dx: {}, orders: Object.entries(vals).map(([key, value]) => ({key, value})), ctp: {asc, enc}}; p.visits.push(v); const r = ctpScore(p, v); return r.pts + r.cls + (r.miss.length ? '-' + r.miss.length : ''); };
+              const D = o => hbvDrugCI({...base, conds: ['hbv'], ...o}, {date: todayISO(), vitals: o.vit || {}}).map(t => (t.match(/\\((ETV|TAF|TDF)\\)/) || [])[1]).join();
+              const d = n => { const x = new Date(); x.setMonth(x.getMonth() - n); return x.toISOString().slice(0, 10); };
+              return {
+                j: [J('Vàng da 3 ngày', ''), J('', 'Vàng da, vàng mắt, nước tiểu sẫm'), J('Đau bụng', 'Không vàng da'), J('Vàng da', '', 'old'), J('Sốt', '')],
+                labs: JAUNDICE_LABS.every(k => LABS.some(x => x[1] === k)),
+                c: [C({bili_tp: 20, alb: 40, inr: 1.1}, '1', '1'), C({bili_tp: 40, alb: 30, inr: 2}, '2', '1'), C({bili_tp: 60, alb: 2.5, inr: 2.5}, '3', '3'), C({bili_tp: 20}, '1', '')],
+                ci: [D({dob: d(18), condNote: 'Viêm gan B đang điều trị ETV'}), D({birthYear: Y - 3, condNote: 'Viêm gan B đang điều trị ETV'}), D({birthYear: Y - 5, condNote: 'Viêm gan B đang điều trị TAF'}),
+                     D({birthYear: Y - 10, condNote: 'Viêm gan B đang điều trị TAF', vit: {weight: 22}}), D({birthYear: Y - 10, condNote: 'Viêm gan B đang điều trị TAF', vit: {weight: 30}}),
+                     D({conds: ['hbv', 'osteoporosis'], condNote: 'Viêm gan B đang điều trị TDF'}), D({conds: ['hbv', 'ckd'], meds: [{id: 'm', text: 'Tenofovir disoproxil 300 mg'}]}), D({condNote: 'Viêm gan B đang điều trị TDF'}),
+                     hbvDrugCI({...base, conds: [], dob: d(10), condNote: 'Đang dùng ETV'}, {date: todayISO()}).length]};
+            }""")
+            assert r['j'] == ['11,0', '11,0', '0,0', '0,0', '0,0'] and r['labs'], r
+            assert r['c'] == ['5A', '9B', '15C', '2-3'], r
+            assert r['ci'] == ['ETV', '', 'TAF', 'TAF', '', 'TDF', 'TDF', '', 0], r
+            pg.evaluate("go({name: 'patient', pid: 'p_demoA', tab: 'visits'})")
+            r = pg.evaluate("""async () => { const p = curP(), c0 = [...p.conds], n0 = p.condNote; p.conds = c0.concat('hbv', 'ckd'); p.condNote = 'Viêm gan B đang điều trị TDF';
+              const v = newVisitObj(p, 'clinic'); p.visits.push(v); go({name: 'visit', pid: p.id, vid: v.id, step: 2}); await new Promise(r => setTimeout(r, 300));
+              const out = [!!document.querySelector('[data-live="ctp"] table'), /Chống chỉ định tenofovir disoproxil/.test((document.querySelector('[data-live="hbvDrugCI"]') || {}).textContent || ''),
+                checkAll(p, v).items.some(i => i.kind === 'Chống chỉ định' && /TDF/.test(i.m))];
+              p.visits = p.visits.filter(x => x !== v); p.conds = c0; p.condNote = n0; go({name: 'patient', pid: p.id, tab: 'visits'}); return out; }""")
+            assert r == [True, True, True], r
+
+            # 7z9. Xơ gan + viêm gan B → cảnh báo bắt buộc điều trị, ưu tiên TDF/ETV (bác sĩ đặt 2026-12-18)
+            r = pg.evaluate("""() => { const base = {id: 'x', sex: 'Nam', birthYear: 1970, conds: [], condNote: '', meds: [], visits: []};
+              const X = (o, icd) => { const p = {...base, ...o, visits: []}, v = {id: 'v', date: todayISO(), dx: {icd: icd || ''}, orders: [], rx: []}; p.visits.push(v); return hbvCirrhosisWarn(p, v).length; };
+              return [X({condNote: 'Xơ gan, viêm gan B'}), X({conds: ['hbv'], condNote: 'Xơ gan Child A'}), X({conds: ['hbv']}, 'K74.6 – Xơ gan, khác và không đặc hiệu'),
+                      X({condNote: 'Xơ gan do rượu'}), X({conds: ['hbv'], condNote: 'Không xơ gan'}), X({conds: ['hbv']}),
+                      checkAll({...base, conds: ['hbv'], condNote: 'Xơ gan'}, {id: 'v', date: todayISO(), dx: {}, orders: [], rx: [], vitals: {}, mental: {sx: []}}).items.some(i => /bắt buộc điều trị viêm gan B/.test(i.m)) ? 1 : 0]; }""")
+            assert r == [1, 1, 1, 0, 0, 0, 0], r   # chỉ hiện dải cảnh báo bước 2, 3 — không vào khung cảnh báo đơn thuốc
+
+            # 7z10. Lao đang điều trị + viêm gan C chưa / đang điều trị → lưu ý điều trị lao trước (bác sĩ đặt 2026-12-18)
+            r = pg.evaluate("""() => { const base = {id: 't', sex: 'Nam', birthYear: 1975, conds: [], condNote: '', meds: [], visits: []};
+              const T = o => { const p = {...base, ...o, visits: []}, v = {id: 'v', date: todayISO(), dx: {}, orders: []}; p.visits.push(v); return tbHcvNote(p, v) ? 1 : 0; };
+              return [T({condNote: 'Lao phổi đang điều trị tháng thứ 2. Viêm gan C chưa điều trị'}), T({conds: ['hcv'], condNote: 'Lao hạch, đang dùng thuốc lao'}),
+                      T({conds: ['hcv'], meds: [{id: 'm', text: 'RHZE 4 viên/ngày'}]}), T({conds: ['hcv'], condNote: 'Lao phổi đã điều trị xong 2019'}),
+                      T({conds: ['hcv'], condNote: 'Lao động chân tay, đang dùng thuốc huyết áp'}), T({conds: ['hcv'], condNote: 'Không lao, đang điều trị tăng huyết áp'}),
+                      T({conds: ['hcv'], condNote: 'Lao phổi đang điều trị. Viêm gan C đã điều trị khỏi 2021'}), T({condNote: 'Lao phổi đang điều trị'})]; }""")
+            assert r == [1, 1, 1, 0, 0, 0, 0, 0], r
+
+            # 7z11. Mang thai + viêm gan C → cảnh báo ribavirin chống chỉ định, cho con bú (bác sĩ đặt 2026-12-18)
+            r = pg.evaluate("""() => { const base = {id: 'pg', sex: 'Nữ', birthYear: 1995, conds: [], condNote: '', meds: [], visits: []};
+              const P = o => { const p = {...base, ...o, visits: []}, v = {id: 'v', date: todayISO(), dx: {}, orders: []}; p.visits.push(v); return hcvPregWarn(p, v).length; };
+              return [P({conds: ['pregnant', 'hcv']}), P({condNote: 'Mang thai 20 tuần, viêm gan C'}), P({conds: ['hcv'], condNote: 'Không mang thai'}), P({conds: ['pregnant']}), P({conds: ['hcv']})]; }""")
+            assert r == [1, 1, 0, 0, 0], r
+
+            # 7z12. Chặn corticoid toàn thân khi tiền sử viêm gan B, C (bác sĩ đặt 2026-12-18)
+            r = pg.evaluate("""() => { const base = {id: 'co', sex: 'Nam', birthYear: 1970, conds: [], condNote: '', meds: [], allergies: [], visits: []}, v = {id: 'v', date: todayISO(), dx: {}, vitals: {}, mental: {sx: []}, orders: [], rx: []};
+              const B = (o, d) => drugBlockReasons({...base, ...o}, v, d).filter(x => /^corticoid/.test(x)).length, m = drugById('methyl16');
+              return [B({conds: ['hbv']}, m), B({conds: ['hcv']}, m), B({condNote: 'Viêm gan B mạn'}, m), B({}, m), B({condNote: 'Đã tiêm vắc xin viêm gan B'}, m),
+                      B({conds: ['hbv']}, {n: 'Budesonid 200 mcg (hít)', hc: 'budesonid', tags: ['corticoid']}), B({conds: ['hcv']}, {n: 'Dexamethason 0,5 mg', hc: 'dexamethason', tags: []}),
+                      B({conds: ['hbv']}, drugById(S.drugs.find(d => norm(d.hc).startsWith('paracetamol')).id))]; }""")
+            assert r == [1, 1, 1, 0, 0, 0, 1, 0], r
+
+            # 7z13. Entecavir 0,5 mg (bác sĩ thêm 2026-12-18): có trong danh mục, 2 lựa chọn cách dùng, chặn khi mang thai, liều theo thận
+            r = pg.evaluate("""() => { const d = drugById('etv05'), base = {id: 'e', sex: 'Nữ', birthYear: 1990, conds: [], condNote: '', meds: [], allergies: [], visits: []}, v = {id: 'v', date: todayISO(), dx: {}, vitals: {}, mental: {sx: []}, orders: [], rx: []};
+              const B = o => drugBlockReasons({...base, ...o}, v, d).filter(x => /^entecavir/.test(x)).length;
+              const R = eg => (drugChecks(d, {...ctxOf(base, null), egfr: eg, renal: {egfr: eg}}).find(x => x.kind === 'Chức năng thận') || {m: ''}).m;
+              return [!!d && S.drugs.some(x => x.id === 'etv05'), d.howOpts.length === 1 && d.howOpts[0] === 'Uống 1 viên lúc đói trước ăn trưa 2h' && d.how === '', /2 giờ trước bữa kế tiếp/.test(d.dnote) && /0,05 mg\/ngày\* hoặc 0,5 mg mỗi 7 ngày/.test(d.dnote),
+                      B({conds: ['pregnant']}), B({condNote: 'Đang mang thai 12 tuần'}), B({}), B({condNote: 'Không mang thai'}),
+                      /30 – < 50/.test(R(45)), /10 – < 30/.test(R(20)), /< 10/.test(R(8)), R(70) === '']; }""")
+            assert r == [True, True, True, 1, 1, 0, 0, True, True, True, True], r
+
+            # 7z14. TDF 300 mg (bác sĩ thêm 2026-12-18): chặn < 12 tuổi / < 25 kg, chặn kê cùng thuốc kháng virus herpes / adefovir; đang dùng TDF → tự chọn cận lâm sàng
+            r = pg.evaluate("""() => { const Y = new Date().getFullYear(), d = drugById('tdf300'), base = {id: 'td', sex: 'Nam', birthYear: Y - 40, dob: '', weight: 60, conds: [], condNote: '', meds: [], allergies: [], visits: []};
+              const V = rx => ({id: 'v', date: todayISO(), dx: {}, vitals: {}, mental: {sx: []}, orders: [], rx: (rx || []).map((id, i) => ({id: 'r' + i, drugId: id}))});
+              const B = (o, dr, rx) => drugBlockReasons({...base, ...o}, V(rx), dr).filter(x => /TDF/.test(x)).length;
+              const A = (o, hpi) => { const p = {...base, ...o, visits: []}, v = newVisitObj(p, 'clinic'); p.visits.push(v); const n = autoTdfOrders(p, v); v.hpi = hpi || ''; const m = autoTdfOrders(p, v); return [n, m].join(); };
+              return {
+                cat: !!d && S.drugs.some(x => x.id === 'tdf300') && d.howOpts[0] === 'Ngày uống 1 lần 1 viên trong bữa ăn, quên liều quá 12 giờ thì bỏ qua' && d.how === '' && /8 mg\/kg\/ngày/.test(d.dnote),
+                b: [B({}, d), B({birthYear: Y - 10}, d), B({weight: 22}, d), B({}, d, ['acic800']), B({}, drugById('acic800'), ['tdf300']), B({meds: [{id: 'm', text: 'Valaciclovir 500 mg'}]}, d),
+                    B({meds: [{id: 'm', text: 'TDF 300 mg'}]}, drugById('acic800')), B({}, drugById('acic800')),
+                    B({meds: [{id: 'm', text: 'TLD 1 viên/ngày'}]}, drugById('acic800')), B({meds: [{id: 'm', text: 'TLE'}]}, drugById('acic800')), B({meds: [{id: 'm', text: 'Vemlidy 25 mg'}]}, drugById('acic800'))],
+                a: [A({conds: ['hbv'], condNote: 'Viêm gan B đang điều trị TDF'}), A({conds: ['hbv'], condNote: 'Viêm gan B đang điều trị TDF'}, 'Đau bụng thượng vị 2 ngày'), A({conds: ['hbv'], meds: [{id: 'm', drugId: 'tdf300'}]}),
+                    A({conds: ['hbv'], condNote: 'Viêm gan B đang điều trị ETV'}), A({condNote: 'Đang dùng TDF'})],
+                labs: TDF_LABS.concat('amylase').every(k => LABS.some(x => x[1] === k))}; }""")
+            assert r['cat'] and r['labs'] and r['b'] == [0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0], r
+            assert r['a'][0] in ('13,0', '8,0') and r['a'][1].endswith(',1') and r['a'][3] == '0,0' and r['a'][4] == '0,0' and r['a'][2] != '0,0', r
+
+            # 7z15. TAF 25 mg (bác sĩ thêm 2026-12-18): danh mục, cách dùng, chặn < 6 tuổi / < 25 kg / eGFR < 15
+            r = pg.evaluate("""() => { const Y = new Date().getFullYear(), d = drugById('taf25'), base = {id: 'ta', sex: 'Nam', birthYear: Y - 40, dob: '', weight: 60, conds: [], condNote: '', meds: [], allergies: [], visits: []};
+              const v = {id: 'v', date: todayISO(), dx: {}, vitals: {}, mental: {sx: []}, orders: [], rx: []};
+              const B = (o, eg) => drugBlockReasons({...base, ...o}, v, d, eg == null ? undefined : {...ctxOf({...base, ...o}, v), egfr: eg}).filter(x => /^TAF/.test(x)).length;
+              return [!!d && S.drugs.some(x => x.id === 'taf25') && d.how === '' && d.howOpts[0] === 'Ngày dùng 1 viên sau ăn' && /Ít ảnh hưởng thận, xương/.test(d.dnote),
+                      B({}), B({birthYear: Y - 5}), B({weight: 20}), B({}, 10), B({}, 40), B({birthYear: Y - 8, weight: 26}), B({condNote: 'Suy thận mạn giai đoạn cuối, chạy thận nhân tạo 3 lần/tuần'}, 8), B({condNote: 'Không chạy thận'}, 8)]; }""")
+            assert r == [True, 0, 1, 1, 1, 0, 0, 0, 1], r
 
             # 8. Lỗi ghi file -> báo lỗi, giữ dữ liệu; ghi lại khi bấm thử lại
             pg.evaluate("""() => { window.__cw = FileSystemFileHandle.prototype.createWritable;

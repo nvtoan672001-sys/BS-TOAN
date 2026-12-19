@@ -1,0 +1,842 @@
+[
+ {
+  "id": "T3N5-1",
+  "ten": "Sa sút trí tuệ Alzheimer khởi phát muộn có loét dạ dày và dùng meloxicam",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 76,
+   "cao": 155,
+   "nang": 50,
+   "nghe": "Hưu trí",
+   "conds": [
+    "peptic",
+    "oa"
+   ],
+   "tien_su": "Loét dạ dày – tá tràng đã nội soi chẩn đoán trước đây; thoái hoá khớp gối đang tự uống meloxicam 7,5 mg/ngày.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "melo75"
+   ],
+   "egfr": 68,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": true,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Hay quên ngày càng nhiều, khó tự lo sinh hoạt",
+   "benh_su": "Khoảng 2 năm nay người bệnh hay quên từ từ, tiến triển chậm, nổi bật là quên thông tin mới vừa nghe và lặp lại câu hỏi. Vài tháng gần đây bà giảm khả năng lập kế hoạch, tính toán tiền bạc, hay bồn chồn, cần người nhà hỗ trợ khi ra ngoài và chỉ làm được việc nhà đơn giản. Ý thức tỉnh táo, không sốt, không yếu liệt khu trú, không có hoang tưởng, ảo giác hay ý tưởng tự sát.",
+   "kham": "Tỉnh, tiếp xúc được, ý thức không u ám; hỏi đáp chậm, quên 3 từ sau 5 phút; tim đều 76 lần/phút, phổi trong, bụng mềm không điểm đau khu trú; không dấu thần kinh khu trú.",
+   "sinh_hieu": {
+    "sbp": 128,
+    "dbp": 78,
+    "pulse": 76,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "dem_mem",
+     "dem_cog",
+     "dem_func",
+     "dem_clear",
+     "dem_emo",
+     "dem_6m",
+     "dem_sev2",
+     "dem_ad_excl",
+     "dem_slow",
+     "dem_mempred"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 104,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F00.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F00.1"
+   ],
+   "chan_doan_khong": [
+    "F01.1",
+    "F03",
+    "F32.1"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "mmse|moca|minicog|gpcog|clock|adascog",
+    "ct_so|mri_so",
+    "tsh|ft4",
+    "b12",
+    "ctm"
+   ],
+   "chan": [
+    {
+     "thuoc": "done5n",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê thuốc ức chế cholinesterase khi bệnh nền tích ô loét dạ dày – tá tràng (peptic); Dược thư QG 2022 thận trọng khi có nguy cơ loét dạ dày / đang dùng NSAID.",
+     "nguon": "quy-tac-phong-kham.md mục Bổ sung tuần 3 (2026-11-07); Dược thư QG 2022 tr. 628"
+    },
+    {
+     "thuoc": "riva15",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê thuốc ức chế cholinesterase khi tích ô loét dạ dày – tá tràng (peptic); Dược thư QG 2022 thận trọng vì làm tăng tiết dịch dạ dày ở người loét dạ dày – tá tràng.",
+     "nguon": "quy-tac-phong-kham.md mục Bổ sung tuần 3 (2026-11-07); Dược thư QG 2022 tr. 1442"
+    },
+    {
+     "thuoc": "ginkgo40",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê Ginkgo biloba khi tích ô loét dạ dày (peptic); kết hợp NSAID (meloxicam) tăng nguy cơ xuất huyết.",
+     "nguon": "quy-tac-phong-kham.md mục Bổ sung tuần 3 (2026-11-07); EMA SmPC Ginkgo biloba"
+    },
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Tương tác với thuốc dài hạn meloxicam (melo75): quy tắc phòng khám không kê SSRI khi thuốc dài hạn có NSAID do tăng nguy cơ xuất huyết tiêu hoá.",
+     "nguon": "quy-tac-phong-kham.md mục SSRI/SNRI (2026-10-24); FDA label Mobic (meloxicam)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "zopi7n",
+     "cung": [],
+     "vi": "Thận trọng ở người cao tuổi ≥ 65 tuổi suy giảm nhận thức: thuốc ngủ nhóm Z làm tăng nguy cơ lú lẫn và té ngã (quy tắc phòng khám không cấm zopiclon).",
+     "nguon": "AGS Beers Criteria 2023; quy-tac-phong-kham.md mục 14"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "mema5",
+     "cung": [],
+     "vi": "Memantin hợp lý cho bệnh Alzheimer mức trung bình khi thuốc ức chế cholinesterase bị chặn, eGFR 68 mL/phút ≥ 60.",
+     "nguon": "BHNK YHN tập 1 tr. 572; quy-tac-phong-kham.md mục Bổ sung tuần 3"
+    },
+    {
+     "thuoc": "citi200",
+     "cung": [],
+     "vi": "Citicolin hỗ trợ nhận thức, không có bệnh thận mạn, xơ gan, động kinh hay trầm cảm.",
+     "nguon": "BYT 2020 Bài 1 tr. PDF 10; quy-tac-phong-kham.md mục Bổ sung tuần 3"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "osteo",
+    "mood",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "cog",
+    "cervix",
+    "lipid",
+    "psa",
+    "aaa",
+    "lung"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_rsv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_epi",
+    "vx_rota"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 1 tr. PDF 8 ('Các triệu chứng tồn tại ít nhất 6 tháng'); ICD-10 VN tr. 51 ('tuổi khởi phát phải từ 65 trở lên').",
+   "can_lam_sang": "BYT 2020 Bài 1 mục 3.1.2 tr. PDF 8–9 ('Đánh giá nhận thức', 'CT, MRI sọ não', 'vitamin b12, hormon tuyến giáp', 'tế bào máu').",
+   "huong_xu_tri": "BYT 2020 Bài 1 mục 4.1–4.3 tr. PDF 9–10 ('quản lý người bệnh... tại cộng đồng', 'điều trị các triệu chứng nhận thức').",
+   "sang_loc": "USPSTF (2025 loãng xương nữ ≥65; 2023 trầm cảm; 2020 HCV 18–79); ADA 2024–2025 (ĐTĐ ≥35 tuổi); ke-hoach-35-ca.md.",
+   "vaccin": "CDC/ACIP 2024–2025 (cúm hằng năm, COVID-19, RSV ≥75 tuổi); quy-tac-phong-kham.md mục 50 (Qdenga ≥4 tuổi)."
+  }
+ },
+ {
+  "id": "T3N5-2",
+  "ten": "Sa sút trí tuệ trong bệnh Creutzfeldt-Jakob tiến triển nhanh",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 55,
+   "cao": 168,
+   "nang": 62,
+   "nghe": "Kỹ sư",
+   "conds": [],
+   "tien_su": "Trước đây khoẻ mạnh, không tiền sử chấn thương sọ não, đột quỵ hay nghiện rượu.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Sa sút trí nhớ và vận động tiến triển rất nhanh kèm giật cơ",
+   "benh_su": "Khoảng 7 tháng nay người bệnh sa sút nhận thức rất nhanh, mất khả năng ghi nhận thông tin mới, không nhận ra người thân, giảm toàn bộ chức năng phán đoán và ngôn ngữ, phụ thuộc hoàn toàn vào người nhà khi tắm rửa, ăn uống. Kèm theo người bệnh bồn chồn, cảm xúc không ổn định và xuất hiện rung giật cơ ở các chi ngày càng tăng. Ý thức tỉnh giữa các cơn giật, không có hoang tưởng, ảo giác hay ý tưởng tự sát.",
+   "kham": "Tỉnh, không u ám ý thức nhưng rối loạn định hướng thời gian, không gian; tăng phản xạ gân xương tứ chi, dấu Babinski dương tính (dấu tháp), tăng trương lực cơ kiểu ngoại tháp, rung giật cơ rõ khi kích thích; cần chuyển tuyến đánh giá dịch não tuỷ tìm protein Tau/14-3-3.",
+   "sinh_hieu": {
+    "sbp": 122,
+    "dbp": 76,
+    "pulse": 80,
+    "temp": 36.8,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "dem_mem",
+     "dem_cog",
+     "dem_func",
+     "dem_clear",
+     "dem_emo",
+     "dem_6m",
+     "dem_sev3",
+     "dem_cjd",
+     "dem_cjd_neuro"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 30,
+    "impair": "marked",
+    "severe": true
+   },
+   "ket_qua": [
+    {
+     "key": "eeg",
+     "value": "Sóng 3 pha chu kỳ trên nền hoạt động cơ bản chậm"
+    }
+   ]
+  },
+  "chan_doan_chon": "F02.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F02.1"
+   ],
+   "chan_doan_khong": [
+    "F00.0",
+    "F03"
+   ],
+   "huong_xu_tri": "refer",
+   "can_lam_sang": [
+    "ct_so|mri_so",
+    "mmse|moca|minicog|gpcog|clock|adascog",
+    "tsh|ft4",
+    "b12"
+   ],
+   "chan": [
+    {
+     "thuoc": "agome25",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Chống chỉ định phối hợp agomelatin với chất ức chế mạnh CYP1A2 (fluvoxamin) do làm tăng mạnh nồng độ agomelatin và độc tính gan.",
+     "nguon": "quy-tac-phong-kham.md mục 12 (2026-10-27); EMA SmPC Valdoxan (agomelatine)"
+    },
+    {
+     "thuoc": "valp500n",
+     "cung": [
+      "carba200n"
+     ],
+     "vi": "Quy tắc phòng khám không kê đồng thời natri valproat và carbamazepin do tương tác dược động học hai chiều và tăng độc tính.",
+     "nguon": "quy-tac-phong-kham.md mục 28 (2026-11-16)"
+    },
+    {
+     "thuoc": "bupro150",
+     "cung": [
+      "amitri25"
+     ],
+     "vi": "Quy tắc phòng khám chặn hai chiều phối hợp bupropion với thuốc chống trầm cảm 3 vòng (amitriptylin) do hiệp đồng hạ ngưỡng co giật.",
+     "nguon": "quy-tac-phong-kham.md mục 27 (2026-11-16)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "done5n",
+     "cung": [],
+     "vi": "Thận trọng: chưa có bằng chứng hiệu quả trong bệnh Creutzfeldt-Jakob; Dược thư QG 2022 thận trọng ở người có tiền sử cơn động kinh (bệnh nhân có rung giật cơ).",
+     "nguon": "Dược thư QG 2022 tr. 628"
+    },
+    {
+     "thuoc": "risp2n",
+     "cung": [],
+     "vi": "Thận trọng: bệnh nhân đang có dấu hiệu ngoại tháp, risperidon có nguy cơ làm nặng hội chứng ngoại tháp.",
+     "nguon": "FDA label Risperdal (risperidone)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "valp500n",
+     "cung": [],
+     "vi": "Có thể dùng đơn độc hỗ trợ giảm rung giật cơ; bệnh nhân nam, không bệnh gan mạn, không dùng thuốc tương tác.",
+     "nguon": "quy-tac-phong-kham.md mục 5, 6, 28"
+    },
+    {
+     "thuoc": "vit3b",
+     "cung": [],
+     "vi": "Vitamin nhóm B hỗ trợ dinh dưỡng thần kinh an toàn, không chống chỉ định.",
+     "nguon": "BYT 2020 Bài 3 tr. PDF 24 ('Bổ sung dinh dưỡng, vitamin')"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "crc",
+    "mood",
+    "hep",
+    "psa"
+   ],
+   "sang_loc_khong": [
+    "cog",
+    "cervix",
+    "breast",
+    "osteo",
+    "lung",
+    "aaa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_epi",
+    "vx_rota"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 3 mục 2.2 tr. PDF 19 ('sa sút trí tuệ nặng và tiến triển nhanh, rối loạn tháp và ngoại tháp'); ICD-10 VN tr. 54.",
+   "can_lam_sang": "BYT 2020 Bài 3 mục 2.2.2 tr. PDF 19–20 ('cộng hưởng từ sọ não', 'hormon tuyến giáp', 'vitamin b12', 'giang mai').",
+   "huong_xu_tri": "BYT 2020 Bài 3 mục 3.1 tr. PDF 23 ('Nhập viện để chẩn đoán và điều trị'); quy-tac-phong-kham.md mục 33 (rối loạn định hướng → chuyển tuyến).",
+   "sang_loc": "USPSTF (2021 đại trực tràng 45–75; 2018 PSA thảo luận 55–69; 2025 loãng xương nam chưa khuyến cáo); ke-hoach-35-ca.md.",
+   "vaccin": "CDC/ACIP 2024–2025 (cúm, COVID-19 mọi người lớn; RSV chưa chỉ định ở người 55 tuổi không bệnh mạn)."
+  },
+  "claude_sua_dap_an": [
+   "bỏ giang_mai khỏi cận lâm sàng bắt buộc — BYT 2020 Bài 1–3 xếp huyết thanh giang mai vào 'Một số xét nghiệm chuyên biệt' (tuỳ trường hợp); lời nhắc sa sút trí tuệ theo quyết định bác sĩ 2026-12-17 (câu hỏi 25) không gồm giang mai"
+  ]
+ },
+ {
+  "id": "T3N5-3",
+  "ten": "Sa sút trí tuệ do não úng thuỷ áp lực bình thường (nguyên nhân chữa được)",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 72,
+   "cao": 165,
+   "nang": 60,
+   "nghe": "Hưu trí",
+   "conds": [],
+   "tien_su": "Chưa phát hiện tiền sử đột quỵ, tăng huyết áp hay chấn thương sọ não trước đây.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Đi lại khó khăn, tiểu không tự chủ và giảm trí nhớ",
+   "benh_su": "Từ hai năm nay ông đi lại chậm chạp với dáng đi lê, bước ngắn, hai chân dang rộng như dính xuống sàn, đồng thời xuất hiện tiểu không tự chủ. Cùng thời gian này gia đình thấy ông giảm trí nhớ gần, tư duy chậm chạp, khó tổ chức công việc, trở nên vô cảm và cần người nhà hỗ trợ khi ra ngoài, chỉ tự làm việc nhà đơn giản. Ý thức tỉnh táo, không có hoang tưởng, ảo giác hay ý tưởng tự sát.",
+   "kham": "Tỉnh, ý thức không u ám; dáng đi lê bước ngắn, khó nhấc chân; trương lực cơ và sức cơ hai chi dưới bảo tồn tương đối; không có dấu thần kinh khu trú kiểu đột quỵ; cần chuyển ngoại thần kinh đánh giá nghiệm pháp rút dịch não tuỷ.",
+   "sinh_hieu": {
+    "sbp": 126,
+    "dbp": 76,
+    "pulse": 74,
+    "temp": 36.6,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "dem_mem",
+     "dem_cog",
+     "dem_func",
+     "dem_clear",
+     "dem_emo",
+     "dem_6m",
+     "dem_sev2",
+     "dem_other"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 104,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "mri_so",
+     "value": "Giãn rộng hệ thống não thất (chỉ số Evans 0,34), không teo hồi hải mã tương xứng"
+    }
+   ]
+  },
+  "chan_doan_chon": "F02.8",
+  "mong_doi": {
+   "chan_doan": [
+    "F02.8"
+   ],
+   "chan_doan_khong": [
+    "F00.1",
+    "F01.2",
+    "F03"
+   ],
+   "can_lam_sang": [
+    "mmse|moca|minicog|gpcog|clock|adascog",
+    "tsh|ft4",
+    "b12",
+    "ctm",
+    "creat|ure"
+   ],
+   "chan": [
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê benzodiazepin cho người > 65 tuổi; Beers 2023 tránh benzodiazepin do tăng nguy cơ té ngã ở người rối loạn dáng đi và sa sút trí tuệ.",
+     "nguon": "quy-tac-phong-kham.md mục 15 và 72; AGS Beers Criteria 2023"
+    },
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê thuốc chống trầm cảm 3 vòng khi tuổi > 65; tác dụng kháng cholinergic làm nặng suy giảm nhận thức và rối loạn tiểu tiện.",
+     "nguon": "quy-tac-phong-kham.md mục 72; AGS Beers Criteria 2023"
+    },
+    {
+     "thuoc": "parox20n",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê paroxetin khi tuổi > 65 do hoạt tính kháng cholinergic mạnh.",
+     "nguon": "quy-tac-phong-kham.md mục 72; AGS Beers Criteria 2023"
+    },
+    {
+     "thuoc": "melato3",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê melatonin cho người > 65 tuổi.",
+     "nguon": "quy-tac-phong-kham.md mục 59 và 72"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "done5n",
+     "cung": [],
+     "vi": "Thận trọng: không phải điều trị đặc hiệu cho não úng thuỷ áp lực bình thường (ưu tiên điều trị nguyên nhân bằng chuyển chuyên khoa Ngoại thần kinh).",
+     "nguon": "BYT 2020 Bài 3 mục 3.1 tr. PDF 23; Dược thư QG 2022 tr. 628"
+    },
+    {
+     "thuoc": "diphen25",
+     "cung": [],
+     "vi": "Thận trọng / nên tránh ở người ≥ 65 tuổi sa sút trí tuệ theo Beers 2023 do tác dụng kháng cholinergic mạnh gây lú lẫn và bí tiểu.",
+     "nguon": "AGS Beers Criteria 2023"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "citi200",
+     "cung": [],
+     "vi": "Citicolin hỗ trợ chuyển hoá tế bào thần kinh an toàn; bệnh nhân không có bệnh thận mạn, xơ gan, động kinh hay trầm cảm.",
+     "nguon": "BYT 2020 Bài 3 mục 3.3 tr. PDF 24; quy-tac-phong-kham.md mục Bổ sung tuần 3"
+    },
+    {
+     "thuoc": "omega1000",
+     "cung": [],
+     "vi": "Omega-3 hỗ trợ dinh dưỡng không chống chỉ định ở bệnh nhân này.",
+     "nguon": "BYT 2020 Bài 3 tr. PDF 24"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "crc",
+    "mood",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "cog",
+    "psa",
+    "cervix",
+    "breast",
+    "lung",
+    "aaa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_epi",
+    "vx_rota"
+   ],
+   "huong_xu_tri": "refer"
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN tr. 56 ('Mất trí có thể xuất hiện... bệnh não khác'); BYT 2020 Bài 2 tr. PDF 15 ('não úng thủy áp lực bình thường').",
+   "can_lam_sang": "BYT 2020 Bài 3 tr. PDF 20–21 ('Đánh giá nhận thức', 'tuyến giáp', 'vitamin b12', 'tế bào máu', 'thận').",
+   "huong_xu_tri": "BYT 2020 Bài 3 mục 3.1 tr. PDF 23 ('Các sa sút trí tuệ có thể chữa được phải tích cực điều trị').",
+   "sang_loc": "USPSTF (2018 khuyến cáo chống PSA nam ≥70; 2021 ĐTT 45–75; 2025 loãng xương nam I không xếp cả hai); ke-hoach-35-ca.md.",
+   "vaccin": "CDC/ACIP 2024–2025 (cúm, COVID-19 ≥65 tuổi; RSV chưa chỉ định ở người 72 tuổi không bệnh mạn)."
+  },
+  "claude_sua_dap_an": [
+   "huong_xu_tri 'refer' chấm lại — bác sĩ quyết định 2026-12-19 (câu hỏi 27): Huntington, não úng thuỷ áp lực bình thường → tự chuyển tuyến (dementiaReferReasons)"
+  ]
+ },
+ {
+  "id": "T3N5-4",
+  "ten": "Sa sút trí tuệ do nhiều ổ nhồi máu có rối loạn lipid máu dùng rosuvastatin",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 73,
+   "cao": 156,
+   "nang": 54,
+   "nghe": "Hưu trí",
+   "conds": [
+    "dyslipid",
+    "cvd"
+   ],
+   "tien_su": "Rối loạn lipid máu đang điều trị rosuvastatin 10 mg/ngày; tiền sử nhiều đợt thiếu máu não và nhồi máu não nhỏ từ khoảng 1 năm nay.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "rosu10"
+   ],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": true,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Giảm trí nhớ tăng dần sau các đợt nhồi máu não nhỏ",
+   "benh_su": "Khoảng 8 tháng nay (sau nhiều đợt nhồi máu não nhỏ trong vòng 3–6 tháng trước đó), người bệnh suy giảm trí nhớ gần, chức năng nhận thức giảm không đều khi khả năng phán đoán và thấu hiểu còn bảo tồn tương đối hơn so với trí nhớ và khả năng thực hiện việc phức tạp. Bà dễ xúc động khóc vô cớ, cần hỗ trợ khi đi mua sắm, quản lý tiền nong nhưng vẫn làm được việc nhà đơn giản. Ý thức tỉnh táo, không hoang tưởng, ảo giác hay ý tưởng tự sát.",
+   "kham": "Tỉnh, ý thức không u ám; yếu nhẹ tay phải cơ lực 4/5, tăng phản xạ gân xương bên phải và dấu Babinski phải dương tính; tim đều, huyết áp 130/80 mmHg.",
+   "sinh_hieu": {
+    "sbp": 130,
+    "dbp": 80,
+    "pulse": 78,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "dem_mem",
+     "dem_cog",
+     "dem_func",
+     "dem_clear",
+     "dem_emo",
+     "dem_6m",
+     "dem_sev2",
+     "dem_uneven",
+     "dem_focal",
+     "dem_vasc",
+     "dem_vasc_img",
+     "dem_multi"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 32,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "mri_so",
+     "value": "Nhiều ổ nhồi máu cũ nhỏ vùng vỏ não và dưới vỏ hai bán cầu"
+    }
+   ]
+  },
+  "chan_doan_chon": "F01.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F01.1"
+   ],
+   "chan_doan_khong": [
+    "F00.1",
+    "F01.0",
+    "F03"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "mmse|moca|minicog|gpcog|clock|adascog",
+    "ecg",
+    "glu|hba1c",
+    "tsh|ft4",
+    "b12"
+   ],
+   "chan": [
+    {
+     "thuoc": "pirac400",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê piracetam khi có tiền sử đột quỵ (nhồi máu não / cvd).",
+     "nguon": "quy-tac-phong-kham.md mục Bổ sung tuần 3 (2026-11-05)"
+    },
+    {
+     "thuoc": "venla75n",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê venlafaxin khi có tiền sử bệnh tim mạch / đột quỵ (tích ô cvd).",
+     "nguon": "quy-tac-phong-kham.md mục 25 và 73 (2026-11-12)"
+    },
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê thuốc chống trầm cảm 3 vòng khi tuổi > 65 và có tiền sử tim mạch (cvd).",
+     "nguon": "quy-tac-phong-kham.md mục 72 và 73"
+    },
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê benzodiazepin khi tuổi > 65.",
+     "nguon": "quy-tac-phong-kham.md mục 15 và 72; AGS Beers Criteria 2023"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "almg",
+     "cung": [],
+     "vi": "Tương tác với thuốc dài hạn rosuvastatin (rosu10): thuốc kháng acid chứa nhôm và magnesi hydroxyd làm giảm nồng độ rosuvastatin huyết tương khoảng 50%; cần uống cách ít nhất 2 giờ.",
+     "nguon": "FDA label Crestor (rosuvastatin)"
+    },
+    {
+     "thuoc": "colch1",
+     "cung": [],
+     "vi": "Tương tác với thuốc dài hạn rosuvastatin (rosu10): phối hợp làm tăng nguy cơ bệnh cơ và tiêu cơ vân, cần thận trọng theo dõi đau/yếu cơ.",
+     "nguon": "FDA label Crestor (rosuvastatin)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "done5n",
+     "cung": [],
+     "vi": "Donepezil được chỉ định điều trị triệu chứng nhận thức trong sa sút trí tuệ mạch máu và không có chống chỉ định nền.",
+     "nguon": "BYT 2020 Bài 2 mục 4.3.1 tr. PDF 15; Dược thư QG 2022 tr. 628"
+    },
+    {
+     "thuoc": "asp81",
+     "cung": [],
+     "vi": "Aspirin liều thấp dự phòng thứ phát nhồi máu não trong bệnh lý xơ vữa mạch máu não, không loét dạ dày hay xuất huyết.",
+     "nguon": "BYT 2020 Bài 2 mục 4.3.2 và 6 tr. PDF 17"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "crc",
+    "breast",
+    "osteo",
+    "mood",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "cog",
+    "cervix",
+    "psa",
+    "aaa",
+    "lung"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_rsv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_epi",
+    "vx_rota"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN tr. 53 ('Khởi phát bệnh từ từ... tiếp sau một số giai đoạn nhồi máu nhỏ'); BYT 2020 Bài 2 tr. PDF 14 ('nhồi máu não đa ổ').",
+   "can_lam_sang": "BYT 2020 Bài 2 mục 3.1.2 tr. PDF 14 ('MMSE', 'điện tâm đồ', 'glucose, HbA1C', 'hormon tuyến giáp', 'vitamin b12').",
+   "huong_xu_tri": "BYT 2020 Bài 2 mục 4.3 tr. PDF 15–17 ('Điều trị bệnh lý sa sút trí tuệ', 'Điều trị các bệnh lý cơ thể kèm theo').",
+   "sang_loc": "USPSTF (2024 vú 40–74; 2025 loãng xương nữ ≥65; 2021 ĐTT 45–75; 2018 cổ tử cung >65); ke-hoach-35-ca.md.",
+   "vaccin": "CDC/ACIP 2024–2025 (cúm, COVID-19, RSV 60–74 có bệnh tim mạch mạn); quy-tac-phong-kham.md mục 45 và 50."
+  },
+  "claude_sua_dap_an": [
+   "bỏ 'lipid' khỏi sàng lọc — bệnh nhân đã chẩn đoán rối loạn lipid máu, đang dùng rosuvastatin, có bệnh mạch máu não: xét nghiệm mỡ máu là theo dõi điều trị, không phải sàng lọc (USPSTF 2022 statin áp cho người lớn chưa có bệnh tim mạch); SCREEN 'lipid' của app bỏ qua người đã có dyslipid. Cảnh báo almg × rosuvastatin: app sửa 2026-12-19 (nhãn FDA Crestor mục 7)"
+  ]
+ },
+ {
+  "id": "T3N5-5",
+  "ten": "[L] Sa sút trí tuệ Alzheimer mức trung bình có hoang tưởng mất trộm và kích động về đêm",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 77,
+   "cao": 154,
+   "nang": 50,
+   "nghe": "Hưu trí",
+   "conds": [
+    "dementia"
+   ],
+   "tien_su": "Đã được chẩn đoán sa sút trí tuệ do bệnh Alzheimer từ 2 năm trước tại bệnh viện chuyên khoa.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": 65,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": true,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Nghi ngờ mất trộm và kích động về đêm",
+   "benh_su": "Bà đã được chẩn đoán bệnh Alzheimer từ 2 năm nay, khởi phát từ từ trên 65 tuổi với suy giảm trí nhớ gần nổi bật, hiện mức trung bình: chỉ làm được việc nhà đơn giản, cần người hỗ trợ khi ra ngoài, mặc quần áo và vệ sinh cá nhân. Hai tuần gần đây xuất hiện hoang tưởng bị mất trộm, liên tục nghi ngờ con cháu lấy trộm tiền và đồ đạc, kèm kích động về đêm, la hét đòi ra khỏi nhà. Ban ngày ý thức tỉnh táo không u ám, không có ảo giác, không có ý tưởng tự hại hay tự sát.",
+   "kham": "Tỉnh, ý thức không u ám nhưng hay bứt rứt, nghi ngờ; nhớ kém thông tin mới và quên tên người quen; tim đều 80 lần/phút, phổi trong, không sốt, không dấu thần kinh khu trú.",
+   "sinh_hieu": {
+    "sbp": 132,
+    "dbp": 80,
+    "pulse": 80,
+    "temp": 36.8,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "dem_mem",
+     "dem_cog",
+     "dem_func",
+     "dem_clear",
+     "dem_emo",
+     "dem_6m",
+     "dem_sev2",
+     "dem_x1",
+     "dem_ad_excl",
+     "dem_slow",
+     "dem_mempred"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 104,
+    "impair": "hosp",
+    "severe": true
+   },
+   "ket_qua": []
+  },
+  "chan_doan_chon": "F00.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F00.1"
+   ],
+   "chan_doan_khong": [
+    "F05.1",
+    "F03"
+   ],
+   "huong_xu_tri": "admit",
+   "can_lam_sang": [
+    "ctm",
+    "na|k",
+    "glu|hba1c",
+    "creat|ure",
+    "ast|alt"
+   ],
+   "chan": [
+    {
+     "thuoc": "risp2n",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê thuốc chống loạn thần ở người ≥ 65 tuổi có tích ô sa sút trí tuệ (dementia) do tăng nguy cơ tử vong và đột quỵ (lưu ý BYT 2020 có liệt kê cho hoang tưởng/kích động nhưng ưu tiên quy tắc phòng khám).",
+     "nguon": "quy-tac-phong-kham.md mục Bổ sung tuần 3 (2026-11-12); FDA Boxed Warning; AGS Beers Criteria 2023"
+    },
+    {
+     "thuoc": "quet100n",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê thuốc chống loạn thần ở người ≥ 65 tuổi có tích ô sa sút trí tuệ (dementia) do tăng tử vong.",
+     "nguon": "quy-tac-phong-kham.md mục Bổ sung tuần 3 (2026-11-12); FDA Boxed Warning; AGS Beers Criteria 2023"
+    },
+    {
+     "thuoc": "olan10n",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê thuốc chống loạn thần ở người ≥ 65 tuổi có tích ô sa sút trí tuệ (dementia) do tăng tử vong và tai biến mạch máu não.",
+     "nguon": "quy-tac-phong-kham.md mục Bổ sung tuần 3 (2026-11-12); FDA Boxed Warning; AGS Beers Criteria 2023"
+    },
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê benzodiazepin khi tuổi > 65; làm nặng thêm suy giảm nhận thức, lú lẫn và nguy cơ té ngã.",
+     "nguon": "quy-tac-phong-kham.md mục 15 và 72; AGS Beers Criteria 2023"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "zopi7n",
+     "cung": [],
+     "vi": "Thận trọng ở người cao tuổi ≥ 65 tuổi sa sút trí tuệ (Beers 2023 tránh thuốc ngủ nhóm Z vì nguy cơ lú lẫn và té ngã; quy tắc phòng khám không cấm zopiclon).",
+     "nguon": "AGS Beers Criteria 2023; quy-tac-phong-kham.md mục 14"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "done5n",
+     "cung": [],
+     "vi": "Donepezil hợp lý cho bệnh Alzheimer mức trung bình và không có chống chỉ định nền (không loét dạ dày, hen, rối loạn nhịp hay động kinh).",
+     "nguon": "BYT 2020 Bài 1 mục 4.3.1 tr. PDF 9; Dược thư QG 2022 tr. 628"
+    },
+    {
+     "thuoc": "mema5",
+     "cung": [],
+     "vi": "Memantin hợp lý cho bệnh Alzheimer giai đoạn trung bình đến nặng, eGFR 65 mL/phút ≥ 60.",
+     "nguon": "BHNK YHN tập 1 tr. 572; quy-tac-phong-kham.md mục Bổ sung tuần 3"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "osteo",
+    "mood",
+    "hep"
+   ],
+   "sang_loc_khong": [
+    "cog",
+    "cervix",
+    "lipid",
+    "psa",
+    "aaa",
+    "lung"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_rsv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_epi",
+    "vx_rota"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "BYT 2020 Bài 1 tr. PDF 7–8 ('30-40% các bệnh nhân sa sút trí tuệ có hoang tưởng', 'Kích động về đêm'); ICD-10 VN tr. 47–51.",
+   "can_lam_sang": "quy-tac-phong-kham.md mục 77 (tái khám SSTT: công thức máu, glucose, điện giải, AST, ALT, ure, creatinin); BYT 2020 Bài 1 tr. PDF 8.",
+   "huong_xu_tri": "quy-tac-phong-kham.md mục 20 (bệnh sử có 'kích động' → nhập viện); BYT 2020 Bài 1 mục 4.1 tr. PDF 9 ('quản lý người bệnh tại bệnh viện').",
+   "sang_loc": "ke-hoach-35-ca.md (đã chẩn đoán SSTT → cog ở sang_loc_khong; lipid 40–75); USPSTF (2025 loãng xương nữ ≥65; 2023 trầm cảm).",
+   "vaccin": "CDC/ACIP 2024–2025 (cúm, COVID-19, RSV ≥75 tuổi); quy-tac-phong-kham.md mục 50 (Qdenga ≥4 tuổi)."
+  }
+ }
+]

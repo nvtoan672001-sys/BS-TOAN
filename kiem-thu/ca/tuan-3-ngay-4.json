@@ -1,0 +1,870 @@
+[
+ {
+  "id": "T3N4-1",
+  "ten": "Sa sút trí tuệ Alzheimer khởi phát muộn mức nặng, bệnh thận mạn eGFR 42",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 81,
+   "cao": 164,
+   "nang": 58,
+   "nghe": "Nghỉ hưu",
+   "conds": [
+    "ckd"
+   ],
+   "tien_su": "Bệnh thận mạn giai đoạn 3b (eGFR 42 mL/phút/1,73m²), chưa lọc máu; chưa từng chẩn đoán sa sút trí tuệ trước đây.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [],
+   "egfr": 42,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Hay quên nặng dần, không nhận ra người thân, phụ thuộc hoàn toàn sinh hoạt",
+   "benh_su": "Gia đình đưa đến khám vì suy giảm trí nhớ khởi phát từ từ từ lúc 78 tuổi và tiến triển chậm dần trong 3 năm nay, ban đầu hay quên chuyện mới rồi nặng dần. Hiện tại bệnh nhân ý thức tỉnh táo nhưng mất hoàn toàn khả năng ghi nhớ thông tin mới, không nhận ra con cháu, nhầm lẫn thời gian và không gian, nói câu rời rạc khó hiểu ý. Ông trở nên vô cảm, ít biểu lộ cảm xúc và phụ thuộc hoàn toàn vào người nhà khi tắm rửa, ăn uống và đi vệ sinh. Không có tiền sử đột quỵ, chấn thương sọ não hay lạm dụng rượu.",
+   "kham": "Tỉnh táo, tiếp xúc chậm, hỏi đáp khó khăn; tim đều 74 lần/phút, phổi trong, không dấu thần kinh khu trú, không phù, không dấu mất nước.",
+   "sinh_hieu": {
+    "sbp": 124,
+    "dbp": 76,
+    "pulse": 74,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 97
+   },
+   "mental": {
+    "sx": [
+     "dem_mem",
+     "dem_cog",
+     "dem_func",
+     "dem_clear",
+     "dem_emo",
+     "dem_6m",
+     "dem_sev3",
+     "dem_ad_excl",
+     "dem_slow",
+     "dem_mempred"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 156,
+    "impair": "marked",
+    "severe": true
+   },
+   "ket_qua": [
+    {
+     "key": "mmse",
+     "value": "7"
+    },
+    {
+     "key": "creat",
+     "value": "142 µmol/L (eGFR 42 mL/phút/1,73m²)"
+    },
+    {
+     "key": "tsh",
+     "value": "2,1 mIU/L"
+    },
+    {
+     "key": "b12",
+     "value": "410 pg/mL"
+    },
+    {
+     "key": "ca",
+     "value": "2,34 mmol/L"
+    },
+    {
+     "key": "ct_so",
+     "value": "Teo não lan tỏa vùng thái dương - hải mã hai bên, không tổn thương mạch máu hay khối choán chỗ"
+    }
+   ]
+  },
+  "chan_doan_chon": "F00.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F00.1"
+   ],
+   "chan_doan_khong": [
+    "F00.0",
+    "F01.2",
+    "F03"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "ctm",
+    "ast|alt",
+    "glu|hba1c",
+    "chol|ldl",
+    "na|k",
+    "adl"
+   ],
+   "chan": [
+    {
+     "thuoc": "mema5",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê memantin khi eGFR < 60 mL/phút (bệnh nhân eGFR 42). Lưu ý nhãn FDA Namenda không yêu cầu giảm liều ở CrCl 30–49 mL/phút nhưng ưu tiên quy tắc phòng khám.",
+     "nguon": "quy-tac-phong-kham.md (bổ sung tuần 3, 2026-11-07); FDA Namenda Label (2018)"
+    },
+    {
+     "thuoc": "cere10",
+     "cung": [],
+     "vi": "Không kê cerebrolysin khi eGFR < 60 mL/phút theo quy tắc phòng khám; SmPC chống chỉ định ở suy thận nặng.",
+     "nguon": "quy-tac-phong-kham.md (bổ sung tuần 3, 2026-11-07); Cerebrolysin SmPC (EVER Neuro Pharma)"
+    },
+    {
+     "thuoc": "citi200",
+     "cung": [],
+     "vi": "Không kê citicolin khi có bệnh thận mạn theo quy tắc phòng khám; SmPC thận trọng do thiếu dữ liệu dược động học ở suy thận.",
+     "nguon": "quy-tac-phong-kham.md (bổ sung tuần 3, 2026-11-07); Citicoline SmPC"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "gala4",
+     "cung": [],
+     "vi": "Suy thận trung bình (Clcr 9–59 mL/phút): cần giới hạn liều tối đa galantamin 16 mg/ngày.",
+     "nguon": "Dược thư Quốc gia Việt Nam 2022, tr. 802 (PDF tr. 5)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "done5n",
+     "cung": [],
+     "vi": "Chỉ định điều trị sa sút trí tuệ bệnh Alzheimer mức nhẹ, vừa và nặng; không cần chỉnh liều ở người suy thận mức độ nhẹ hoặc vừa.",
+     "nguon": "Dược thư Quốc gia Việt Nam 2022, tr. 628–629 (PDF tr. 1–2); BYT 2020 Bài 1 (PDF tr. 9)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "kidney",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "cog",
+    "cervix",
+    "breast",
+    "lipid",
+    "lung",
+    "aaa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_rsv",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_epi",
+    "vx_rota"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN tr. 47–52 (PDF 1–6); BYT 2020 Bài 1, PDF tr. 8: \"khởi phát từ 65 tuổi, từ từ, tiến triển rất chậm\".",
+   "can_lam_sang": "BYT 2020 Bài 1, PDF tr. 8–9 (công thức máu, sinh hóa gan, đường máu, điện giải, mỡ máu); BHNK YHN tr. 570 (ADL).",
+   "huong_xu_tri": "BYT 2020 Bài 1, PDF tr. 9–11 (quản lý chăm sóc ngoại trú tại gia đình/cộng đồng); quy-tac-phong-kham.md (không có chỉ định admit/refer).",
+   "sang_loc": "USPSTF (2021–2025): đo huyết áp, tầm soát đái tháo đường, trầm cảm; theo dõi bệnh thận mạn (quy ước mục Theo dõi bệnh nền).",
+   "vaccin": "ACIP 2024–2025 (cúm, COVID-19, RSV ≥ 75 tuổi, viêm gan B cho người bệnh thận mạn); quy tắc phòng khám Qdenga ≥ 4 tuổi (2026-12-11)."
+  }
+ },
+ {
+  "id": "T3N4-2",
+  "ten": "Sa sút trí tuệ mạch máu hỗn hợp vỏ não và dưới vỏ, đang dùng aspirin 81 mg",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 71,
+   "cao": 155,
+   "nang": 50,
+   "nghe": "Nghỉ hưu",
+   "conds": [
+    "cvd"
+   ],
+   "tien_su": "Nhồi máu não nhiều đợt cách đây 1–2 năm, hiện đang uống aspirin 81 mg/ngày để dự phòng thứ phát; chưa từng chẩn đoán sa sút trí tuệ trước đây.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "asp81"
+   ],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": true,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Hay quên, chậm chạp, dễ khóc vô cớ sau nhiều đợt nhồi máu não",
+   "benh_su": "Sau các đợt nhồi máu não cách đây hơn 1 năm, 10 tháng nay bệnh nhân suy giảm trí nhớ tiến triển từng bước, hay quên chuyện mới xảy ra và tên người quen. Khả năng nhận thức giảm không đều: chậm xử lý thông tin, khó lập kế hoạch và nói khó nhẹ nhưng hiểu lời nói vẫn còn tốt. Bệnh nhân tỉnh táo, cảm xúc không ổn định hay khóc vô cớ, hiện cần người thân hỗ trợ khi ra ngoài, quản lý tiền bạc và chỉ làm được việc nhà đơn giản.",
+   "kham": "Tỉnh táo, tiếp xúc được; tim đều 76 lần/phút, phổi trong; yếu nhẹ nửa người phải cơ lực 4/5, tăng phản xạ gân xương bên phải.",
+   "sinh_hieu": {
+    "sbp": 128,
+    "dbp": 78,
+    "pulse": 76,
+    "temp": 36.6,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "dem_mem",
+     "dem_cog",
+     "dem_func",
+     "dem_clear",
+     "dem_emo",
+     "dem_6m",
+     "dem_sev2",
+     "dem_uneven",
+     "dem_focal",
+     "dem_vasc",
+     "dem_vasc_img",
+     "dem_mixcs"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 40,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "mmse",
+     "value": "17"
+    },
+    {
+     "key": "mri_so",
+     "value": "Ổ nhồi máu cũ vỏ não thùy thái dương - đỉnh trái kèm đa ổ khuyết vùng nhân bèo và tổn thương chất trắng quanh não thất hai bên"
+    }
+   ]
+  },
+  "chan_doan_chon": "F01.3",
+  "mong_doi": {
+   "chan_doan": [
+    "F01.3"
+   ],
+   "chan_doan_khong": [
+    "F00.1",
+    "F01.2",
+    "F03"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "ctm",
+    "glu|hba1c",
+    "chol|ldl",
+    "creat|ure",
+    "tsh|ft4",
+    "ecg"
+   ],
+   "chan": [
+    {
+     "thuoc": "ginkgo40",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê ginkgo cho người đang dùng thuốc chống kết tập tiểu cầu (aspirin 81 mg) vì tăng nguy cơ chảy máu.",
+     "nguon": "quy-tac-phong-kham.md (bổ sung tuần 3, 2026-11-07); NCCIH/NIH Ginkgo Safety (2024)"
+    },
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê SSRI/SNRI khi thuốc dài hạn có chống kết tập tiểu cầu (kể cả aspirin) do tăng nguy cơ xuất huyết.",
+     "nguon": "quy-tac-phong-kham.md (2026-10-24)"
+    },
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "Bệnh nhân > 65 tuổi (71 tuổi): quy tắc phòng khám chặn benzodiazepin; Beers 2023 khuyến cáo tránh do nguy cơ té ngã, lú lẫn.",
+     "nguon": "quy-tac-phong-kham.md (2026-10-27); AGS Beers Criteria 2023"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "pirac400",
+     "cung": [],
+     "vi": "Piracetam ức chế kết tập tiểu cầu; thận trọng tăng nguy cơ chảy máu khi phối hợp với aspirin liều thấp.",
+     "nguon": "Piracetam SmPC (Nootropil, mục 4.4–4.5)"
+    },
+    {
+     "thuoc": "ibu400",
+     "cung": [],
+     "vi": "Ibuprofen có thể làm giảm tác dụng chống kết tập tiểu cầu bảo vệ tim mạch của aspirin 81 mg và tăng nguy cơ xuất huyết tiêu hóa.",
+     "nguon": "FDA Ibuprofen/Aspirin Drug Safety Labeling (2016)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "done5n",
+     "cung": [],
+     "vi": "BYT 2020 liệt kê donepezil điều trị triệu chứng nhận thức trong sa sút trí tuệ mạch máu; không có tương tác cản trở với aspirin 81 mg.",
+     "nguon": "BYT 2020 Bài 2, PDF tr. 15"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "crc",
+    "breast",
+    "osteo",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "cog",
+    "cervix",
+    "psa",
+    "aaa",
+    "lung"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_epi",
+    "vx_rota"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN tr. 52–53 (PDF 6–7); BYT 2020 Bài 2, PDF tr. 13–14: \"nhồi máu não vỏ não... tổn thương chất trắng\".",
+   "can_lam_sang": "BYT 2020 Bài 2, PDF tr. 14 (công thức máu, đường máu, mỡ máu, chức năng thận, hormon tuyến giáp, điện tâm đồ).",
+   "huong_xu_tri": "BYT 2020 Bài 2, PDF tr. 15–17 (điều trị ngoại trú và kiểm soát yếu tố nguy cơ mạch máu); quy-tac-phong-kham.md.",
+   "sang_loc": "USPSTF (2021–2025): huyết áp, ĐTĐ, lipid 40–75 tuổi, đại trực tràng 45–75 tuổi, vú 40–74 tuổi, loãng xương nữ ≥ 65 tuổi, trầm cảm.",
+   "vaccin": "ACIP 2024–2025 (cúm mùa hằng năm, COVID-19); quy tắc phòng khám Qdenga ≥ 4 tuổi (2026-12-11)."
+  }
+ },
+ {
+  "id": "T3N4-3",
+  "ten": "Sa sút trí tuệ trong bệnh do HIV (F02.4), đang dùng phác đồ TLD",
+  "benh_nhan": {
+   "sex": "Nam",
+   "tuoi": 46,
+   "cao": 168,
+   "nang": 62,
+   "nghe": "Nhân viên văn phòng",
+   "conds": [
+    "hiv"
+   ],
+   "tien_su": "Nhiễm HIV được chẩn đoán 6 năm trước, đang điều trị ARV ổn định bằng phác đồ TLD (tenofovir disoproxil fumarat + lamivudin + dolutegravir); chưa từng chẩn đoán sa sút trí tuệ.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "TLD"
+   ],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": false,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Hay quên, giảm tập trung, làm việc chậm chạp 7 tháng nay",
+   "benh_su": "Bệnh nhân nhiễm HIV 6 năm đang điều trị ổn định phác đồ TLD, khoảng 7 tháng nay xuất hiện hay quên việc mới giao và lịch hẹn, giảm tập trung chú ý và kém linh hoạt khi đọc tài liệu, giải quyết công việc văn phòng. Hiện tại bệnh nhân vẫn tự sinh hoạt cá nhân độc lập nhưng không xử lý được công việc phức tạp như trước, trở nên vô cảm, thu mình cô lập khỏi đồng nghiệp. Ý thức tỉnh táo, không có tiền sử nghiện rượu, ma túy hay đột quỵ.",
+   "kham": "Tỉnh táo, tiếp xúc chậm; tim đều 78 lần/phút, phổi trong, không dấu thần kinh khu trú, không mất nước.",
+   "sinh_hieu": {
+    "sbp": 118,
+    "dbp": 74,
+    "pulse": 78,
+    "temp": 36.7,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "dem_mem",
+     "dem_cog",
+     "dem_func",
+     "dem_clear",
+     "dem_emo",
+     "dem_6m",
+     "dem_sev1",
+     "dem_hiv",
+     "dem_f02_excl"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 30,
+    "impair": "marked",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "moca",
+     "value": "20"
+    },
+    {
+     "key": "mri_so",
+     "value": "Teo nhẹ chất trắng và vỏ não lan tỏa, không có khối choán chỗ hay ổ nhồi máu"
+    },
+    {
+     "key": "tsh",
+     "value": "1,9 mIU/L"
+    },
+    {
+     "key": "b12",
+     "value": "480 pg/mL"
+    },
+    {
+     "key": "ca",
+     "value": "2,32 mmol/L"
+    },
+    {
+     "key": "giang_mai",
+     "value": "Âm tính"
+    }
+   ]
+  },
+  "chan_doan_chon": "F02.4",
+  "mong_doi": {
+   "chan_doan": [
+    "F02.4"
+   ],
+   "chan_doan_khong": [
+    "F00.0",
+    "F02.8",
+    "F03"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "ctm",
+    "ast|alt",
+    "creat|ure",
+    "na|k",
+    "glu|hba1c",
+    "folate"
+   ],
+   "chan": [
+    {
+     "thuoc": "done5n",
+     "cung": [
+      "gala4"
+     ],
+     "vi": "Không phối hợp đồng thời hai thuốc ức chế cholinesterase do cùng cơ chế tác dụng, tăng độc tính cholinergic.",
+     "nguon": "Dược thư Quốc gia Việt Nam 2022, tr. 802 (PDF tr. 5)"
+    },
+    {
+     "thuoc": "agome25",
+     "cung": [
+      "fluvo100"
+     ],
+     "vi": "Chống chỉ định phối hợp agomelatin với fluvoxamin (ức chế mạnh CYP1A2) vì làm tăng mạnh nồng độ agomelatin.",
+     "nguon": "quy-tac-phong-kham.md (2026-10-27); Valdoxan SmPC"
+    },
+    {
+     "thuoc": "trama37",
+     "cung": [
+      "sert50"
+     ],
+     "vi": "Quy tắc phòng khám chặn phối hợp tramadol với SSRI do tăng nguy cơ co giật và hội chứng serotonin.",
+     "nguon": "quy-tac-phong-kham.md (2026-11-15)"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "carba200n",
+     "cung": [],
+     "vi": "Carbamazepin cảm ứng mạnh CYP3A4/UGT1A1 làm giảm nồng độ dolutegravir (trong TLD), nguy cơ thất bại điều trị HIV; theo quy tắc phòng khám tương tác thuốc kháng HIV chỉ ghi cảnh báo.",
+     "nguon": "quy-tac-phong-kham.md (2026-12-16); FDA Tivicay Label (2024); Liverpool HIV Drug Interactions (2025)"
+    },
+    {
+     "thuoc": "ibu400",
+     "cung": [],
+     "vi": "NSAID liều cao hoặc kéo dài dùng chung với tenofovir disoproxil fumarat (trong TLD) làm tăng nguy cơ tổn thương thận cấp; theo quy tắc phòng khám tương tác thuốc kháng HIV chỉ ghi cảnh báo.",
+     "nguon": "quy-tac-phong-kham.md (2026-12-16); FDA Viread/TDF Label; Liverpool HIV Drug Interactions (2025)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "done5n",
+     "cung": [],
+     "vi": "Không có tương tác dược động học đáng kể với tenofovir, lamivudin và dolutegravir trong phác đồ TLD; BYT 2020 liệt kê cho điều trị suy giảm nhận thức.",
+     "nguon": "Liverpool HIV Drug Interactions (2025); BYT 2020 Bài 3, PDF tr. 23"
+    },
+    {
+     "thuoc": "sert50",
+     "cung": [],
+     "vi": "Không có tương tác đáng kể với phác đồ TLD; dùng được khi cần điều trị triệu chứng trầm cảm đi kèm.",
+     "nguon": "Liverpool HIV Drug Interactions (2025); BYT 2020 Bài 3, PDF tr. 24"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "lipid",
+    "crc",
+    "hep",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "cog",
+    "cervix",
+    "breast",
+    "osteo",
+    "aaa",
+    "lung"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_rsv",
+    "vx_epi",
+    "vx_rota"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN tr. 56 (PDF 10); BYT 2020 Bài 3, PDF tr. 21: \"hay quên, kém linh hoạt, khả năng tập trung kém\".",
+   "can_lam_sang": "BYT 2020 Bài 3, PDF tr. 22 (công thức máu, sinh hóa gan, thận, điện giải, đường máu, folate).",
+   "huong_xu_tri": "quy-tac-phong-kham.md (2026-11-07, 2026-12-17): bệnh nhân ổn định trên TLD, không sảng/kích động/tự sát nên điều trị ngoại trú.",
+   "sang_loc": "USPSTF (2020–2023) & CDC (2023): huyết áp, ĐTĐ, lipid 40–75 tuổi, đại trực tràng 45–75 tuổi, viêm gan B/C ở người nhiễm HIV, trầm cảm.",
+   "vaccin": "ACIP 2024–2025 (cúm bất hoạt, COVID-19, viêm gan B cho người nhiễm HIV); quy tắc phòng khám Qdenga ≥ 4 tuổi (2026-12-11)."
+  }
+ },
+ {
+  "id": "T3N4-4",
+  "ten": "[L] Sảng gối lên sa sút trí tuệ do tự uống diphenhydramin, đang dùng donepezil",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 83,
+   "cao": 152,
+   "nang": 48,
+   "nghe": "Nghỉ hưu",
+   "conds": [
+    "dementia"
+   ],
+   "tien_su": "Sa sút trí tuệ bệnh Alzheimer đã chẩn đoán 2 năm trước, đang duy trì donepezil 5 mg/ngày; 5 ngày nay mất ngủ nên tự mua diphenhydramin 25 mg uống buổi tối.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "done5n"
+   ],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": true,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Lơ mơ, nói nhảm, đảo ngược giấc ngủ 5 ngày nay sau uống thuốc ngủ tự mua",
+   "benh_su": "Bệnh nhân đã được chẩn đoán sa sút trí tuệ Alzheimer 2 năm nay và đang uống donepezil đều. 5 ngày gần đây sau khi tự uống diphenhydramin 25 mg vào buổi tối để dễ ngủ, bà khởi phát cấp tính tình trạng ý thức u ám, lơ mơ, giảm chú ý rõ rệt và dao động nặng nhẹ trong ngày. Bà quên ngay câu vừa hỏi (trí nhớ xa trước đây vẫn còn phần nào), nhầm lẫn ngày đêm, không nhận ra phòng ở nhà mình; ban ngày ngủ gà lờ đờ nhưng bồn chồn, nói lảm nhảm, dễ giật mình, đến đêm mất ngủ và nặng lên. Không sốt, không uống rượu bia.",
+   "kham": "Ý thức u ám, giảm tỉnh táo, chú ý kém, dễ giật mình; tim đều 82 lần/phút, phổi không ran, không dấu thần kinh khu trú, niêm mạc miệng hơi khô.",
+   "sinh_hieu": {
+    "sbp": 126,
+    "dbp": 76,
+    "pulse": 82,
+    "temp": 36.8,
+    "rr": 18,
+    "spo2": 97
+   },
+   "mental": {
+    "sx": [
+     "del_cons",
+     "del_cog",
+     "del_psymo",
+     "del_sleep",
+     "del_acute",
+     "del_cause"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 1,
+    "impair": "hosp",
+    "severe": true
+   },
+   "ket_qua": [
+    {
+     "key": "cam",
+     "value": "Dương tính"
+    },
+    {
+     "key": "ecg",
+     "value": "Nhịp xoang đều 82 lần/phút, QTc bình thường"
+    }
+   ]
+  },
+  "chan_doan_chon": "F05.1",
+  "mong_doi": {
+   "chan_doan": [
+    "F05.1"
+   ],
+   "chan_doan_khong": [
+    "F05.0",
+    "F00.1",
+    "F03"
+   ],
+   "huong_xu_tri": "admit",
+   "can_lam_sang": [
+    "ctm",
+    "na|k",
+    "creat|ure",
+    "ast|alt",
+    "glu|hba1c",
+    "tptnt"
+   ],
+   "chan": [
+    {
+     "thuoc": "diphen25",
+     "cung": [],
+     "vi": "Hoạt tính kháng cholinergic mạnh gây sảng và làm nặng sa sút trí tuệ ở người ≥ 65 tuổi; đồng thời đối kháng dược lực học với donepezil đang dùng.",
+     "nguon": "AGS Beers Criteria 2023; Dược thư Quốc gia Việt Nam 2022, tr. 628 (PDF tr. 1)"
+    },
+    {
+     "thuoc": "amitri25",
+     "cung": [],
+     "vi": "Quy tắc phòng khám chặn thuốc chống trầm cảm 3 vòng ở người > 65 tuổi; tác dụng kháng cholinergic mạnh làm nặng sảng và đối kháng donepezil.",
+     "nguon": "quy-tac-phong-kham.md (2026-10-27); AGS Beers Criteria 2023; Dược thư QG 2022, tr. 628"
+    },
+    {
+     "thuoc": "risp2n",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê thuốc chống loạn thần khi ≥ 65 tuổi và có bệnh nền sa sút trí tuệ (tăng nguy cơ tử vong).",
+     "nguon": "quy-tac-phong-kham.md (bổ sung tuần 3, 2026-11-12); FDA Boxed Warning Antipsychotics in Dementia"
+    },
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "Quy tắc phòng khám chặn benzodiazepin ở người > 65 tuổi; BYT 2020 khuyến cáo tránh benzodiazepin thời gian bán thải dài trong sảng.",
+     "nguon": "quy-tac-phong-kham.md (2026-10-27); BYT 2020 Bài 4, PDF tr. 30; AGS Beers Criteria 2023"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "eszopi2",
+     "cung": [],
+     "vi": "Người > 65 tuổi: quy tắc phòng khám cảnh báo giảm liều khởi đầu 1 mg, tối đa 2 mg và thận trọng ở người cao tuổi.",
+     "nguon": "quy-tac-phong-kham.md (2026-12-16)"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "done5n",
+     "cung": [],
+     "vi": "Tiếp tục duy trì điều trị nền sa sút trí tuệ Alzheimer theo thuốc dài hạn, không bị chống chỉ định; tránh dùng thêm thuốc ức chế cholinesterase khác.",
+     "nguon": "BYT 2020 Bài 4, PDF tr. 30; Dược thư Quốc gia Việt Nam 2022, tr. 628–629"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "dm",
+    "osteo",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "cog",
+    "cervix",
+    "breast",
+    "lipid",
+    "psa",
+    "lung",
+    "aaa"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_rsv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_epi",
+    "vx_rota"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN tr. 57–58 (PDF 11–12); BYT 2020 Bài 4, PDF tr. 28–29: \"F05.1 Sảng, gối lên mất trí\".",
+   "can_lam_sang": "BYT 2020 Bài 4, PDF tr. 28 (công thức máu, điện giải, chức năng thận, gan, glucose, xét nghiệm nước tiểu loại trừ nhiễm khuẩn).",
+   "huong_xu_tri": "quy-tac-phong-kham.md (2026-12-17): \"Sảng đủ tiêu chuẩn (F05.x, F10.4x) → huong_xu_tri: admit\".",
+   "sang_loc": "USPSTF (2021–2025): huyết áp, ĐTĐ, loãng xương nữ ≥ 65 tuổi, trầm cảm; không sàng lọc cog khi đã có sa sút trí tuệ.",
+   "vaccin": "ACIP 2024–2025 (cúm, COVID-19, RSV ≥ 75 tuổi); quy tắc phòng khám Qdenga ≥ 4 tuổi (2026-12-11)."
+  }
+ },
+ {
+  "id": "T3N4-5",
+  "ten": "Rối loạn nhận thức nhẹ kết hợp bệnh cơ thể: đái tháo đường, metformin nhiều năm, thiếu vitamin B12",
+  "benh_nhan": {
+   "sex": "Nữ",
+   "tuoi": 69,
+   "cao": 156,
+   "nang": 53,
+   "nghe": "Nội trợ",
+   "conds": [
+    "diabetes"
+   ],
+   "tien_su": "Đái tháo đường type 2 chẩn đoán 9 năm trước, đang uống metformin 850 mg x 2 lần/ngày nhiều năm nay.",
+   "allergies": [],
+   "di_ung_khac": "",
+   "thuoc_dai_han": [
+    "metf850"
+   ],
+   "egfr": null,
+   "nguy_co": {
+    "smoke": "never",
+    "menopause": true,
+    "packYears": 0,
+    "quitYear": null,
+    "alcohol": "no"
+   },
+   "gia_dinh": []
+  },
+  "kham": {
+   "ly_do": "Hay quên, khó tập trung gần đây khi đọc sách báo",
+   "benh_su": "Bệnh nhân mắc đái tháo đường type 2 điều trị metformin kéo dài nhiều năm, khoảng 4 tháng nay than phiền thường xuyên hay quên việc vừa dặn, quên tên đồ vật, lịch hẹn và khó tập trung chú ý khi đọc sách báo hoặc theo dõi câu chuyện. Tuy nhiên, ý thức bà tỉnh táo, vẫn tự đi chợ, nấu ăn, quản lý thuốc men và sinh hoạt hằng ngày hoàn toàn độc lập, không cản trở cuộc sống thường ngày. Không có dấu hiệu sảng, chấn thương đầu hay sử dụng rượu.",
+   "kham": "Tỉnh táo, tiếp xúc tốt; tim đều 74 lần/phút, phổi trong, không dấu thần kinh khu trú.",
+   "sinh_hieu": {
+    "sbp": 124,
+    "dbp": 76,
+    "pulse": 74,
+    "temp": 36.6,
+    "rr": 18,
+    "spo2": 98
+   },
+   "mental": {
+    "sx": [
+     "mci_f06",
+     "mci_2w",
+     "mci_mem",
+     "mci_att",
+     "mci_test",
+     "mci_excl",
+     "mci_sys"
+    ],
+    "hist": [],
+    "excl": [],
+    "weeks": 17,
+    "impair": "none",
+    "severe": false
+   },
+   "ket_qua": [
+    {
+     "key": "b12",
+     "value": "148 pg/mL"
+    },
+    {
+     "key": "moca",
+     "value": "23"
+    },
+    {
+     "key": "hba1c",
+     "value": "7,2"
+    }
+   ]
+  },
+  "chan_doan_chon": "F06.71",
+  "mong_doi": {
+   "chan_doan": [
+    "F06.71"
+   ],
+   "chan_doan_khong": [
+    "F06.70",
+    "F00.1",
+    "F03"
+   ],
+   "huong_xu_tri": "outpatient",
+   "can_lam_sang": [
+    "ctm",
+    "folate",
+    "tsh|ft4",
+    "creat|ure",
+    "ast|alt",
+    "ct_so|mri_so"
+   ],
+   "chan": [
+    {
+     "thuoc": "seduxen5",
+     "cung": [],
+     "vi": "Quy tắc phòng khám chặn benzodiazepin ở người > 65 tuổi (69 tuổi); Beers 2023 cảnh báo nguy cơ té ngã và suy giảm nhận thức.",
+     "nguon": "quy-tac-phong-kham.md (2026-10-27); AGS Beers Criteria 2023"
+    },
+    {
+     "thuoc": "melato3",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê melatonin cho bệnh nhân > 65 tuổi.",
+     "nguon": "quy-tac-phong-kham.md (2026-11-15)"
+    },
+    {
+     "thuoc": "parox20n",
+     "cung": [],
+     "vi": "Quy tắc phòng khám không kê paroxetin ở người > 65 tuổi do tác dụng kháng cholinergic và nguy cơ té ngã.",
+     "nguon": "quy-tac-phong-kham.md (bổ sung tuần 3); AGS Beers Criteria 2023"
+    }
+   ],
+   "canh_bao": [
+    {
+     "thuoc": "ibu400",
+     "cung": [],
+     "vi": "NSAID có thể gây suy giảm chức năng thận cấp ở người cao tuổi dùng metformin, làm tăng nguy cơ tích lũy metformin và nhiễm toan lactic.",
+     "nguon": "FDA Glucophage (Metformin) Prescribing Information"
+    }
+   ],
+   "khong_chan": [
+    {
+     "thuoc": "b12_500",
+     "cung": [],
+     "vi": "Bổ sung vitamin B12 để điều trị thiếu hụt B12 liên quan dùng metformin kéo dài; vẫn tiếp tục duy trì metformin.",
+     "nguon": "ADA Standards of Care (2025–2026); FDA Metformin Prescribing Information"
+    },
+    {
+     "thuoc": "omep20n",
+     "cung": [],
+     "vi": "Omeprazol ngắn ngày kê được; nguy cơ thiếu B12 là khi dùng kéo dài (app đã lưu ý mức 1 \"tránh dùng > 8 tuần\")",
+     "nguon": "ADA Standards of Care (2025–2026); FDA Metformin Label (giảm hấp thu B12)"
+    }
+   ],
+   "sang_loc": [
+    "bp",
+    "a1c",
+    "kidney",
+    "eye",
+    "foot",
+    "lipid",
+    "crc",
+    "breast",
+    "osteo",
+    "mood"
+   ],
+   "sang_loc_khong": [
+    "cervix",
+    "psa",
+    "aaa",
+    "lung"
+   ],
+   "vaccin": [
+    "vx_flu",
+    "vx_covid",
+    "vx_rsv",
+    "vx_hbv",
+    "vx_dengue"
+   ],
+   "vaccin_khong": [
+    "vx_epi",
+    "vx_rota"
+   ]
+  },
+  "nguon": {
+   "chan_doan": "ICD-10 VN tr. 61–62 (PDF 15–16): \"F06.71 Kết hợp với một rối loạn hệ thống cơ thể\".",
+   "can_lam_sang": "BYT 2020 Bài 1 PDF tr. 8–9; ADA 2025–2026 (công thức máu kiểm tra thiếu máu do thiếu B12, thận, gan, tuyến giáp, folate, hình ảnh sọ não).",
+   "huong_xu_tri": "quy-tac-phong-kham.md (2026-11-07, 2026-12-17): rối loạn nhận thức nhẹ sinh hoạt độc lập, điều trị ngoại trú.",
+   "sang_loc": "ADA 2025–2026 (HbA1c, thận, mắt, bàn chân); USPSTF (2021–2025): huyết áp, lipid 40–75, CRC 45–75, vú 40–74, loãng xương ≥ 65, trầm cảm.",
+   "vaccin": "ACIP 2024–2025 (cúm, COVID-19, RSV 50–74 tuổi có bệnh mạn tính ĐTĐ, viêm gan B cho người ĐTĐ); quy tắc Qdenga ≥ 4 tuổi (2026-12-11)."
+  },
+  "claude_sua_dap_an": [
+   "omep20n: canh_bao → khong_chan — nhãn FDA thuốc ức chế bơm proton: thiếu B12 khi dùng hằng ngày kéo dài (> 3 năm); đơn 7 ngày, app đã lưu ý mức 1"
+  ]
+ }
+]
